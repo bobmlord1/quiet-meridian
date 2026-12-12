@@ -1,0 +1,19 @@
+:root{--ink:#f4ecd8;--panel:rgba(35,39,54,.85);--amber:#f0b35a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#232736;color:var(--ink);font:15px/1.45 'Alegreya Sans',sans-serif}
+canvas{position:fixed;inset:0;touch-action:none}
+h1{position:fixed;left:16px;top:calc(12px + env(safe-area-inset-top,0px));margin:0;background:var(--panel);padding:0 10px;border-radius:8px;font:700 24px 'Alegreya',serif;text-shadow:0 2px 6px #000;pointer-events:none}
+details{position:fixed;right:12px;top:calc(56px + env(safe-area-inset-top,0px));background:var(--panel);border-radius:8px;padding:8px 12px;max-width:230px}
+summary{cursor:pointer;color:var(--amber);font-weight:700}
+label{display:block;margin-top:8px}input{width:100%;accent-color:var(--amber)}
+#hint{position:fixed;left:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));margin:0;background:var(--panel);padding:6px 10px;border-radius:8px;pointer-events:none}
+button{font:inherit;color:var(--ink);background:#464b63;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}button:hover,button:focus-visible{background:#5d6382;outline:2px solid var(--amber)}
+[hidden]{display:none!important}
+#jbtn{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top,0px))}
+#prompt,#toast,#talk,#journal{position:fixed;left:50%;transform:translateX(-50%);z-index:2}
+#prompt{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+#toast{top:calc(60px + env(safe-area-inset-top,0px));background:var(--panel);padding:6px 14px;border-radius:8px;text-align:center;pointer-events:none}
+#talk,#journal{background:rgba(35,39,54,.96);border-radius:12px;padding:16px;width:min(620px,calc(100% - 56px));max-height:70%;overflow:auto;font-size:17px}
+#talk{bottom:calc(12px + env(safe-area-inset-bottom,0px))}#journal{top:12%}
+#talk b,#journal h2{color:var(--amber);font:700 20px 'Alegreya',serif;margin:0}
+#talk button{display:block;width:100%;text-align:left;margin-top:8px}
