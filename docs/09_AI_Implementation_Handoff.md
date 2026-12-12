@@ -998,3 +998,545 @@ Effects must be explicit, typed, logged, and idempotent where applicable.
 
 | Effect | Purpose |
 |---|---|
+| `set_flag` | Set a persistent narrative flag to an authored value |
+| `set_quest_state` | Change a quest state |
+| `complete_objective` | Complete a specific objective |
+| `grant_item` / `remove_item` | Modify inventory when explicitly authored |
+| `grant_access` | Open a defined route, location, or service |
+| `set_rapport` | Set a defined relationship response value |
+| `add_journal_entry` | Reveal a player-facing authored journal entry |
+| `recruit_companion` | Add an approved protagonist to the party |
+| `play_scene` | Queue an authored scene by stable ID |
+| `set_area_state` | Change a defined regional or environmental state |
+
+Do not create hidden effects not visible in the content record. Critical actions should be logged for debugging and reproducible tests.
+
+### 23.6 Content validation
+
+Before a build is considered content-complete, validate:
+
+- Every referenced character ID exists in the master registry.
+- Every quest ID exists in the approved quest list.
+- Every referenced dialogue node exists.
+- Every `next_node_id`, fallback, and response node resolves.
+- Every flag reference exists in the flag dictionary or is explicitly registered as a new technical flag.
+- Every item and area reference resolves.
+- Every quest objective has a completion condition.
+- No required objective depends exclusively on an optional quest or optional skill check.
+- Every one-shot scene has a persistent completion marker.
+- No dialogue node is unreachable unless explicitly marked as archival/unused.
+- No authored dialogue is duplicated under conflicting IDs.
+
+A simple validation script is preferred. If the engine has no validation framework, implement a lightweight offline checker rather than relying only on manual inspection.
+
+## 24. Area registry, transitions, and interaction specification
+
+### 24.1 Stable area IDs
+
+The following logical IDs should be used or mapped to the project's existing naming system. These IDs do not require every subarea to be a separate scene; they identify stable gameplay spaces and transition targets.
+
+| Logical area ID | Display area | Required landmarks / subareas |
+|---|---|---|
+| `AREA_SHV_CAMP` | Shale Vault Camp | Expedition Camp, Return Camp |
+| `AREA_SHV_BROKEN_STAIR` | Broken Stair | Main descent, rubble, return exit |
+| `AREA_SHV_DUST_GALLERY` | Dust Gallery | Wall marks, collapsed shelf, chalk-mite insert |
+| `AREA_SHV_SEALED_CHAMBER` | Sealed Chamber | Three-piece panel, rubbing, exit |
+| `AREA_CV_UPPER_WARD` | Upper Ward | Castle approach, offices, Marchwarden presence |
+| `AREA_CV_MARKET_WARD` | Market Ward | Market square, Wayfarer's Rest, Rill Forge, Reed Remedies |
+| `AREA_CV_LANTERN_CLOSE` | Lantern Close | Collegium, archive |
+| `AREA_CV_OLD_SHRINE` | Old Shrine | Hearthbound shrine and Nessa's interaction |
+| `AREA_CV_LOW_QUAY` | Low Quay | Riverfront and southern exit |
+| `AREA_BF_WEST_ROAD` | West Road | Town approach and farm lanes |
+| `AREA_BF_MARR_FARM` | Marr Farm | Farmyard, affected field, animal pen |
+| `AREA_BF_OLD_ORCHARD_LANE` | Old Orchard Lane | Boundary wall and optional resource route |
+| `AREA_BF_ALDERMERE_TRACK` | Aldermere Track | Boundary stones and manifestation approach |
+| `AREA_BF_OVERLOOK` | Overlook | Distant Aldermere reveal |
+| `AREA_GO_ORCHARD_GATE` | Orchard Gate | Woodland entrance |
+| `AREA_GO_GREY_PATH` | Grey Path | Main woodland trail |
+| `AREA_GO_FALLEN_CIRCLE` | Fallen Circle | Marks and investigation site |
+| `AREA_GO_SHELTER` | Woodcutter's Shelter | Rest and local clue location |
+| `AREA_GO_WATCHTOWER_RISE` | Watchtower Rise | Tower approach |
+| `AREA_GO_WATCHTOWER_INTERIOR` | Watchtower Interior | Lower room and maintenance interaction |
+| `AREA_GO_WATCHTOWER_ROOF` | Watchtower Roof | Lookout and report interaction |
+| `AREA_SM_SOUTHBANK` | Southbank Track | Meadows entrance |
+| `AREA_SM_FERRY` | Ferry Landing | Ferry interaction and landing |
+| `AREA_SM_REED_FLATS` | Reed Flats | Wetland path and resource node |
+| `AREA_SM_OLD_CROSSING` | Old Crossing | Historical crossing and anomaly clue |
+| `AREA_SM_TRADE_REST` | Trade Rest | Ansel's stop and optional interaction |
+| `AREA_SU_LOWER_ROAD` | Lower Pilgrim Road | Initial upland approach |
+| `AREA_SU_THREE_STONE_RISE` | Three-Stone Rise | Shrine stones and Nessa's custom |
+| `AREA_SU_QUARRY_SPUR` | Quarry Spur | Quarry trace and optional evidence |
+| `AREA_SU_PILGRIM_SHELTER` | Pilgrim Shelter | Shelter and route context |
+| `AREA_SU_CHOIR_RIDGE` | Choir Ridge Approach | Dungeon entrance approach |
+| `AREA_HC_THRESHOLD` | Threshold Hall | First entry and route orientation |
+| `AREA_HC_RESONANT_GALLERY` | Resonant Gallery | Echo interaction and environmental clue |
+| `AREA_HC_SPLIT_PASSAGE` | Split Passage | Branch choice and companion notebook exchange |
+| `AREA_HC_MISALIGNED_ROOM` | Misaligned Room | Spatial inconsistency and puzzle transition |
+| `AREA_HC_FIRST_NAVE` | First Nave | Demo endpoint reveal |
+
+### 24.2 Transition record
+
+Every transition must define:
+
+- `from_area_id` and `from_exit_id`.
+- `to_area_id` and `to_entry_id`.
+- Any access condition.
+- Whether the transition is one-way, two-way, or story-gated.
+- Whether party members are restored at arrival.
+- Whether the source area state persists.
+- A fallback destination if a save is loaded after a map change or an entry point becomes invalid.
+
+Never use raw coordinates embedded in dialogue or quest logic. Use stable named entry points. Validate that every outgoing route has a valid return path unless explicitly authored otherwise.
+
+### 24.3 Spawn and collision requirements
+
+- Every area entry point must have a safe spawn position with enough clearance for the player and companion formation.
+- Companion followers must not spawn inside collision, on an exit trigger, or on a puzzle object.
+- A blocked or invalid spawn falls back to the area's default safe entry and logs a warning.
+- Collision must prevent access to unfinished spaces without making invisible walls the primary navigation language.
+- Every doorway, ladder, ferry, or region transition needs a clear visual or interaction affordance.
+
+### 24.4 Interaction contract
+
+An interactable should expose: stable ID, area ID, display prompt, interaction type, availability condition, activation range, interaction response, and optional state effect. Critical interactables must be testable without relying on pixel-perfect positioning.
+
+A disabled interaction should explain why when the reason is relevant to the player (locked, too far away, requires a clue, etc.). Do not expose internal flag names in the player-facing prompt.
+
+## 25. Persistent state and flag dictionary
+
+The Vertical Slice Quest Log Section 3 is authoritative. The full list is reproduced here for developer convenience; if a value differs, the Quest Log wins and the mismatch must be reported.
+
+| Flag | Type | Initial value | Persistence / purpose |
+|---|---|---|---|
+| `PROLOGUE_TONE` | enum | `UNSET` | Ilyra's approach in Shale Vault |
+| `VAULT_PANEL_STATE` | enum | `UNSET` | `PRESERVED`, `SCARRED`, or `UNSTABLE` panel condition |
+| `SIVE_RAPPORT` | enum | `UNSET` | Rival-scholar relationship response |
+| `WAYFINDER_HAS_PATTERN` | bool | `FALSE` | Ilyra carries the pattern copy |
+| `TOWN_STATE` | enum | `ARRIVAL` | `ARRIVAL`, `ALERT`, or `INVESTIGATING` |
+| `TAMSIN_RAPPORT` | int/enum | `0` | Relationship nuance; not a recruitment gate |
+| `CORREN_RAPPORT` | int/enum | `0` | Relationship nuance; not a recruitment gate |
+| `PARTY_TAMSIN_JOINED` | bool | `FALSE` | Tamsin companion availability |
+| `PARTY_CORREN_JOINED` | bool | `FALSE` | Corren companion availability |
+| `CHOIR_ACCESS_GRANTED` | bool | `FALSE` | Opens first Hollow Choir layer |
+| `LYSA_TRUST` | enum | `UNSET` | Optional Barleyfold outcome |
+| `GREY_MARKS` | enum | `UNSET` | `DOCUMENTED`, `ERASED`, or `WATCH` |
+| `EDRIC_REPORT` | enum | `UNSET` | `RESONANCE`, `CLOSED`, or `PATTERN` |
+| `FERRY_REPORT` | enum | `UNSET` | `PRACTICAL`, `ANOMALY`, or `WITNESS` |
+| `PILGRIM_MARK` | enum | `UNSET` | `RESPECTED`, `DOCUMENTED`, or `QUESTIONED` |
+| `ALDERMERE_VISIBLE` | bool | `FALSE` | Distant manifestation reveal at Overlook |
+| `ALDERMERE_SEEN` | bool | `FALSE` | First resident encounter completed |
+| `ALDERMERE_MIRA_MET` | bool | `FALSE` | Mira introduction recorded |
+| `ALDERMERE_ORIN_MET` | bool | `FALSE` | Orin introduction recorded |
+| `ALDERMERE_DALEN_MET` | bool | `FALSE` | Dalen introduction recorded |
+| `ALDERMERE_REPORT` | enum | `UNSET` | `MAELIN`, `SERA`, or `CORREN` report route |
+| `ORIN_GUARD` | enum | `UNSET` | Aldermere scene state: guarded/lowered |
+| `HARL_TRUST` | enum | `UNSET` | Optional Harl outcome |
+| `REGISTER_ACCESS` | enum | `UNSET` | `COPIED`, `RESTRICTED`, or `SHARED` |
+| `CHOIR_FIRST_NAVE_SEEN` | bool | `FALSE` | Demo endpoint scene recorded |
+| `DEMO_COMPLETE` | bool | `FALSE` | Vertical-slice completion marker |
+| `CAMP_MEAL_SCENE_SEEN` | bool | `FALSE` | One-shot Shale Vault camp meal |
+| `CHALK_MITE_OBSERVED` | bool | `FALSE` | Optional Dust Gallery encounter |
+| `BRAM_STEW_SCENE_SEEN` | bool | `FALSE` | One-shot Wayfarer's Rest meal scene |
+| `MARKET_RUMOR_SCENE_SEEN` | bool | `FALSE` | One-shot market fountain rumor |
+| `CV03_PARTY_BANTER_SEEN` | bool | `FALSE` | One-shot post-meeting party walk |
+| `BARLEYFOLD_LATCH_REPAIRED` | bool | `FALSE` | Optional bell-goat fence/latch repair |
+| `ALDERMERE_DOMESTIC_SCENE_SEEN` | bool | `FALSE` | One-shot Aldermere domestic exchange |
+| `BELLFINCH_SCENE_SEEN` | bool | `FALSE` | One-shot bellfinch conversation |
+| `EDRIC_RITUAL_SCENE_SEEN` | bool | `FALSE` | One-shot watchtower maintenance exchange |
+| `JORY_BANTER_SCENE_SEEN` | bool | `FALSE` | One-shot ferry banter |
+| `NESSA_CUSTOM_SCENE_SEEN` | bool | `FALSE` | One-shot Three-Stone Rise custom conversation |
+| `HC_ECHO_SCENE_SEEN` | bool | `FALSE` | One-shot Resonant Gallery echo exchange |
+| `HC_NOTEBOOK_BANTER_SEEN` | bool | `FALSE` | One-shot Split Passage notebook exchange |
+
+### 25.1 Flag semantics
+
+- Boolean values are true/false only. Do not store strings such as `"TRUE"` in a boolean field.
+- Enums must be validated against their allowed values. Use `UNSET` for an absent selection where appropriate.
+- Rapport values are bounded or categorical and affect only authored nuance. They must not silently gate the main story, party recruitment, or demo completion.
+- Temporary UI selection state is not a narrative flag unless the Quest Log says it persists.
+- Technical flags use a `SYS_` prefix and must be documented separately.
+- Do not delete unknown flags from saves during loading; preserve forward-compatible data where practical.
+
+## 26. Save format, versioning, and recovery contract
+
+The save service must persist enough state to resume the exact player journey without replaying or corrupting completed content.
+
+### 26.1 Minimum logical save payload
+
+The physical format is engine-dependent. The logical payload must include:
+
+```json
+{
+  "save_version": 1,
+  "package_version": "0.3",
+  "build_id": "development-build",
+  "timestamp_utc": "ISO-8601",
+  "player": {
+    "lead_character_id": "C01",
+    "area_id": "AREA_CV_MARKET_WARD",
+    "entry_id": "ENTRY_FROM_UPPER_WARD",
+    "position": {"x": 0, "y": 0},
+    "inventory": [],
+    "party_character_ids": ["C01", "C02", "C03"]
+  },
+  "quests": {},
+  "narrative_flags": {},
+  "area_states": {},
+  "puzzle_states": {},
+  "journal_entry_ids": [],
+  "completed_one_shot_scenes": [],
+  "system_state": {}
+}
+```
+
+Coordinates are illustrative only. The engine may serialize transforms differently. Never store scene object references or transient memory addresses in a save file.
+
+### 26.2 Save lifecycle
+
+- Create a new save after new-game initialization and after the prologue transition where appropriate.
+- Allow manual save at safe points if consistent with the existing project.
+- Autosave at major safe transitions only if the existing save architecture supports it reliably.
+- Write saves atomically: write a temporary file or slot, validate it, then replace the prior save.
+- Keep at least one recoverable prior save or backup if practical.
+- Do not save halfway through a dialogue effect transaction or an uncommitted puzzle state.
+- Show a clear result when saving or loading fails.
+
+### 26.3 Migration and defaults
+
+Every save includes a schema version. When fields are added, provide safe defaults. When IDs are renamed, provide explicit migration mappings. Unknown non-critical fields should be preserved where possible; invalid critical fields should trigger a safe fallback or a clear error rather than corrupting the player's progress.
+
+### 26.4 Recovery test cases
+
+Test saves made:
+- In Shale Vault camp.
+- Inside the Shale Vault before puzzle completion.
+- After the puzzle but before leaving the prologue.
+- In Caer Veyr before the tremor.
+- After CV-03 and companion recruitment.
+- In the middle of each optional regional quest.
+- After the Aldermere encounter.
+- Inside the Hollow Choir before and after the environmental puzzle.
+- After `DEMO_COMPLETE = TRUE`.
+
+The game must never strand the player in an unloaded area or restore a quest to a state that contradicts the inventory, companion state, or visible environment.
+
+## 27. Party and companion implementation contract
+
+### 27.1 Party invariants
+
+- Ilyra remains the controlled lead for the entire vertical slice.
+- Tamsin and Corren are recruited only by the authored CV-03 convergence sequence.
+- Recruitment sets both the corresponding narrative flag and the party service state in one atomic action.
+- Party availability is not determined by rapport.
+- The active party after convergence is Ilyra, Tamsin, and Corren unless an authored scene temporarily stages them differently.
+- Do not implement protagonist swapping in this slice.
+
+### 27.2 Exploration behavior
+
+Companion following can be simple. Use a lightweight formation, navigation target, or staged companion positions. The required behavior is visual continuity and scene availability, not sophisticated autonomous simulation.
+
+Companions must:
+- Stay near the lead without obstructing movement or camera framing.
+- Teleport/reposition to a safe point after a long transition if pathfinding fails.
+- Avoid blocking exits, interactables, puzzle objects, narrow bridges, and doorways.
+- Be hidden or staged intentionally in scenes where the dialogue script says they are absent.
+- Never duplicate the lead actor or spawn more than one copy after reload.
+
+### 27.3 Companion dialogue and banter
+
+- Use authored party-context conditions; do not let all three characters comment on every interaction.
+- Banter is short, optional, skippable, and one-shot when the flag says so.
+- Banter must not contain a critical clue that is unavailable elsewhere.
+- If a scene is interrupted, do not mark it complete until the authored completion point.
+- Avoid repeated automatic banter on every step or map entry.
+
+### 27.4 Combat placeholder boundary
+
+If the combat style is still unapproved, create a narrow combat adapter or a deterministic scripted encounter only if needed to make the demo playable. Do not create permanent combat architecture that constrains the future design. Keep character stats, action definitions, and encounter data separate from dialogue and quest logic.
+
+## 28. UI, input, accessibility, and player feedback
+
+### 28.1 Minimum UI screens and components
+
+- Title screen or existing project start flow.
+- New Game / Continue.
+- Exploration presentation with readable interaction cues.
+- Dialogue window with speaker identity, line text, and ordered selectable choices.
+- Journal with Main, Optional, and Completed sections.
+- Objective tracker showing only current known objectives.
+- Inventory or key-item view sufficient for authored quest items.
+- Party display indicating recruited companions.
+- Save/load confirmation and failure feedback.
+- Simple settings access if already supported by the project framework.
+
+### 28.2 Dialogue UI behavior
+
+- Preserve authored choice order.
+- Indicate unavailable skill-gated choices without exposing hidden numeric thresholds unless the intended game design later calls for it.
+- Show an explicit pass/fail or alternate result when a check is resolved if the content provides one.
+- Allow the player to advance, select, and exit using the existing input model.
+- Prevent double submission from a held key/button or repeated click.
+- Do not cut off authored lines; support line wrapping and scrolling/paging appropriate to the UI.
+
+### 28.3 Journal and objective feedback
+
+- Update the journal after the associated event has committed.
+- Do not reveal future objective steps.
+- A completed optional quest remains in history.
+- If a quest has a branch, record only the player-facing consequence or summary specified in the Quest Log.
+- When an objective is blocked by a story condition, explain the visible reason only if it makes sense in-world.
+
+### 28.4 Accessibility baseline
+
+At minimum:
+- Text must be readable at the target resolution and UI scale.
+- Dialogue and journal text must not rely on color alone to communicate status.
+- Interactables must have a visible cue beyond color change alone.
+- Provide adequate contrast between text and panel backgrounds.
+- Avoid mandatory rapid button sequences or time-limited dialogue choices.
+- Keep important audio cues paired with visual feedback where feasible.
+- Use configurable or engine-standard input mapping where available.
+
+Do not expand the demo into a full accessibility settings suite if the project framework lacks one, but avoid choices that create needless barriers.
+
+## 29. Art, audio, and asset pipeline contract
+
+### 29.1 Asset priority
+
+Prioritize assets in this order:
+
+1. Player and companion readability.
+2. Core navigation landmarks and environmental silhouettes.
+3. Named NPC readability and dialogue portraits/sprites if used.
+4. Critical quest objects and puzzle states.
+5. Area atmosphere and lighting.
+6. Optional decorative props and ambient population variation.
+
+### 29.2 Placeholder rules
+
+- Use a consistent placeholder visual language for characters, interactables, enemies, and scenery.
+- A placeholder must be recognizable by role and interaction type.
+- Do not mix incompatible art styles within one scene unless deliberate and documented.
+- Mark placeholder assets in filenames or metadata so they can be replaced without searching scene code.
+- Do not block the playable milestone on final illustrations, full animations, or bespoke visual effects.
+- Do not create a procedural asset generator or large sprite pipeline solely for this demo unless the repository already contains one.
+
+### 29.3 Visual tone
+
+Keep recognizable heroic fantasy in the town, countryside, clothing, tools, shrines, and creatures. Add JRPG warmth through expressive character acting, inviting color in ordinary spaces, food and market details, distinctive silhouettes, and small eccentric encounters. Keep the Hollow Choir's geometry, material, and spatial behavior unsettling and subtly unfamiliar rather than displaying overt science-fiction hardware.
+
+### 29.4 Audio asset checklist
+
+- Caer Veyr ambience: market activity, footsteps, river, distant work sounds.
+- Countryside ambience: wind, birds, insects, water, sparse livestock.
+- Shale Vault ambience: enclosed air, grit, low structural resonance.
+- Hollow Choir ambience: restraint, silence, spatially unusual resonance.
+- UI feedback: interaction, choice, objective update, item acquisition, save/load result.
+- Story cue: the Unheard Tremor, distinct from ordinary magic effects.
+- Optional local motifs: bellfinch three-note call and location-specific creature sounds.
+
+If final audio is unavailable, use quiet, consistent placeholders. Do not use the same generic magical blast for every anomaly.
+
+## 30. Testing strategy and quality gates
+
+### 30.1 Test layers
+
+| Test layer | What it verifies | Required before |
+|---|---|---|
+| Content validation | IDs, references, conditions, quest/dialogue graph integrity | Every content import/build |
+| Unit tests | State transitions, flag evaluation, idempotent effects, save serialization | Phase 2 exit |
+| Scene tests | Entrances, exits, spawn points, collision, interaction range | Each area milestone |
+| Quest integration tests | Main and optional quest completion, branches, skip paths | Each quest batch |
+| Save/load tests | State round-trip and migration | Every release candidate |
+| Full playthrough test | Complete required route from new game to demo endpoint | Phase 7 |
+| Regression tests | Previously completed quests/flags still work after changes | Every integration build |
+
+### 30.2 Required automated checks
+
+Where tooling permits, automate:
+
+- All quest IDs referenced by data exist.
+- No undeclared quest IDs exist.
+- Exactly 23 named character IDs are registered for the slice.
+- Dialogue links resolve and no required node is unreachable.
+- All flag references resolve and enum values are valid.
+- Quest completion conditions are satisfiable.
+- No main-path objective is gated behind optional content.
+- No required path depends solely on a skill check.
+- Every one-shot scene has a completion flag.
+- Every area transition points to a valid destination and entry.
+- Every referenced asset exists or is explicitly marked as a placeholder.
+- Save serialization/deserialization preserves the required state fields.
+
+### 30.3 Required manual playthroughs
+
+Run at least these routes:
+
+**Route A — Critical path only:** Complete the prologue, town convergence, skip every optional quest, enter the Hollow Choir, and finish HC-02.
+
+**Route B — Broad regional exploration:** Complete every optional quest available in the slice, including the Aldermere encounter, then finish the main route.
+
+**Route C — Alternate dialogue:** Select skeptical, blunt, playful, and cautious options across the game; verify the main story remains completable and responses remain coherent.
+
+**Route D — Failed or unavailable checks:** Fail every optional skill check or omit required companion context where possible; verify fallback content and no softlock.
+
+**Route E — Save/reload regression:** Save at multiple mid-quest points, reload, and verify state, items, NPC placement, party, puzzle state, and one-shot scenes.
+
+### 30.4 Defect severity
+
+- `BLOCKER`: prevents new game, main-path progression, save/load, or demo completion.
+- `CRITICAL`: corrupts quest state, loses required content, duplicates party/NPCs, or causes unrecoverable softlock.
+- `MAJOR`: breaks an optional quest, major dialogue branch, area transition, or required presentation cue.
+- `MINOR`: visual/audio/polish issue with a safe workaround.
+- `COSMETIC`: non-blocking alignment, spacing, or placeholder issue.
+
+No Blocker or Critical defect may remain in the handoff build. Major defects must be documented and accepted explicitly if deferred.
+
+## 31. Expanded implementation milestones and exit artifacts
+
+The phase sequence in Section 14 remains authoritative. The following details make each phase's expected output explicit.
+
+| Phase | Required artifacts | Exit gate |
+|---|---|---|
+| 0. Repository audit | `IMPLEMENTATION_PLAN.md`, architecture map, issue register, build/test commands | Owner can understand what will be reused and what is missing |
+| 1. Movement and area flow | Playable movement, interaction test object, two connected spaces, spawn/return table | No lost state across an area transition |
+| 2. Narrative foundation | Dialogue runtime, quest state service, flag registry, journal, save/load, validation script | PRO-01 survives save/reload without duplicated effects |
+| 3. Shale Vault prologue | Required Shale Vault spaces, PRO-01/02/03, puzzle, camp/creature inserts | Prologue playable end-to-end from a fresh save |
+| 4. Caer Veyr convergence | Required town districts, CV-01/02/03, party recruitment, town state | Ilyra meets and recruits both companions; state survives reload |
+| 5. Regional content | All optional area content and quests, Aldermere first contact | Optional routes work and cannot block the critical route |
+| 6. Hollow Choir | Layer One spaces, HC-01/02, endpoint reveal, completion save | Full slice reaches demo endpoint from critical-path-only route |
+| 7. Release candidate | Final regression, content validation, build instructions, changelog, test report | Reproducible build with no Blocker/Critical defects |
+
+A phase is not complete because the relevant files exist. It is complete only when its exit gate has been played or tested and the evidence is recorded.
+
+## 32. Risks and mitigations
+
+| Risk | Impact | Mitigation |
+|---|---|---|
+| Existing architecture does not support data-driven dialogue/quests | Scope and refactor risk | Audit first; add a small adapter rather than replacing core architecture |
+| Quest logic duplicated in scenes and content | State drift and difficult revisions | Single content source; validation and stable IDs |
+| Optional content accidentally gates the main path | Softlock/player frustration | Automated skip-path check and critical-path-only playthrough |
+| Companion followers obstruct navigation | Broken exploration | Simple formation, safe reposition, staged scenes at narrow points |
+| Ambiguous skill-check values become hard-coded | Future progression rework | Capability adapter and externalized temporary thresholds |
+| 23-character cap expands through ambient dialogue | Content and production creep | Lock registry IDs; ambient NPCs use generic non-persistent barks only |
+| Mystery is explained too early | Narrative damage | Keep hidden truth out of player-facing content; restrict implementation to authored reveals |
+| Whimsy undercuts serious scenes | Tone drift | Apply tonal guide; optional inserts; scene-level tone review |
+| Map grows beyond playable slice | Production overrun | Implement only area registry and defined subareas; block off distant content |
+| Placeholder assets become permanent by accident | Visual inconsistency | Placeholder naming/registry and replacement checklist |
+| Save interruption corrupts data | Lost progress | Atomic save/write validation and multi-point recovery tests |
+| Agent adds new content to solve a missing link | Canon drift | Report blockers; use reversible neutral fallback only when non-canonical |
+
+## 33. Change control and content revisions
+
+Any change to the following requires Project Owner approval:
+
+- Protagonist identity, motivation, relationship, starting specialization, or selected demo lead.
+- Named-character roster or 23-person budget.
+- Quest count, quest title, main/optional status, or critical-path order.
+- Authored dialogue branch that changes character meaning or consequence.
+- Hush/Hollow Choir/Aldermere revelation or any full-game ending detail.
+- Scope, region boundary, or demo endpoint.
+- Level/proficiency/feat rules that establish final numerical behavior.
+- Engine, core architecture, combat model, or save-system replacement.
+
+The agent may make reversible technical improvements and correct obvious implementation defects without approval if player-facing meaning, scope, and content remain unchanged. Every such change must be recorded.
+
+### 33.1 Change request format
+
+Use this record for proposed changes:
+
+```text
+CHANGE ID:
+AFFECTED DOCUMENT / ID:
+CURRENT REQUIREMENT:
+PROPOSED CHANGE:
+REASON:
+PLAYER-FACING IMPACT:
+SCOPE / TECHNICAL IMPACT:
+REVERSIBILITY:
+OWNER DECISION: OPEN / APPROVED / REJECTED
+```
+
+Do not merge unapproved canon changes into the main content branch.
+
+## 34. Final deliverable package
+
+The final vertical-slice handoff is not just an executable. It must include:
+
+1. Source project in its reproducible repository state.
+2. Playable build or exact build/run instructions for the supported platform.
+3. README with controls, install/run steps, known limitations, and demo completion route.
+4. Content data for quests, objectives, dialogue, flags, areas, encounters, and items.
+5. Area and transition registry.
+6. Character/party registry and list of implemented versus staged companions.
+7. Save schema/version and migration note.
+8. Automated content validation output.
+9. Acceptance-test results with pass/fail and reproducible steps.
+10. Known-issues list with severity and workarounds.
+11. `IMPLEMENTATION_STATUS.md`, `IMPLEMENTATION_DECISIONS.md`, and `CONTENT_ISSUES.md`.
+12. Build identifier and package/change log.
+
+### 34.1 Final completion definition
+
+The vertical slice is complete only when:
+
+- A new player can start from a clean save and reach the endpoint without developer intervention.
+- The required prologue, convergence, and Hollow Choir content is implemented.
+- All 15 authored quest IDs are present, with optional quests skippable.
+- All 23 registered named characters are handled within the budget; no extra named character is introduced.
+- All required authored dialogue and branches are represented accurately.
+- The player can save, quit, reload, and continue without state corruption.
+- The demo ends at HC-02 with `DEMO_COMPLETE = TRUE` and does not reveal later story secrets.
+- The complete test route and package instructions are reproducible by another developer.
+
+## 35. Required implementation report template
+
+At each milestone, the agent should provide a concise report in this form:
+
+```text
+MILESTONE:
+BUILD ID:
+PLAYABLE ROUTE:
+AREAS COMPLETE:
+QUESTS COMPLETE:
+SYSTEMS IMPLEMENTED:
+SYSTEMS PLACEHOLDER:
+ACCEPTANCE TESTS: PASS / FAIL / NOT RUN
+SAVE/LOAD RESULT:
+KNOWN DEFECTS: [ID, severity, reproduction, workaround]
+TECHNICAL ASSUMPTIONS ADDED:
+CONTENT ISSUES / OWNER DECISIONS NEEDED:
+FILES CHANGED:
+HOW TO RUN THE BUILD:
+NEXT MILESTONE:
+```
+
+Do not report a milestone as complete if its exit gate has not been run. Distinguish implemented, placeholder, blocked, and not implemented.
+
+## 36. Glossary for implementation
+
+| Term | Meaning in this package |
+|---|---|
+| Project Owner | Final authority for canon, scope, and major design decisions |
+| Implementing Agent | AI or developer building the playable slice |
+| Vertical slice | A compact playable section demonstrating the intended game experience |
+| Bespoke named character | One of the 23 rostered characters with authored identity and content |
+| Ambient NPC | Generic non-persistent population filler with no unique quest or schedule |
+| Lead | Ilyra, the character directly controlled in this demo |
+| Companion | Tamsin or Corren after recruitment; not independently player-controlled |
+| Main quest | Required for demo completion |
+| Optional quest | Adds world/character depth but is not required for the critical path |
+| One-shot scene | Authored encounter that should play once after successful completion |
+| Narrative flag | Persistent state used by authored quest/dialogue logic |
+| Technical assumption | Reversible implementation choice not established by the design package |
+| Placeholder | Temporary asset or value, explicitly replaceable |
+| Critical path | Minimum main-quest route from new game to demo endpoint |
+| Demo endpoint | First Nave reveal after HC-02 |
+
+---
+
+## Revision history
+
+- **0.3:** Initial implementation handoff for the regional package and JRPG warmth pass.
+- **0.4:** Added the project contract, source authority, player journey, content scope, quest/dialogue behavior, party rules, progression constraints, UI, save/recovery, phases, acceptance tests, and reporting.
+- **0.5:** Added repository preflight, architecture boundaries, formal quest/dialogue schemas, stable area IDs, complete narrative-flag dictionary, save/versioning contract, expanded testing strategy, risk register, change control, final delivery requirements, and implementation report template.
