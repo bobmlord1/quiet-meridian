@@ -998,3 +998,544 @@ Tamsin: "Whose?"
 84. "We should tell Maelin before anyone else acts."
 Corren: "Agreed. A rare moment when all three of us can leave with the same plan."
 85. "We should stay and learn more."
+Tamsin: "Not until we know how to get back out. We have learned that this place can show us things. We
+have no idea what happens if we stay."
+On return to Caer Veyr, Maelin asks for a concise report and Sera asks to examine the pattern copy. The
+player chooses how the discovery should be handled; the demo ends after the report is delivered.
+Final player choices:
+86. Joint report: "The three of us saw the same thing. Put our accounts together."
+Maelin: "Then I will record all three accounts together. At least no one can claim we changed our stories
+to suit our offices."
+87. Collegium-first: "Sera should examine the pattern before the offices decide what it means."
+Sera: "I will study it. I cannot promise I will understand it."
+88. Security-first: "Secure the ridge. We can argue over the record after no one is in danger."
+Tamsin: "I will put guards on the road before nightfall."
+The selected report approach changes the closing dialogue and saved report flag. All routes end on the
+same unresolved image of Aldermere.
+
+10. Progression opportunities (non-numeric)
+These are authored opportunities for the proficiency/feat system, not automatic XP awards. The systems
+specification will determine how learning is recorded, how often proficiency changes, and what
+constitutes sufficient practice. Repeating the same trivial action must not grant additional progress.
+
+ Quest                        Demonstrated learning        Potential discipline          Reward behavior
+
+
+
+
+                                          WORKING DESIGN DOCUMENT • 20
+<PARSED TEXT FOR PAGE: 21 / 31>
+                                                                    THE VEYR MARCH | REGIONAL DESIGN PACKAGE
+
+
+
+                             Field preparation and                                      Establishes baseline
+    PRO-01                                                 Fieldcraft / Observation
+                             reading site conditions                                    competence; no free level
+
+                             Pattern analysis and safe     Learned Arts / Historical    Optional research note;
+    PRO-02
+                             interaction                   Knowledge                    feat prerequisite evidence
+
+                             Assessing soil, season, and                                Optional practice
+    BF-01                                                  Observation / Fieldcraft
+                             anomalous growth                                           opportunity
+
+                             Interviewing witnesses
+                                                                                        Relationship and journal
+    BF-02                    and distinguishing            Diplomacy / Observation
+                                                                                        outcome
+                             memory from record
+
+                             Tracking marks and                                         Optional technique
+    GO-01                                                  Fieldcraft / Observation
+                             interpreting a route                                       prerequisite evidence
+
+                             Inspecting a structure and    Observation /                Optional investigation
+    GO-02
+                             testing a hypothesis          Engineering-like craft       record
+
+                             Reading current, rope
+    SM-01                    tension, and witness          Fieldcraft / Observation     Practical route access
+                             accounts
+
+                             Understanding custom          Cultural Knowledge /
+    SU-01                                                                               Local tradition record
+                             without dismissing it         Diplomacy
+
+                             Comparing conflicting         Historical Knowledge /
+    CV-04                                                                               Archive clue
+                             historical documents          Research
+
+                             Applying pattern
+                                                           Learned Arts /               First-layer record and
+    HC-01                    knowledge under
+                                                           Observation / Tactics        possible feat eligibility
+                             pressure
+
+                             Coordinating expertise                                     Narrative relationship
+    HC-02                                                  Leadership / Party Tactics
+                             under uncertainty                                          outcome
+
+
+
+No quest awards a character level by itself. Any actual level advancement remains governed by the
+separate metaphysical progression system.
+
+11. Quest recovery and failure behavior
+     If the player refuses an optional quest, it remains available until the end of the demo.
+     If the player fails a skill check, provide partial information or a second investigative route.
+     If the player leaves a regional area mid-quest, quest state persists.
+     No NPC can die in the first slice as a result of an optional decision.
+     No single optional quest is required to enter the Hollow Choir.
+     If WAYFINDER_HAS_PATTERN is true but the panel was scarred, the puzzle is still solvable with a
+      companion hint.
+     Companion availability is guaranteed after CV-03; relationship choices change dialogue, not
+      recruitment.
+
+
+                                        WORKING DESIGN DOCUMENT • 21
+<PARSED TEXT FOR PAGE: 22 / 31>
+                                                                   THE VEYR MARCH | REGIONAL DESIGN PACKAGE
+
+
+12. Demo completion and handoff state
+The demo ends after HC-02. Save the following:
+   All completed quest IDs.
+   All persistent flags in Section 3.
+   Current lead and active party.
+   Current map and position.
+   Inventory and quest items.
+   Any optional clue records.
+   The selected final report approach.
+The closing scene should communicate that the Hollow Choir is connected to a place that the March's
+accepted history says should not exist. It must not reveal the final sacrifice, the full nature of the Hush,
+or the complete cosmological explanation.
+
+13. JRPG warmth and character-encounter inserts
+This section adds small authored character moments to the existing quest graph. These scenes do not
+add quest IDs, bespoke named characters, required progression gates, or level rewards. Each insert uses
+the existing 23-character roster. The scenes should be implemented as optional dialogue or brief
+environmental encounters so players can enjoy them without slowing the main story.
+
+13.1 PRO-01 — Camp meal: The respectable portion
+Trigger: Optional conversation at the Shale Vault camp before entering the Broken Stair.
+Participants: Ilyra, Vessa, Kael, Sive.
+State: Set CAMP_MEAL_SCENE_SEEN = TRUE; do not replay after it is set.
+Kael: "Four portions. I gave myself the larger one because I carried the pot all the way up here."
+Sive: "That is not how sharing works."
+Kael: "It is how carrying a heavy pot works."
+Vessa: "We have not entered the ruin and already we are arguing over supplies. Excellent."
+Ilyra: "Should I record the extra portion as a field expense?"
+Kael: "Only if you record the smaller portions as a failure of leadership."
+Player choices:
+89. [Playful] "I can resolve this scientifically. Everyone trades bowls until they are satisfied."
+Sive: "That is not science. That is a committee with spoons."
+Vessa: "A promising idea. You may have a future in the Collegium. They love a committee."
+90. [Practical] "We should eat before the weather changes."
+Kael: "At last, someone who understands that food gets cold while we argue."
+91. [Curious] "What did the previous expedition eat?"
+Vessa: "Hard bread, cold beans, and a cook who believed pepper could fix anything."
+
+13.2 PRO-02 — Dust Gallery: The chalk-mite
+Trigger: Inspect the pale mineral seam after recovering the first stone piece. Set CHALK_MITE_OBSERVED = TRUE
+when the scene resolves.
+Participants: Ilyra, Kael, Sive.
+
+
+
+                                          WORKING DESIGN DOCUMENT • 22
+<PARSED TEXT FOR PAGE: 23 / 31>
+                                                                    THE VEYR MARCH | REGIONAL DESIGN PACKAGE
+
+
+Encounter: A tiny stone-colored, gecko-like creature emerges from a crack and steals survey chalk. It is harmless,
+not a named pet, and not a persistent companion.
+Ilyra: "Is that a little animal? It has just stolen my chalk."
+Kael: "It has your chalk."
+Sive: "It may feed on the pale deposits in the stone. Do not scare it; I want to see where it goes."
+Kael: "I was not going to. We are the ones trespassing in its home."
+Player choices:
+92. [Gentle] "Leave a little chalk near the crack. It can have that instead."
+The creature drops the stolen chalk, takes the piece left for it, and slips back into the crack. Ilyra: "It
+traded. I am putting that in the report."
+93. [Observation Check] "It is following the pale mineral seam. It may be feeding on the residue."
+Sive: "That is plausible. Annoyingly plausible." Gain optional field note and set CHALK_MITE_OBSERVED = TRUE.
+94. [Playful] "I think it has already claimed the site."
+Kael: "Then we should ask its permission before we leave."
+
+13.3 CV-01 — Wayfarer's Rest: The house special
+Trigger: Optional meal conversation after lodging is secured. Set BRAM_STEW_SCENE_SEEN = TRUE after the
+conversation.
+Participant: Bram, with Ilyra.
+Bram: "House special tonight: root vegetables, river barley, and a little pepper. There is one more
+ingredient, but I only tell you what it is if you guess wrong."
+Ilyra: "Is that part of the recipe, or part of the entertainment?"
+Bram: "It is now. The last version was too easy to guess."
+Player choices:
+95. [Curious] "What is the hidden ingredient?"
+Bram: "Patience. It has to simmer all afternoon."
+Ilyra: "Patience is not an ingredient."
+Bram: "Not if you are determined to be difficult."
+96. [Playful] "I would like to file a formal challenge against the stew."
+Bram: "Very good. The stew has been expecting you."
+97. [Sincere] "It smells wonderful. Thank you."
+Bram: "There. Someone who knows how to accept a meal. Eat while it is hot."
+
+13.4 CV-02 — Market square: Three explanations
+Trigger: Optional ambient interaction after the Unheard Tremor. Set MARKET_RUMOR_SCENE_SEEN = TRUE after the
+vignette.
+Actors: Generic ambient citizens only; they are not named or persistent NPCs.
+Three citizens offer competing explanations for the dry fountain: a blessing, a hidden water pipe, or a
+decorative basin that people have somehow misremembered. A child places a copper button on the rim
+and says, "For the water, when it remembers." An adult gently guides the child away from the crowd.
+This scene creates warmth and local color without establishing the button as a magical object or creating
+a new quest.
+
+
+                                          WORKING DESIGN DOCUMENT • 23
+<PARSED TEXT FOR PAGE: 24 / 31>
+                                                                      THE VEYR MARCH | REGIONAL DESIGN PACKAGE
+
+
+13.5 CV-03 — Companion walk: Three unresolved disputes
+Trigger: Optional party conversation after CV-03 while walking from Castellan's Hall toward the Market Ward. Set
+CV03_PARTY_BANTER_SEEN = TRUE after playback.
+Participants: Ilyra, Tamsin, Corren.
+Corren: "You volunteered before the Castellan had finished her sentence."
+Tamsin: "You waited until she had finished."
+Corren: "I was listening."
+Tamsin: "You were preparing your reply."
+Corren: "Both can be true."
+Ilyra: "I thought that went better than expected."
+Tamsin: "It did. We all left with the same assignment."
+Corren: "And we left with only three disagreements. I would call that progress."
+
+13.6 BF-01 — Barleyfold: The bell-goat
+Trigger: Optional inspection near the affected field. Set BARLEYFOLD_LATCH_REPAIRED = TRUE only if the player
+repairs the latch.
+Participant: Lysa.
+Encounter: A farm goat repeatedly steps over the same low fence instead of using the open gate. It wears an
+ordinary small bell with an uneven two-note jingle.
+Lysa: "The gate is open. It knows the gate is open. It has known for six years. It still jumps the fence."
+Ilyra: "Perhaps it likes the fence better."
+Lysa: "It dislikes being told what to do. We have that much in common."
+Player choices:
+98. [Playful] "Have you tried asking politely?"
+Lysa: "Every morning. Still waiting for an apology."
+99. [Observation Check] "It steps over the same loose board each time. The board may be easier than
+    the gate latch."
+Lysa: "I fixed that board twice. I am starting to think the goat is doing it on purpose."
+100.    [Practical] "I can mend the latch while I'm here."
+Lysa: "That would help. Do not tell the goat. It will think I am taking its side."
+Outcome: BARLEYFOLD_LATCH_REPAIRED = TRUE; minor supplies. Do not overwrite LYSA_TRUST, which
+records the main BF-01 resolution.
+
+13.7 BF-02 — Aldermere: Ordinary things first
+Trigger: After Mira's first greeting and before the player asks about the settlement's history. Set
+ALDERMERE_DOMESTIC_SCENE_SEEN = TRUE after the exchange.
+Participants: Mira, Orin, Dalen, Ilyra.
+Mira is keeping a cloth over a cooling loaf while Orin insists the visitors should remain outside. Dalen
+calls from the mill because the wheel has stopped again.
+Mira: "If you have questions, ask me after the bread cools. If you ask now, Orin will answer for me. He
+has never been good at describing bread."
+Orin: "I can describe bread perfectly well."
+Mira: "You once described a loaf as 'structurally sound'."
+
+
+                                           WORKING DESIGN DOCUMENT • 24
+<PARSED TEXT FOR PAGE: 25 / 31>
+                                                                     THE VEYR MARCH | REGIONAL DESIGN PACKAGE
+
+
+Dalen: "It was structurally sound. You could have built a wall with it."
+Orin: "It kept for a week."
+Mira: "So would a paving stone."
+Player choices:
+101.    [Warm] "I would be happy to wait. It smells wonderful."
+Mira: "Good. Someone here understands the important questions."
+Outcome: ORIN_GUARD = LOWERED.
+102.    [Direct] "We need to understand why this place has appeared."
+Orin: "Then ask. But don't speak about us as if we're an exhibit."
+Outcome: ORIN_GUARD = GUARDED.
+103.    [Playful] "I have met scholars who would classify that loaf as a building material."
+Dalen: "Then I would like to see their oven."
+Outcome: ORIN_GUARD = LOWERED.
+This scene deliberately grounds the impossible settlement in food, family teasing, and a miller's practical
+concern. Its inhabitants do not know they are supernatural.
+
+13.8 GO-01 — Grey Orchard: The bellfinch
+Trigger: Optional conversation with Harl near the woodland path. Set BELLFINCH_SCENE_SEEN = TRUE after the
+exchange.
+Ilyra: "Does the bellfinch always sing before it rains?"
+Harl: "No. Sometimes it sings after the rain. Sometimes it sings because it is a bird and birds do that."
+Ilyra: "That makes it a poor weather guide."
+Harl: "It is a very reliable bird. Just not at predicting weather."
+The bellfinch is a recurring local bird species, not an individual named creature or an explicit omen. Its
+three-note descending call can recur faintly near Choir Ridge.
+
+13.9 GO-02 — Old Watchtower: Maintenance ritual
+Trigger: Optional interaction with Edric after inspecting the bell chamber. Set EDRIC_RITUAL_SCENE_SEEN = TRUE
+after the exchange.
+Edric: "The bell casing sticks when the weather changes. I tap it twice. Does not fix a thing, but I have
+done it for twenty years. Hard habit to break."
+Ilyra: "You think the bell knows you are doing it?"
+Edric: "No. But after twenty years, I have earned the right to complain about it."
+
+13.10 SM-01 — Southern Meadows: The river has right of way
+Trigger: First conversation with Jory after he explains the empty crossing. Set JORY_BANTER_SCENE_SEEN = TRUE
+after the exchange.
+Jory: "People think a ferry is just a boat and a rope. It is mostly a way of arguing with the river and
+hoping the river lets you win."
+Ilyra: "Does the river ever agree?"
+Jory: "No. That is why I do all the talking."
+If Ansel is present:
+
+
+
+                                          WORKING DESIGN DOCUMENT • 25
+<PARSED TEXT FOR PAGE: 26 / 31>
+                                                                     THE VEYR MARCH | REGIONAL DESIGN PACKAGE
+
+
+Ansel: "I brought a weatherproof map of the crossing."
+Ilyra: "It is already wet."
+Ansel: "The weather has been unusually persistent."
+Jory: "That map has more river on it than the actual river."
+Ansel: "It is a useful feature. Shows you where not to stand."
+
+13.11 SU-01 — Three-Stone Rise: A pocket-sized promise
+Trigger: Optional conversation with Nessa at the Three-Stone Rise. Set NESSA_CUSTOM_SCENE_SEEN = TRUE after the
+exchange.
+Ilyra: "Does it have to be something valuable?"
+Nessa: "No. It should be something small you will notice is missing. That is what makes you remember
+leaving it."
+Ilyra: "Why a button, then?"
+Nessa: "Everyone has a button. Most people do not miss one until the wind gets through the gap."
+Player choices:
+104.     [Warm] "I'll leave a button from my travel coat."
+Nessa: "Then you will remember this road. And you will have to mend your coat when you get home."
+105.     [Curious] "Does anyone collect the offerings?"
+Nessa: "Sometimes the rain takes them. Sometimes the birds do. Sometimes a child finds one. The
+promise belongs to the person who left it."
+106.     [Skeptical] "It won't change whether someone gets home."
+Nessa: "No. But it might remind them to watch their step and keep going carefully."
+
+13.12 HC-01 — Resonant Gallery: An echo with poor manners
+Trigger: After the party speaks near the first recess. The room repeats the final word of a spoken sentence a
+moment later, from the wrong direction. Set HC_ECHO_SCENE_SEEN = TRUE after the first response.
+Tamsin: "Keep your voices low."
+Echo: "Low."
+Corren: "I have been interrupted by people with better manners."
+Echo: "Architecture."
+Ilyra: "It is only repeating the last word. It is not answering us."
+Tamsin: "Then stop talking to it. We have work to do."
+Corren: "At last, a plan we can all follow without another meeting."
+The echo stops after the party moves deeper into the chamber. It is a moment of uncanny levity, not a
+sentient comic character.
+
+13.13 HC-01 — Split Passage: Who carries the notebook?
+Trigger: Optional party banter before choosing a route. Set HC_NOTEBOOK_BANTER_SEEN = TRUE after playback.
+Corren: "Ilyra, are you writing all of this down?"
+Ilyra: "Yes."
+Tamsin: "Then why are you carrying the field kit, the lamp, and the notebook?"
+Ilyra: "Because you both said you had a free hand."
+Corren: "I said I would help. I did not offer to carry the entire archive."
+
+                                          WORKING DESIGN DOCUMENT • 26
+<PARSED TEXT FOR PAGE: 27 / 31>
+                                                                     THE VEYR MARCH | REGIONAL DESIGN PACKAGE
+
+
+Tamsin: "I am carrying the rope."
+Ilyra: "It is tied to your belt. You are not actually holding it."
+Tamsin: "It is still with me. That counts."
+Player choice: "I'll carry the notebook. You two can negotiate the lamp." / "Corren, you have the free
+hand." / "Tamsin, you volunteered for the rope; take the notebook too."
+Each option produces a short companion response only. No inventory penalty or hidden relationship
+gate.
+
+13.14 Tonal safety and implementation rules
+   The inserts are optional except where explicitly listed as a required quest step.
+   No insert adds a named character; the chalk-mite, bell-goat, and bellfinch are generic
+    creatures/species and do not have quest identity.
+   The bellfinch's three-note call is an atmospheric motif, not a confirmed explanation for the Hollow
+    Choir.
+   The chalk-mite must not become a combat pet or recurring mascot.
+   The Aldermere domestic scene must precede any heavy exposition about the settlement's impossible
+    status.
+   The Hollow Choir echo must be brief and must not turn the dungeon into a comedy space.
+   Character affection should emerge through shared history, practical help, and teasing; do not force
+    instant friendship.
+   Keep scene lengths short. Most optional inserts should take 20–60 seconds to read or play.
+
+
+14. Dialogue pass notes and remaining continuity checks
+   Primary dialogue edits: Vessa, Kael, Sive, Bram, Tamsin, Corren, Sera, Maelin, Edrin, Oren, Hesta,
+    Pellia, Lysa, Mira, Orin, Dalen, Harl, Jory, Ansel, Nessa, and the party exchanges in the Hollow Choir.
+   Voice calibration: Vessa now teaches through practical advice; Kael speaks in concrete field terms;
+    Sive remains incisive without sounding like a debate exercise; Tamsin favors observable facts and
+    safety; Corren remains polished but speaks plainly when action is needed; Ilyra expresses curiosity
+    through specific observations; Nessa is warm and grounded rather than cryptic.
+   Clarity edits: lines now identify the relevant object, event, or uncertainty more explicitly. Several
+    replies that previously sounded like aphorisms have been rewritten as direct answers to the
+    question asked.
+   Continuity correction: Vessa is not present in the Sealed Chamber and no remote communication
+    method is established. Her response has been moved to the return-to-camp scene. Do not spawn her
+    in the chamber or play a remote voice.
+   Continuity item for implementation: the main quest-flow arrow lists optional quests in sequence, but
+    Section 4 states they are freely orderable after CV-03. Implement them as parallel optional branches,
+    not a mandatory chain.
+   Continuity item for implementation: BF-02 is described as available after the Aldermere
+    manifestation appears, while its unlock condition references either BF-01 completion or
+    TOWN_STATE = INVESTIGATING. Use ALDERMERE_VISIBLE as the actual gate; the first Overlook
+    visit should set it through the scripted reveal.
+   Continuity item for implementation: the First Nave report choice refers to the same three-note
+    phenomenon, but the final line says the closing image is Aldermere. Stage the reflection as an
+    identifiable settlement image without implying the full settlement has already materialized.
+
+
+                                         WORKING DESIGN DOCUMENT • 27
+<PARSED TEXT FOR PAGE: 28 / 31>
+                                                           THE VEYR MARCH | REGIONAL DESIGN PACKAGE
+
+
+   Continuity item for implementation: Sive uses they/them pronouns in this document. Preserve those
+    pronouns in dialogue tags, barks, journals, and implementation data.
+   No numerical proficiency thresholds, new named characters, new quests, or new level rewards are
+    introduced by this dialogue pass.
+
+
+
+
+                                    WORKING DESIGN DOCUMENT • 28
+<PARSED TEXT FOR PAGE: 29 / 31>
+                                                               THE VEYR MARCH | REGIONAL DESIGN PACKAGE
+
+
+
+15. Dialogue QA — v0.5 editorial standard and corrections
+This pass treats dialogue as spoken performance, not polished lore prose. A line must make sense when
+heard once, in context, without the player having to reread it to infer the intended meaning. Characters
+may be clever, poetic, formal, or eccentric, but they must still be clear about what they mean.
+
+15.1 First-read clarity rules
+   Name the object before giving instructions about it. If a character mentions a tool, explain what it is
+    or show it in the scene before relying on the term.
+   Give the reason for a warning when the reason is not obvious. “Do not touch that” should be
+    followed by what could happen, or by a visible demonstration.
+   Avoid metaphors that obscure the practical meaning of a line. A memorable phrase is not useful if
+    the player cannot tell what action it describes.
+   Keep player choices answer-shaped. A response to “What happened?” should report an observation,
+    not introduce an unrelated slogan or abstract position.
+   Use concrete nouns and active verbs. Avoid chains of abstract terms such as “the pattern’s
+    relationship to the region’s continuity” in ordinary conversation.
+   Do not make characters explain information they have no reason to know. Separate observation,
+    inference, rumor, and confirmed fact.
+   Read every exchange aloud. If a line sounds like a written maxim rather than something this
+    character would say in this situation, rewrite it.
+
+15.2 Tool and archaeology continuity: the surface kit
+The earlier “rubbing kit” instruction was unclear and implied an unsafe or unexplained procedure. The
+revised scene uses a surface kit containing a soft brush, a hand-lamp, and field paper. The brush clears
+loose dust; the lamp reveals shallow marks through angled light. The player is explicitly told not to
+scrape the panel or press paper or tools against it until its surface has been examined. Ilyra sketches the
+visible marks on the field paper and makes a hand-drawn pattern copy. The quest item is therefore
+called “pattern copy,” not “rubbing.” Metal tools are not forbidden as an unexplained rule; the concern is
+scratching an unknown, potentially delicate surface.
+
+15.3 Character voice guide
+Character                                             Voice direction
+
+Ilyra / Wayfinder                                     Curious, observant, earnest, occasionally playful.
+                                                      She asks specific questions and describes what
+                                                      she sees. She should not sound like a detached
+                                                      lecturer or a constant source of quips.
+Tamsin / Warden                                       Direct, practical, protective. Uses short sentences
+                                                      under pressure. Humor is dry and usually
+                                                      accidental. Avoid making her bark orders in
+                                                      every scene.
+Corren / Envoy                                        Polished and socially alert, but not needlessly
+                                                      ornate. Uses wit to defuse tension or expose a
+                                                      contradiction. In danger, he becomes plain-
+                                                      spoken.
+
+
+                                      WORKING DESIGN DOCUMENT • 29
+<PARSED TEXT FOR PAGE: 30 / 31>
+                                                               THE VEYR MARCH | REGIONAL DESIGN PACKAGE
+
+
+Vessa                                                 Experienced expedition leader. Gives concrete
+                                                      instructions and explains the reason for
+                                                      precautions. Authority comes from competence,
+                                                      not aphorisms.
+Kael                                                  Practical field hand with warm, grounded humor.
+                                                      Talks about equipment, weather, footing, food,
+                                                      and people. Avoid generic “wise companion”
+                                                      phrasing.
+Sive                                                  Competitive scholar: precise, skeptical,
+                                                      occasionally cutting. Their intelligence should
+                                                      appear in what they notice, not in elaborate
+                                                      debate-club sentences. Preserve they/them
+                                                      pronouns.
+Nessa                                                 Warm, patient, rooted in local practice. She
+                                                      explains customs plainly without becoming
+                                                      cryptic or delivering universal life lessons.
+Bram                                                  Hospitable, gently theatrical, fond of small jokes.
+                                                      He should sound like an innkeeper entertaining a
+                                                      guest, not a narrator delivering punchlines.
+Lysa and other rural characters                       Practical and specific. They begin with the
+                                                      immediate problem affecting their work or
+                                                      family, not with theories about the ancient
+                                                      mystery.
+
+
+15.4 Continuity and clarity corrections still required during implementation
+   The surface kit must be shown and briefly explained during expedition preparation before Vessa
+    refers to its contents. Do not make “surface kit” a mysterious item name with no explanation.
+   The Sealed Chamber scene must not play Vessa’s response remotely unless a communication device
+    or magical communication method has already been established. Preferred implementation: move
+    Vessa’s approval to the return-to-camp conversation.
+   The optional regional quests are parallel branches after CV-03. The quest-flow diagram must not
+    imply they form a mandatory sequence.
+   BF-02 is gated by ALDERMERE_VISIBLE. The first Overlook visit after the regional investigation
+    begins triggers the reveal and sets the flag. BF-01 completion is not a mandatory requirement.
+   At HC-02, the reflection should show only a partial, distant settlement image: mill wheel, road, and lit
+    window. Do not imply the full settlement has physically appeared at this point.
+   The three-note sound is heard at the fountain, the Aldermere manifestation, and the Hollow Choir.
+    Dialogue should describe the similarity without claiming a proven common cause.
+   The “rubbing” item is renamed “pattern copy” throughout quest text and UI. Update item registry,
+    objective text, journal entries, and companion barks to match.
+   The dialogue choice in the Shale Vault must not offer a “rubbing” action after the surface-kit
+    instruction. Use “copy the pattern” consistently.
+
+
+
+
+                                      WORKING DESIGN DOCUMENT • 30
+<PARSED TEXT FOR PAGE: 31 / 31>
+                                                               THE VEYR MARCH | REGIONAL DESIGN PACKAGE
+
+
+15.5 Editorial acceptance checklist
+☐ A first-time player can identify every object, person, location, and action referenced in the line.
+☐ The response answers the question or reacts to the immediately preceding action.
+☐ The line can be spoken naturally in one breath or is intentionally broken into playable beats.
+☐ The character’s vocabulary and humor match their established voice.
+☐ No metaphor replaces an instruction the player needs to understand.
+☐ No unexplained technical or scholarly term is required to understand a critical interaction.
+☐ The dialogue does not state an inference as a confirmed fact.
+☐ Player choices are meaningfully distinct without forcing a moral-alignment reading.
+☐ Branch outcomes, flags, pronouns, quest gates, and scene triggers remain consistent.
+
+15.6 Scope of this pass
+216 existing dialogue or instruction paragraphs were directly rewritten, with terminology normalized
+across the document. The quest structure and progression rules were not redesigned. This is an editorial
+revision, not a canon expansion. Any new factual detail about tools or procedures must remain
+consistent with the surface-kit definition above.
+
+
+
+
+                                      WORKING DESIGN DOCUMENT • 31
