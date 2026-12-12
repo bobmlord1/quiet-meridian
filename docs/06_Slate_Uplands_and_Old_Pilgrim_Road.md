@@ -1,0 +1,87 @@
+<PARSED TEXT FOR PAGE: 1 / 2>
+                                                               THE VEYR MARCH | REGIONAL DESIGN PACKAGE
+
+
+
+
+Region Document — Slate Uplands and
+Old Pilgrim Road
+Document ID: VM-REG-06
+Version: 0.2
+Status: Proposed vertical-slice content
+
+1. Area purpose
+The Slate Uplands are a transition zone between the inhabited March and the Choir Ridge. The Old
+Pilgrim Road is an older route that predates the current town walls and remains associated with local
+religious customs.
+This area should prepare the player for the Hollow Choir without revealing too much. It is a place of
+wind, exposed stone, old markers, and long views.
+
+2. Geography
+A road branches east from the upper edge of Caer Veyr, climbing through low slate outcrops. The path
+passes several old pilgrim stones before reaching a sheltered plateau and the approach to Choir Ridge.
+Subareas:
+1. Lower Pilgrim Road: a worn road with occasional cairns and roadside niches.
+2. Three-Stone Rise: three standing stones with shallow grooves and a view toward the valley.
+3. Abandoned Quarry Spur: optional short side path; contains tool marks and a blocked cut.
+4. Pilgrim Shelter: small roofed shelter used by travelers; contains a Hearthbound offering niche.
+5. Choir Ridge Approach: visible entrance route to the Hollow Choir, secured until the main quest
+    grants access.
+
+3. Named characters appearing here
+   Nessa Orl may travel to the Pilgrim Shelter during the related optional quest.
+   Ansel Thatch may appear at the lower road as a passing trader if the player has met him in the
+    Southern Meadows.
+No new named NPC is introduced in this area.
+
+4. Quest SU-01 — The Pilgrim's Measure
+Quest giver: Nessa Orl at the Old Shrine in Caer Veyr.
+Premise: Nessa asks the player to restore a small offering at the Three-Stone Rise. She explains that the
+custom is not meant to appease a god; it marks a promise made by travelers to return safely and
+remember those who did not.
+Objectives:
+1. Speak with Nessa in Caer Veyr.
+2. Travel to the Three-Stone Rise.
+
+
+
+                                       WORKING DESIGN DOCUMENT • 1
+<PARSED TEXT FOR PAGE: 2 / 2>
+                                                              THE VEYR MARCH | REGIONAL DESIGN PACKAGE
+
+
+3. Inspect the three grooves.
+4. Restore the offering using a simple item found nearby or a carried supply.
+5. Decide whether to leave the old marker untouched or record its unusual alignment.
+Choices:
+   Respect the custom: restore the offering and leave the stones alone. PILGRIM_MARK = RESPECTED.
+   Document the alignment: use Observation or Historical Knowledge to record a geometric relation
+    that matches the Shale Vault pattern. PILGRIM_MARK = DOCUMENTED.
+   Question the custom: ask Nessa why the practice continues. She answers plainly: "Because people
+    still need to promise they'll come back." PILGRIM_MARK = QUESTIONED.
+All paths reward a local history entry and a small trust improvement with Nessa. No divine intervention
+occurs.
+
+5. Environmental storytelling
+The pilgrim stones are visibly older than the road. Their grooves are not runes in a known script. They
+may have been used to align sightlines, but the purpose is uncertain.
+A short view from the ridge should establish the Hollow Choir's location without showing its full
+interior.
+
+6. Gameplay functions
+   Light climbing and navigation.
+   One optional lore quest.
+   A controlled approach to the main dungeon.
+   No major combat encounter required.
+
+7. Implementation boundaries
+   One compact uplands map.
+   No new named character.
+   The Hollow Choir entrance remains unavailable until the main quest flag CHOIR_ACCESS_GRANTED is
+    true.
+   The Pilgrim's Measure can be completed before or after the first town investigation.
+
+
+
+
+                                      WORKING DESIGN DOCUMENT • 2
