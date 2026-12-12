@@ -1,0 +1,19 @@
+# The Veyr March — Design Documents
+
+This repository contains the current text-exported design baseline for the first vertical slice.
+
+## Document authority
+- `00_Regional_Master_and_NPC_Registry.md` coordinates scope, shared facts, roster, terminology, and cross-region continuity.
+- `01`–`07` contain the prologue, town, regional, and first-dungeon area designs.
+- `08_Vertical_Slice_Quest_Log_and_Dialogue_v0.5.md` is authoritative for quest order, objectives, dialogue, choices, and persistent quest flags. It is the latest dialogue pass.
+- `09_AI_Implementation_Handoff.md` defines implementation expectations and the progression-system constraints.
+- `10_Character_Voice_Whimsy_and_JRPG_Encounter_Guide.md` provides the tonal and encounter overlay.
+
+## Important status notes
+- Many setting names and detailed content remain working proposals unless explicitly approved by the Project Owner.
+- “Levels as Worldbuilding” is a foundational design premise. The full numerical progression formulas are intentionally deferred.
+- The first vertical slice is a compact heroic-fantasy region with three interconnected protagonists, optional regional stories, and the first layer of the Hollow Choir.
+- The quest log v0.5 includes a dialogue clarity pass and implementation continuity notes.
+
+## Format
+These files are Markdown text exports of the source design documents. Page furniture and some Word layout/table formatting have been flattened; content is intended to remain readable and version-controllable.
