@@ -53,7 +53,7 @@ This is a content and gameplay implementation specification. It does not replace
 
 The following are approved as creative directions: heroic fantasy; distant but real deities; limited divine individuals; diverse magic; three interconnected rival protagonists; lead-character control with party companions; discovery as the primary emotional theme; regional first-game stakes; mysterious antagonist; subtle science-fiction undertone; complex relationships; bittersweet long-term ending; and a touch of JRPG warmth and whimsy.
 
-The following names and specific details remain working proposals unless the Project Owner separately approves them: *The Quiet Meridian*, Veyr March, Caer Veyr, Hollow Choir, Aldermere, the Hush, individual supporting-character biographies, local faction details, precise history, and quest content. They are implementation-baseline content for this demo, but are not permission to invent additional canon beyond the documents.
+The following names and specific details remain working proposals unless the Project Owner separately approves them: The Veyr March, Caer Veyr, Hollow Choir, Aldermere, the Hush, individual supporting-character biographies, local faction details, precise history, and quest content. They are implementation-baseline content for this demo, but are not permission to invent additional canon beyond the documents.
 
 When the package labels a detail as proposed, working, provisional, or open, preserve it for the demo unless it blocks implementation. If it does block implementation, record the issue and choose the smallest reversible placeholder; do not silently convert it into permanent world canon.
 
@@ -1250,9 +1250,9 @@ Companions must:
 - If a scene is interrupted, do not mark it complete until the authored completion point.
 - Avoid repeated automatic banter on every step or map entry.
 
-### 27.4 Combat placeholder boundary
+### 27.4 Combat implementation boundary
 
-If the combat style is still unapproved, create a narrow combat adapter or a deterministic scripted encounter only if needed to make the demo playable. Do not create permanent combat architecture that constrains the future design. Keep character stats, action definitions, and encounter data separate from dialogue and quest logic.
+Implement against `docs/11_Combat_System_Specification.md`. Keep character stats, action definitions, and encounter data separate from dialogue and quest logic. Numerical values are provisional and must remain data-driven so they can be tuned after playtesting. Do not add unapproved combat mechanics or silently change the specified real-time/command-mode model. If the existing engine architecture cannot support a requirement, report the conflict and propose a reversible adapter or minimal change for Project Owner review.
 
 ## 28. UI, input, accessibility, and player feedback
 
