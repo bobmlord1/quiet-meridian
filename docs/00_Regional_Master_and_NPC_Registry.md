@@ -6,7 +6,7 @@
 
 The Veyr March — Regional Master
 and Production Register
-Project: The Quiet Meridian (working title)
+Game: The Veyr March (working title)
 Package: First Vertical Slice — Regional Design
 Document ID: VM-REG-00
 Version: 0.3
@@ -17,12 +17,7 @@ Status: Working production baseline; new details are proposals unless explicitly
 This document coordinates the regional documents and the first vertical-slice quest log. It defines shared
 facts, scope limits, terminology, named-character budget, cross-region continuity, implementation
 conventions, and acceptance criteria.
-The regional documents own the local layout and content of their areas. The Character Voice, Whimsy,
-and JRPG Encounter Guide (VM-TONE-10) owns the tonal overlay and encounter calibration; the Quest
-Log incorporates its exact implementable dialogue inserts. The Vertical Slice Quest Log owns quest
-order, objectives, dialogue, choice logic, and persistent quest flags. If a local document and the quest log
-disagree about a quest state or spoken line, the quest log is authoritative for implementation; the conflict
-must be recorded and reconciled rather than silently guessed.
+The regional documents own local layout and content. The Character Voice, Whimsy, and JRPG Encounter Guide (VM-TONE-10) owns the tonal overlay and encounter calibration; the Quest Log incorporates its implementable dialogue inserts. The Vertical Slice Quest Log owns quest order, objectives, dialogue, scene staging, choice logic, and persistent quest flags. The Combat System Specification (VM-COMBAT-11) owns the current combat direction and prototype rules; its numerical values remain provisional until playtested and approved. The AI Developer Handoff defines implementation constraints but does not override these design authorities. If documents disagree, the owning document above is authoritative; record and reconcile the conflict rather than silently guessing.
 
 2. Approved creative foundations
 The following are approved directions:
@@ -425,8 +420,7 @@ The first slice should support:
    Ilyra + Tamsin for a short security-oriented segment.
    Ilyra + Corren for a short social/investigative segment.
    Ilyra + Tamsin + Corren for the first Hollow Choir expedition.
-The precise combat command model is a systems decision. Narrative content must not assume a specific
-turn-based or real-time format.
+The current combat direction is real-time, lead-controlled party combat with a full-pause command mode, as defined in VM-COMBAT-11. Narrative content may assume that direction for staging and encounter design. Numerical combat values in VM-COMBAT-11 remain provisional and must not be treated as final balance.
 
 10. Content and production acceptance criteria
 The regional package is ready for implementation when:
@@ -447,7 +441,7 @@ The regional package is ready for implementation when:
    Exact kingdom, continent, and divine pantheon names.
    Final explanation of the Hush and Hollow Choir.
    Exact numerical level/proficiency formulas.
-   Combat format and companion command model.
+   Final combat balance and progression formulas; use VM-COMBAT-11 as the provisional implementation baseline.
    Exact map dimensions and movement speed.
    Final economy and item pricing.
    Full-game ending mechanics and branching structure.
