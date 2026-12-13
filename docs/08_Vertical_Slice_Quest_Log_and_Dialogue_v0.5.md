@@ -66,8 +66,7 @@ specialization without being mandatory for critical progress.
                                                                                 Shale Vault
 
                                                                                 Preserved, scarred, or
- VAULT_PANEL_STATE         enum                       unset
-                                                                                unstable panel
+ VAULT_PANEL_STATE         enum                       unset                     PRESERVED or SCARRED only
 
  SIVE_RAPPORT              enum                       unset                     Rival-scholar relationship
 
@@ -139,14 +138,17 @@ ALDERMERE_REPORT        enum                 unset
                                                                      CORREN
 
                                                                      Local scene state: guarded
-ORIN_GUARD              enum                 GUARDED
-                                                                     or lowered
+ORIN_GUARD              enum                 GUARDED                 GUARDED or LOWERED
 
 HARL_TRUST              enum                 unset                   WATCH or unset
 
                                                                      COPIED, RESTRICTED, or
 REGISTER_ACCESS         enum                 unset
-                                                                     SHARED
+                                                                     COPIED, RESTRICTED, or SHARED
+
+NESSA_MET               bool                 false                   Records first completed conversation with Nessa
+
+INTERIM_PLAN            enum                 unset                   SECURE, CHARTER, EXPEDITION, or JOINT
 
 CHOIR_FIRST_NAVE_SEEN   bool                 false                   Demo ending condition
 
