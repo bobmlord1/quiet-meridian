@@ -80,7 +80,7 @@ Choices and outcomes:
    Customary response: ask Lysa to restore the old boundary marker; grants a Hearthbound rumor
     and LYSA_TRUST = RESPECTFUL.
 All paths lead to the same discovery: the field's strange growth aligns with a boundary pattern that
-appears on Ilyra's Shale Vault rubbing.
+appears on Ilyra's Shale Vault pattern copy.
 
 6. Returning-settlement contacts
 The first vertical slice may introduce these three named characters during a brief edge-of-manifestation
@@ -116,8 +116,8 @@ Outcomes:
    Speaking with Orin sets ALDERMERE_ORIN_MET = TRUE; the Diplomacy check also sets ORIN_GUARD =
     LOWERED.
    Speaking with Dalen sets ALDERMERE_DALEN_MET = TRUE and records the three-note detail.
-   After all three have been heard, the player chooses which account to emphasize in a report to
-    Maelin, Sera, or Corren. Set ALDERMERE_REPORT = MAELIN, SERA, or CORREN.
+   After all three have been heard, the player returns to the Overlook and chooses which account to emphasize in a report to
+    Maelin, Sera, or Corren. This report occurs after leaving the manifestation scene; Corren is not speaking from inside Aldermere. Set ALDERMERE_REPORT = MAELIN, SERA, or CORREN.
    Completing the scene sets ALDERMERE_SEEN = TRUE.
 
 8. Environmental encounters and resources
