@@ -901,7 +901,7 @@ Use stable uppercase identifiers for content references. Human-readable display 
 | Interaction | `INT_<AREA>_<OBJECT>` | `INT_SHV_PANEL` |
 | Puzzle | `PUZ_<AREA>_<NAME>` | `PUZ_SHV_THREE_PART_PANEL` |
 | One-shot scene | `SCN_<AREA>_<NAME>` | `SCN_CV_MARKET_TREMOR` |
-| Item | `ITEM_<CATEGORY>_<NAME>` | `ITEM_QUEST_PATTERN_RUBBING` |
+| Item | `ITEM_<CATEGORY>_<NAME>` | `ITEM_QUEST_PATTERN_COPY` |
 | Narrative flag | Existing uppercase snake case | `WAYFINDER_HAS_PATTERN` |
 | Technical flag | `SYS_<SUBSYSTEM>_<NAME>` | `SYS_SAVE_RECOVERY_PENDING` |
 
@@ -1040,7 +1040,7 @@ The following logical IDs should be used or mapped to the project's existing nam
 | `AREA_SHV_CAMP` | Shale Vault Camp | Expedition Camp, Return Camp |
 | `AREA_SHV_BROKEN_STAIR` | Broken Stair | Main descent, rubble, return exit |
 | `AREA_SHV_DUST_GALLERY` | Dust Gallery | Wall marks, collapsed shelf, chalk-mite insert |
-| `AREA_SHV_SEALED_CHAMBER` | Sealed Chamber | Three-piece panel, rubbing, exit |
+| `AREA_SHV_SEALED_CHAMBER` | Sealed Chamber | Three-piece panel, pattern copy, exit |
 | `AREA_CV_UPPER_WARD` | Upper Ward | Castle approach, offices, Marchwarden presence |
 | `AREA_CV_MARKET_WARD` | Market Ward | Market square, Wayfarer's Rest, Rill Forge, Reed Remedies |
 | `AREA_CV_LANTERN_CLOSE` | Lantern Close | Collegium, archive |
