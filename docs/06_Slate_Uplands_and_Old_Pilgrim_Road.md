@@ -29,9 +29,9 @@ Subareas:
     grants access.
 
 3. Named characters appearing here
-   Nessa Orl may travel to the Pilgrim Shelter during the related optional quest.
+   Nessa Orl begins at the Old Shrine in Caer Veyr. During SU-01 she may meet Ilyra at Three-Stone Rise, then return to the Old Shrine; she does not need to be staged at the Pilgrim Shelter for this quest.
    Ansel Thatch may appear at the lower road as a passing trader if the player has met him in the
-    Southern Meadows.
+    Southern Meadows. During SM-01, if previously met, he is physically present at the Ferry Landing for the witness conversation.
 No new named NPC is introduced in this area.
 
 4. Quest SU-01 — The Pilgrim's Measure
@@ -79,7 +79,7 @@ interior.
    No new named character.
    The Hollow Choir entrance remains unavailable until the main quest flag CHOIR_ACCESS_GRANTED is
     true.
-   The Pilgrim's Measure can be completed before or after the first town investigation.
+   SU-01 becomes available after CV-03, like the other optional regional quests. It may then be completed before or after other optional content; it is never required for HC-01.
 
 
 
