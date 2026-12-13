@@ -66,7 +66,7 @@ clapper is fixed, and the tower has no active mechanism capable of ringing it.
 Objectives:
 1. Speak with Edric at the tower base.
 2. Inspect the bell chamber.
-3. Inspect the roof platform and the old signal notch.
+3. Climb to and inspect the roof platform and the old signal notch. The roof platform is physically accessible before this quest is completed.
 4. Compare the sound's timing with Ilyra's pattern notes.
 5. Tell Edric what the evidence supports.
 Choices:
@@ -74,9 +74,9 @@ Choices:
     = RESONANCE.
    Tell him the tower is unsafe and should be closed: he complies but resents the lack of explanation;
     EDRIC_REPORT = CLOSED.
-   Show the pattern rubbing (requires `WAYFINDER_HAS_PATTERN`): he recognizes a similar
+   Show the pattern copy (requires `WAYFINDER_HAS_PATTERN`): he recognizes a similar
     notch on an old route marker; EDRIC_REPORT = PATTERN.
-Reward: access to the roof platform and a route note pointing toward the Old Pilgrim Road.
+Reward: a route note pointing toward the Old Pilgrim Road and a marked safe route onward. The reward does not unlock the roof platform, which is already required for the quest.
 
 6. Encounter design
 The woodland contains one optional small encounter and one environmental navigation challenge.
