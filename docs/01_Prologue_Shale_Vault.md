@@ -63,7 +63,7 @@ The player returns to the surface after the panel produces the alignment pattern
 interpretation differs by character.
 
 4. Area-specific mechanics
-   Survey interaction: Ilyra can inspect visible features and record observations in her field journal.
+   Survey interaction: Ilyra uses the soft brush to clear loose dust, the hand-lamp to reveal shallow marks, and field paper to make a hand-drawn pattern copy. She can also record observations in her field journal. Do not scrape or press anything against the unknown surface.
    Safe environmental puzzle: The player aligns three physical stone pieces using visible marks. No
     timed input is required.
    Research interpretation: A Learned Arts or Historical Knowledge check can reveal an optional
@@ -105,7 +105,7 @@ Required interactions:
 5. Return to the surface.
 Optional outcomes:
    Preserve the panel intact.
-   Record a rubbing before touching the panel.
+   Copy the visible pattern using the surface kit (soft brush, hand-lamp, and field paper) before touching the panel.
    Ask Sive to verify the sequence.
    Use a Learned Arts check to identify a repeated interval.
 State created: VAULT_PANEL_STATE = PRESERVED or SCARRED; SIVE_RAPPORT = RESPECT, RIVALRY, or
@@ -116,7 +116,7 @@ Purpose: conclude the prologue and provide a narrative reason to travel to Caer 
 Vessa asks Ilyra to take a copy of the pattern to Provost Sera Vey at the Lantern Collegium's regional
 office. The pattern resembles no known local script, but its final mark matches a fragment in the
 Collegium's March archive.
-The player departs with a copy, not the original artifact. The prologue cannot permanently alter or
+The player departs with a hand-drawn pattern copy, not the original artifact. No rubbing, tracing paper, scraping, or contact transfer is used. The prologue cannot permanently alter or
 destroy a critical object.
 State created: WAYFINDER_HAS_PATTERN = TRUE.
 
