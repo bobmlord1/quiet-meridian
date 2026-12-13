@@ -139,7 +139,7 @@ ALDERMERE_REPORT        enum                 unset
                                                                      CORREN
 
                                                                      Local scene state: guarded
-ORIN_GUARD              enum                 unset
+ORIN_GUARD              enum                 GUARDED
                                                                      or lowered
 
 HARL_TRUST              enum                 unset                   WATCH or unset
@@ -229,6 +229,8 @@ IRED                                                                 goat fence/
 
 Relationship values should be bounded and used for dialogue nuance, not as a hidden approval meter
 that blocks the central story.
+
+Additional state definitions used by the authored scenes: `INTERIM_PLAN` is an enum with `SECURE`, `CHARTER`, `EXPEDITION`, and `JOINT`; `NESSA_MET` is a boolean set after Ilyra completes a conversation with Nessa at the Old Shrine or Three-Stone Rise. `ORIN_GUARD` initializes to `GUARDED` when BF-02 begins and each of its three choices sets it explicitly. `VAULT_PANEL_STATE` has only two values: `PRESERVED` and `SCARRED`; no authored path produces `UNSTABLE`.
 
 4. Main quest flow
   PRO-01 Field Measure
@@ -356,9 +358,7 @@ Player choices:
                                                                      THE VEYR MARCH | REGIONAL DESIGN PACKAGE
 
 
-Vessa (remote response only if an established communication method exists; otherwise move this line to
-camp): "Good. Copy it before anyone tries to move the pieces again. We can work out what it means once
-we have a record."
+Kael: "Good. Copy it while the pieces are still in place. We can work out what it means once we are back outside."
 Outcome: VAULT_PANEL_STATE = PRESERVED.
 13. [Direct] "The third recess is still holding. I'll release it."
 Kael: "Slowly, please. I would like you to come back with the same number of fingers you went in with."
@@ -372,7 +372,7 @@ After the pattern appears:
 Ilyra: "It is not a map of roads. The marks seem to show how several places connect, but I cannot tell
 what the lines measure."
 Sive: "So it shows places, but not how to get between them. That is a very unhelpful sort of map."
-Vessa: "Finish copying it. We can argue about what it is once we are back outside."
+Kael: "Take your time. We can argue about what it means once we are back outside."
 
 PRO-03 — Three Notes in Stone
 Type: Main / Prologue
@@ -429,7 +429,7 @@ Type: Main
 Start: Triggered after CV-01 when the player enters the Market Ward square
 Objectives: Investigate the empty fountain; speak with the nearby authorities; meet Tamsin and Corren; report the
 Shale Vault pattern to Sera.
-Reward: TOWN_STATE = ALERT; TAMSIN_RAPPORT and CORREN_RAPPORT initialized.
+Reward: TOWN_STATE = ALERT; TAMSIN_RAPPORT and CORREN_RAPPORT initialized to 0. CV-02 introductory dialogue does not modify either rapport value.
 The fountain emits the sound of flowing water while remaining dry. Nearby citizens remember it as
 having worked in their childhood, although Edda's maintenance records show it was never connected to
 a water source.
@@ -836,7 +836,7 @@ ordinary ones, for once."
                                                                     THE VEYR MARCH | REGIONAL DESIGN PACKAGE
 
 
-If asked about a witness:
+If asked about a witness (only if Ansel has already been met in the Southern Meadows and is physically present at the Ferry Landing):
 Ansel Thatch: "I saw it cross. Same boat, same paint—only the paint looked new. You can put that in your
 notebook. I would rather not put it in my ledger."
 Resolution choices:
@@ -855,7 +855,8 @@ Outcome: FERRY_REPORT = WITNESS.
 
 SU-01 — The Pilgrim's Measure
 Type: Side
-Start: Nessa Orl at Old Shrine
+Prerequisite: CV-03 complete.
+Start: Nessa Orl at Old Shrine. Set NESSA_MET = TRUE after Ilyra's first completed conversation with Nessa.
 Objectives: Visit Three-Stone Rise; restore offering or document alignment; return or leave a note.
 Reward: local history entry; Nessa rapport.
 #### Dialogue: Nessa Orl
@@ -920,7 +921,7 @@ Outcome: REGISTER_ACCESS = COPIED.
    Leave it in the archive: "The page is safer here until we know what it means."
 Edda: "A conservative choice. I am relieved to hear one today."
 Outcome: REGISTER_ACCESS = RESTRICTED.
-   Share it with the Hearthbound: requires prior conversation with Nessa. "The old shrine may
+   Share it with the Hearthbound: requires `NESSA_MET = TRUE` (a completed conversation with Nessa at the Old Shrine or Three-Stone Rise). "The old shrine may
     understand the boundary tradition better than the archive does."
 Edda: "Then I will prepare a copy for Nessa. Let the record travel without losing its place."
 Outcome: REGISTER_ACCESS = SHARED.
@@ -1149,20 +1150,20 @@ Participants: Ilyra, Kael, Sive.
                                                                     THE VEYR MARCH | REGIONAL DESIGN PACKAGE
 
 
-Encounter: A tiny stone-colored, gecko-like creature emerges from a crack and steals survey chalk. It is harmless,
+Encounter: A tiny stone-colored, gecko-like creature emerges from a crack and steals Ilyra's survey chalk. It is harmless,
 not a named pet, and not a persistent companion.
-Ilyra: "Is that a little animal? It has just stolen my chalk."
-Kael: "It has your chalk."
-Sive: "It may feed on the pale deposits in the stone. Do not scare it; I want to see where it goes."
-Kael: "I was not going to. We are the ones trespassing in its home."
+Ilyra: "Is that a little animal? It has just run off with my chalk."
+Kael: "It seems more interested in the pale seam than in us."
+Sive: "It may feed on the mineral residue. Do not scare it; I want to see where it goes."
+Kael: "I can manage that. We are the ones trespassing in its home."
 Player choices:
 92. [Gentle] "Leave a little chalk near the crack. It can have that instead."
-The creature drops the stolen chalk, takes the piece left for it, and slips back into the crack. Ilyra: "It
-traded. I am putting that in the report."
+The creature drops the stolen chalk, takes the offered piece, and slips back into the crack. Ilyra: "A fair trade. I am putting that in the report."
 93. [Observation Check] "It is following the pale mineral seam. It may be feeding on the residue."
-Sive: "That is plausible. Annoyingly plausible." Gain optional field note and set CHALK_MITE_OBSERVED = TRUE.
+Sive: "That is plausible. Annoyingly plausible." Gain optional field note.
 94. [Playful] "I think it has already claimed the site."
 Kael: "Then we should ask its permission before we leave."
+For choices 93 and 94, the creature slips back into the crack and Kael retrieves the stolen chalk once it is clear of the opening. All three branches therefore resolve with Ilyra recovering her survey chalk. Set CHALK_MITE_OBSERVED = TRUE after any branch resolves.
 
 13.3 CV-01 — Wayfarer's Rest: The house special
 Trigger: Optional meal conversation after lodging is secured. Set BRAM_STEW_SCENE_SEEN = TRUE after the
@@ -1234,9 +1235,9 @@ records the main BF-01 resolution.
 13.7 BF-02 — Aldermere: Ordinary things first
 Trigger: After Mira's first greeting and before the player asks about the settlement's history. Set
 ALDERMERE_DOMESTIC_SCENE_SEEN = TRUE after the exchange.
-Participants: Mira, Orin, Dalen, Ilyra.
+Participants: Mira, Orin, Dalen, Ilyra. Ilyra enters the yard alone; any recruited companions remain at the lane entrance and have no dialogue or reactions during this scene. Dalen is physically at the mill, offscreen; his lines are called from there and should be staged as a distant voice, not as if he were standing in the yard.
 Mira is keeping a cloth over a cooling loaf while Orin insists the visitors should remain outside. Dalen
-calls from the mill because the wheel has stopped again.
+calls from the mill because the wheel has stopped again. Set ORIN_GUARD = GUARDED when this scene begins; each player choice below explicitly updates it.
 Mira: "If you have questions, ask me after the bread cools. If you ask now, Orin will answer for me. He
 has never been good at describing bread."
 Orin: "I can describe bread perfectly well."
@@ -1305,8 +1306,7 @@ Jory: "That map has more river on it than the actual river."
 Ansel: "It is a useful feature. Shows you where not to stand."
 
 13.11 SU-01 — Three-Stone Rise: A pocket-sized promise
-Trigger: Optional conversation with Nessa at the Three-Stone Rise. Set NESSA_CUSTOM_SCENE_SEEN = TRUE after the
-exchange.
+Trigger: Optional conversation with Nessa at the Three-Stone Rise while SU-01 is available. Set NESSA_MET = TRUE and NESSA_CUSTOM_SCENE_SEEN = TRUE after the exchange.
 Ilyra: "Does it have to be something valuable?"
 Nessa: "No. It should be something small you will notice is missing. That is what makes you remember
 leaving it."
