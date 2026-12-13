@@ -136,7 +136,7 @@ its existence, not an overt horror aesthetic.
 10. Implementation boundaries
    One countryside map with clear lanes and a small overlook subarea.
    Lysa is the only local named quest giver in this region.
-   Mira, Orin, and Dalen appear in the controlled manifestation scene in BF-02; no full settlement map
+   Mira, Orin, and Dalen appear in the controlled manifestation scene in BF-02. Ilyra enters the yard; recruited companions remain at the lane entrance and do not speak from offscreen; no full settlement map
     in the vertical slice.
    No crop-simulation system.
    No seasonal calendar system required for the demo.
