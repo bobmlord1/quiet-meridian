@@ -11,7 +11,7 @@
 
 ## 1. Why this document exists
 
-This document is the implementation-facing contract for an AI development agent or small development team building the first playable vertical slice of *The Quiet Meridian* (working title). It turns the approved creative direction and the regional content package into an implementation plan, data contract, architecture boundaries, acceptance tests, delivery requirements, and change-control process. It is intentionally engine-neutral: the agent must first inspect the existing repository and use its approved architecture rather than selecting a new engine or rebuilding project foundations by preference.
+This document is the implementation-facing contract for an AI development agent or small development team building the first playable vertical slice of *The Veyr March* (working title). It turns the approved creative direction and the regional content package into an implementation plan, data contract, architecture boundaries, acceptance tests, delivery requirements, and change-control process. It is intentionally engine-neutral: the agent must first inspect the existing repository and use its approved architecture rather than selecting a new engine or rebuilding project foundations by preference.
 
 The goal is not to build a complete RPG framework, simulate an entire kingdom, or prove every proposed system. The goal is to deliver a compact, coherent, playable RPG excerpt that demonstrates the game's distinctive promise:
 
@@ -383,9 +383,9 @@ For this slice, companions must:
 
 If full companion AI is out of scope, use a simple reliable follow/formation behavior or staged scene placement. Do not spend the milestone building complex autonomous schedules, tactical behavior trees, or companion simulation.
 
-### 8.3 Combat architecture remains open
+### 8.3 Combat direction and implementation authority
 
-The narrative package does not choose turn-based, real-time, or hybrid combat. The implementer must use the project's approved combat specification if one exists. If not, create the smallest combat prototype needed to satisfy the vertical-slice encounter, with clean separation between combat rules and narrative content. Report the chosen temporary model and do not treat it as final canon or final design.
+Use `docs/11_Combat_System_Specification.md` as the current combat design baseline. The direction is real-time, lead-controlled party combat with a full-pause command mode, autonomous companion basic attacks, and player-directed companion special abilities. Implement the rules and data contracts in that specification without inventing additional combat systems. All numerical values are provisional prototype values requiring playtesting and Project Owner approval; do not treat them as final balance or canon. If an implementation constraint conflicts with the specification, report the conflict and propose the smallest reversible solution rather than silently changing the design.
 
 ### 8.4 Character voice and party banter
 
@@ -739,7 +739,7 @@ The following are intentionally deferred. Implementers must not mistake their ab
 | Dependency | Current status | Temporary handling |
 |---|---|---|
 | Engine and repository architecture | Use existing approved project architecture | Audit before implementation; do not replace core architecture without approval |
-| Combat style and party command model | Open | Small isolated prototype only if required; report assumption |
+| Combat direction and party command model | Defined in `docs/11_Combat_System_Specification.md`; numerical tuning provisional | Implement the documented real-time model; isolate tunable values in data and report any engine conflict |
 | Level advancement formulas | Open | No level-up required; placeholder values isolated |
 | Attribute scaling | Open | Do not finalize numerical multipliers |
 | Proficiency caps and growth formulas | Open | Capability tags or test values isolated in data |
