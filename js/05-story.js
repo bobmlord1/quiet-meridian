@@ -8,7 +8,7 @@ function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTime
 function save(){S.x=hero.g.position.x;S.z=hero.g.position.z;try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
 function commit(){toast(save()?'Progress saved':'This browser blocked saving')}
 function ready(){return !!(S.done||S.vessa&&(S.kael||S.supplies)&&S.sive)}
-const busy=()=>!$('talk').hidden||!$('journal').hidden||editing;
+const busy=()=>!$('talk').hidden||!$('journal').hidden||editing||trans;
 addEventListener('pagehide',save);setInterval(()=>save(),3000);
 
 // ---- dialogue, text from VM-QUEST-08 ----

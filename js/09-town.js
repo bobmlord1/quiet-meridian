@@ -14,13 +14,14 @@ function tag(text,x,y,z){
   m.rotation.x=-Math.PI/2;m.position.set(0,.012,Z0);scene.add(m);
 }
 const wallT=stoneMat('wall',0xf1dcc0),wc=[0xcbbfa6,0xb7ab94,0xa89f8f,0xc2b08a,0xb19b82],rc=[0x7a5a48,0x6b6f76,0x7d6a50,0x8a6048],pick=a=>a[(rnd()*a.length)|0];
-function house(x,z,w,d,h,col,rcol,alongZ,face){
-  z+=Z0;box(w,h,d,col,x,h/2,z,true);
+function house(x,z,w,d,h,col,rcol,alongZ,face,zz=Z0){
+  z+=zz;box(w,h,d,col,x,h/2,z,true);
   const rh=h<2?.9:1.3+rnd()*.5,r=((alongZ?w:d)/2+.35)/.866,g=new T.CylinderGeometry(r,r,(alongZ?d:w)+.7,3);
   g.rotateZ(Math.PI/2);g.rotateX(-Math.PI/2);g.scale(1,rh/(1.5*r),1);
   const m=add(g,rcol,x,h+rh/3,z,true);if(alongZ)m.rotation.y=Math.PI/2;
   shadow(x,.03,z,w*.7+.6,d*.7+.6);
   if(face)for(const dx of [-w/4,w/4])box(.55,.6,.06,0xf3d9a0,x+dx,h*.6,z+face*(d/2+.02));
+  return m;
 }
 tbox(44,3.4,1,wallT,0,1.7,Z0-16);tbox(44,3.4,1,wallT,0,1.7,Z0+16);tbox(1,3.4,32,wallT,21,1.7,Z0);
 tbox(1,3.4,13.6,wallT,-21,1.7,Z0-9.2);tbox(1,3.4,13.6,wallT,-21,1.7,Z0+9.2);
@@ -39,13 +40,15 @@ add(new T.CylinderGeometry(1.9,2,.7,10),0xcfc4b2,0,.35,Z0+2,true);add(new T.Cyli
 add(new T.CylinderGeometry(.3,.4,1.5,8),0xcfc4b2,0,.9,Z0+2,true);add(new T.CylinderGeometry(.7,.35,.25,8),0xcfc4b2,0,1.7,Z0+2,true);shadow(0,.03,Z0+2,2.7,2.7);
 // ---- editable props (houses, stalls, barrels, ...) come from data/ward-layout.js, or are generated ----
 const BLK={stall:1.5,barrel:.45,crate:.5,tree:.7,lamp:.25,rock:.6};
-let WARD_PROPS=null,wardSource='data file';
-try{const e=localStorage.getItem('qm-ward-edits');if(e){WARD_PROPS=JSON.parse(e);wardSource='local edits'}}catch(e){}
-if(!WARD_PROPS){
-  if(typeof WARD_LAYOUT!=='undefined')WARD_PROPS=JSON.parse(JSON.stringify(WARD_LAYOUT));
-  else{WARD_PROPS=generateWardLayout(makeRnd(2026));wardSource='generated'}
-}
-function buildProp(p){
+// Layouts of every area: local edits (from the map editor) win over data/layouts.js, which wins over the generator.
+let LAY=null,laySource='data file';
+try{const e=localStorage.getItem('qm-edits-v2');if(e){LAY=JSON.parse(e);laySource='local edits'}}catch(e){}
+if(!LAY)LAY=(typeof LAYOUTS!=='undefined')?JSON.parse(JSON.stringify(LAYOUTS)):{};
+if(!LAY.ward){LAY.ward=generateWardLayout(makeRnd(2026));laySource='generated'}
+const PROPS={};
+const zOf=p=>AREAS[p.a].z0;
+function buildProp(p,area){
+  if(area)p.a=area;
   const g=new T.Group();g.userData.prop=p;scene.add(g);
   switch(p.type){
     case 'house':{
@@ -72,17 +75,18 @@ function buildProp(p){
   placeProp(p);return g;
 }
 function placeProp(p){
-  p.obj.position.set(p.x,0,Z0+p.z);p.obj.rotation.y=p.rot||0;p.obj.scale.setScalar(p.s||1);
-  if(p.blk){p.blk[0]=p.x;p.blk[1]=Z0+p.z;p.blk[2]=BLK[p.type]*(p.s||1)}
+  p.obj.position.set(p.x,0,zOf(p)+p.z);p.obj.rotation.y=p.rot||0;p.obj.scale.setScalar(p.s||1);
+  if(p.blk){p.blk[0]=p.x;p.blk[1]=zOf(p)+p.z;p.blk[2]=BLK[p.type]*(p.s||1)}
 }
 function dropObj(p){scene.remove(p.obj);if(p.blk){const i=block.indexOf(p.blk);if(i>=0)block.splice(i,1);delete p.blk}}
-function removeProp(p){dropObj(p);const j=WARD_PROPS.indexOf(p);if(j>=0)WARD_PROPS.splice(j,1)}
+function removeProp(p){dropObj(p);const L=PROPS[p.a],j=L.indexOf(p);if(j>=0)L.splice(j,1)}
 function rebuildProp(p){dropObj(p);buildProp(p)}
-WARD_PROPS.forEach(buildProp);
-function arch(x,z,label,dz){z+=Z0;for(const dx of [-1.3,1.3])box(.6,2.6,.6,0xd8c8ae,x+dx,1.3,z,true);box(3.2,.6,.8,0xd8c8ae,x,2.9,z,true);box(2,2.4,.2,0x3a3438,x,1.2,z+dz*.5);tag(label,x,4,z)}
+function buildAll(area){PROPS[area]=LAY[area]||(LAY[area]=[]);PROPS[area].forEach(p=>buildProp(p,area))}
+buildAll('ward');
+function arch(x,z,label,dz,zz=Z0){z+=zz;for(const dx of [-1.3,1.3])box(.6,2.6,.6,0xd8c8ae,x+dx,1.3,z,true);box(3.2,.6,.8,0xd8c8ae,x,2.9,z,true);box(2,2.4,.2,0x3a3438,x,1.2,z+dz*.5);tag(label,x,4,z)}
 arch(-11.5,-6.4,'Lantern Close',-1);arch(10.5,-6.4,'Upper Ward',-1);arch(11.5,10.8,'Low Quay',1);
 // people
-const mk=(x,z,coat,hair,name,vis=true)=>{const q=person(x,0,Z0+z,coat,hair,name);q.g.visible=vis;townFolk.push(q);block.push([x,Z0+z,.45]);return q};
+const mk=(x,z,coat,hair,name,vis=true)=>{const q=person(x,0,Z0+z,coat,hair,name);q.g.visible=vis;townFolk.push(q);const b=[x,Z0+z,.45];block.push(b);q.blk=b;return q};
 mk(-4,-4.9,0xc08a4e,0x6b5a4a,'Bram');mk(12.2,-1.4,0x9a4a3c,0x2d2430,'Hesta');mk(5.5,-4.9,0x4f8a6b,0xb86f4a,'Pellia');
 const tamQ=mk(-2.6,3.6,0x5b7aa8,0x7a2f2f,'Tamsin',false),corQ=mk(2.6,3.6,0x7a4a6e,0xd9b866,'Corren',false);
 const guards=[-1.7,1.7].map(z=>{const q=mk(-18.5,z,0x6a6f78,0x3a3028,'',false);box(.08,2.2,.08,0x6e4a35,.5,1,0,true,q.g);return q});
@@ -173,19 +177,20 @@ const corren=()=>choose('Corren','I was told there was trouble at the fountain. 
   ['Are you here to negotiate with the fountain?',[['Corren','If it has a representative, I would be delighted to hear their explanation.']],{cor:1}],
   ['I have a pattern from an ancient structure.',[['Corren','Then let us agree who keeps the original and who gets a copy. I would rather not spend our first meeting arguing over paperwork.']],{cor:1}]]);
 const rumor=()=>seq([['Market Ward','Three citizens offer three explanations for the dry fountain: a blessing, a hidden water pipe, and a decorative basin that people have somehow misremembered.'],['Market Ward','A child places a copper button on the rim. “For the water, when it remembers.” An adult gently guides the child away from the crowd.']],()=>{S.rumor=1;commit();close()});
-function enter(){close();S.area='ward';S.entered=1;hero.g.position.set(-19.5,0,Z0);look.set(-19.5,1.2,Z0);save();toast('Caer Veyr: Market Ward')}
+function enter(){close();S.area='ward';S.entered=1;go('ward')}
 function townTick(p){
   const now=performance.now(),dt=Math.min((now-lastT)/1000,.1);lastT=now;
   if(p.z<100){if(S.report&&!busy()&&!target&&Math.hypot(p.x,p.z-12.5)<1.7)target=['depart','Set out for Caer Veyr',0,0,enter];return}
+  const A=areaAtZ(p.z);if(A!='ward'){const f=districtTick[A];if(f)f(p,dt);return}
   wander(dt);hush=Math.max(0,hush-dt);
-  tamQ.g.visible=corQ.g.visible=!!S.fnt;guards.forEach(q=>q.g.visible=!!S.alert);sounds(p,now);
+  if(!S.joined)tamQ.g.visible=corQ.g.visible=!!S.fnt;guards.forEach(q=>q.g.visible=!!S.alert);sounds(p,now);
   if(S.tam&&S.cor&&!S.alert){S.alert=1;save();toast('The town is on alert')}
   if(S.brRoom&&S.brDir&&!S.cv1){S.cv1=1;save()}
   if(busy()||target)return;
   if(S.cv1&&!S.fnt&&Math.hypot(p.x,p.z-Z0-2)<7)return fountainEvent();
   const no=n=>()=>toast(n+' isn’t built yet.');
   const L=[['bram',S.cv1&&!S.stew?'Share the house special':'Talk to Bram',-4,-4.2,bramTalk],['hesta','Talk to Hesta',11.5,-1.4,hesta],['pellia','Talk to Pellia',5.5,-4.2,pellia],
-    ['x1','To Lantern Close',-11.5,-5,no('Lantern Close')],['x2','To the Upper Ward',10.5,-5,no('The Upper Ward')],['x3','To the Low Quay',11.5,9.6,no('The Low Quay')]];
+    ['x1','To Lantern Close',-11.5,-5,()=>go('lantern',0,11)],['x2','To the Upper Ward',10.5,-5,()=>go('upper',0,11)],['x3','To the Low Quay',11.5,9.6,no('The Low Quay')]];
   if(S.fnt&&!S.tam)L.push(['tam','Talk to Tamsin',-2.6,2.8,tamsin]);
   if(S.fnt&&!S.cor)L.push(['cor','Talk to Corren',2.6,2.8,corren]);
   if(S.fnt&&!S.rumor)L.push(['rumor','Listen to the crowd',0,5.9,rumor]);
@@ -193,16 +198,27 @@ function townTick(p){
 }
 function townLog(mark){
   if(!S.entered)return '';
-  const c1=S.brRoom&&S.brDir;let h='';
-  if(!c1)h+='<h3>A Room at the Wayfarer’s Rest</h3>'+mark(S.brSpoke,'Speak with Bram')+mark(S.brRoom,'Secure lodging')+mark(S.brDir,'Accept Bram’s directions to the Collegium');
-  else h+='<h3>The Unheard Tremor</h3>'+mark(S.fnt,'Investigate the empty fountain')+mark(S.tam&&S.cor,'Speak with the nearby authorities')+mark(S.tam,'Meet Tamsin')+mark(S.cor,'Meet Corren')+mark(0,'Report the Shale Vault pattern to Sera')+'<div>Lantern Close is not built yet.</div><h3>Completed</h3><div>\u2713 A Room at the Wayfarer’s Rest</div>';
-  return h;
+  let h='';
+  if(!(S.brRoom&&S.brDir))return '<h3>A Room at the Wayfarer\u2019s Rest</h3>'+mark(S.brSpoke,'Speak with Bram')+mark(S.brRoom,'Secure lodging')+mark(S.brDir,'Accept Bram\u2019s directions to the Collegium');
+  const done=['A Room at the Wayfarer\u2019s Rest'];
+  if(!S.sera)h+='<h3>The Unheard Tremor</h3>'+mark(S.fnt,'Investigate the empty fountain')+mark(S.tam&&S.cor,'Speak with the nearby authorities')+mark(S.tam,'Meet Tamsin')+mark(S.cor,'Meet Corren')+mark(0,'Report the Shale Vault pattern to Sera in Lantern Close');
+  else{
+    done.push('The Unheard Tremor');
+    if(!S.meet||!S.access)h+='<h3>Three Claims, One Door</h3>'+mark(S.meet,'Attend a meeting in Castellan\u2019s Hall')+mark(S.meet,'Hear each institution\u2019s position')+mark(S.plan,'Choose an interim investigative arrangement')+mark(S.access,'Obtain access to the Old Pilgrim Road');
+    else{
+      done.push('Three Claims, One Door');
+      if(!S.nave)h+='<h3>The First Note</h3>'+mark(S.atRidge,'Reach the Choir Ridge entrance')+mark(S.hcStart,'Enter the Threshold Hall')+mark(S.gal,'Solve the three-recess sequence')+mark(S.passed,'Choose a route through the Split Passage')+mark(S.reachNave,'Reach the First Nave');
+      else if(!S.demo){done.push('The First Note');h+='<h3>A Room Remembered</h3>'+mark(S.nave,'Inspect the central depression')+mark(S.nave,'Record the three-note resonance')+mark(S.nave,'Compare the reflection with Ilyra\u2019s pattern')+mark(S.out,'Return to the surface')+mark(S.demo,'Report to Maelin and Sera')}
+      else{done.push('The First Note','A Room Remembered');h+='<h3>The first expedition is complete.</h3>'}
+    }
+  }
+  return h+'<h3>Completed</h3>'+done.map(d=>'<div>\u2713 '+d+'</div>').join('');
 }
 
 // ---- debug shortcuts ----
 for(const [label,fn] of [
   ['Debug: city',()=>{Object.assign(S,{vessa:1,kael:1,sive:1,done:1,pattern:1,report:1});enter()}],
-  ['Debug: camp',()=>{S.area='camp';hero.g.position.set(0,0,9);look.set(0,1.2,9);save();toast('Expedition Camp')}],
-  ['Debug: reset city quests',()=>{for(const k of ['brSpoke','brRoom','brDir','cv1','stew','fnt','tam','cor','alert','rumor','tamR','corR'])delete S[k];save();toast('City quests reset')}]
+  ['Debug: camp',()=>go('camp')],
+  ['Debug: reset city quests',()=>{for(const k of ['brSpoke','brRoom','brDir','cv1','stew','fnt','tam','cor','alert','rumor','tamR','corR','sera','meet','plan','joined','access','invest','banter','atRidge','hcStart','echo','gal','split','frag','passed','reachNave','nave','out','demo','clue'])delete S[k];save();location.reload()}]
 ])bar.append(Object.assign(document.createElement('button'),{textContent:label,onclick:e=>{fn();e.target.blur()}}));
 

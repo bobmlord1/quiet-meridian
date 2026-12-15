@@ -17,5 +17,5 @@ function copyText(t){
   const b=(t,f)=>{const x=Object.assign(document.createElement('button'),{textContent:t,onclick:e=>{f();e.target.blur()}});x.style.cssText='padding:3px 8px;margin:2px;font-size:13px';row.append(x)};
   b('Copy values',()=>{copyText('const TUNE_DEFAULTS='+JSON.stringify(TUNE)+';');toast('Values copied. Paste them over TUNE_DEFAULTS in js/00-config.js')});
   b('Reset',()=>{for(const [k,i,o] of sliders){TUNE[k]=TUNE_DEFAULTS[k];if(TUNE_U[k])TUNE_U[k].value=TUNE[k];i.value=TUNE[k];o.textContent=' '+TUNE[k]}save()});
-  b('Copy report',()=>{copyText(JSON.stringify({area:hero.g.position.z>100?'city':'camp',x:+hero.g.position.x.toFixed(2),z:+hero.g.position.z.toFixed(2),flags:S,tune:TUNE,layout:typeof wardSource!='undefined'?wardSource:'',agent:navigator.userAgent},null,1));toast('Report copied')});
+  b('Copy report',()=>{copyText(JSON.stringify({area:areaAtZ(hero.g.position.z),x:+hero.g.position.x.toFixed(2),z:+hero.g.position.z.toFixed(2),flags:S,tune:TUNE,layout:laySource,agent:navigator.userAgent},null,1));toast('Report copied')});
 }

@@ -1,23 +1,58 @@
-# The Quiet Meridian — Design Documents
+# The Quiet Meridian: playable slice
 
-This repository contains the current text-exported design baseline for the first vertical slice.
+A browser game built with Three.js. No build step and no install.
 
-## Document authority
-- `00_Regional_Master_and_NPC_Registry.md` coordinates scope, shared facts, roster, terminology, and cross-region continuity.
-- `01`–`07` contain the prologue, town, regional, and first-dungeon area designs.
-- `08_Vertical_Slice_Quest_Log_and_Dialogue_v0.5.md` is authoritative for quest order, objectives, dialogue, choices, and persistent quest flags. It is the latest dialogue pass.
-- `09_AI_Implementation_Handoff.md` defines implementation expectations and progression-system constraints.
-- `10_Character_Voice_Whimsy_and_JRPG_Encounter_Guide.md` provides the tonal and encounter overlay.
-- `11_Combat_System_Specification.md` defines the current real-time combat direction and provisional prototype rules; numerical values are not final balance or canon.
-- `12_visual_style_guide.md` defines the working visual direction and rendering principles.
-- `13_Name_Change_Register.md` records approved former-to-current name mappings; current names are authoritative.
+## Run it
+Open `index.html` in a browser. If anything refuses to load, run `python3 -m http.server` in this folder
+and open http://localhost:8000. Internet is only used for the Google fonts, which fall back if offline.
 
-## Important status notes
-- Approved names in the master registry and name-change register are current project terminology. Other setting details remain working proposals unless explicitly approved by the Project Owner.
-- “Levels as Worldbuilding” is a foundational design premise. The full numerical progression formulas are intentionally deferred.
-- The first vertical slice is a compact heroic-fantasy region with three interconnected protagonists, optional regional stories, and the first layer of The Sorn Vault.
-- The quest log v0.5 is authoritative for quest flow, dialogue, scene staging, and quest-state behavior. Regional documents must be reconciled to it.
-- Combat direction is described in document 11; numerical tuning remains provisional.
+## Files (loaded in this order; they share one global scope)
+| File | What lives there |
+|---|---|
+| `js/00-config.js` | live-tunable numbers (`TUNE_DEFAULTS`): hatching, wobble, sel-out, canvas, frame, walk and run speed |
+| `js/01-engine.js` | renderer, camera, the shared toon material, hatching shader, outline shell |
+| `js/02-materials.js` | painted stone textures made in code, `tbox` (box with steady texture scale) |
+| `js/03-world.js` | camp, stair, gallery, chamber, shadows, the `person()` character builder |
+| `js/04-movement.js` | walkable rectangles and obstacle circles, controls |
+| `js/05-story.js` | save data, flags, camp dialogue, journal |
+| `js/06-vault.js` | vault puzzle, optional camp and gallery scenes, report to Vessa |
+| `js/07-dressing-sound.js` | seeded rubble and trees, dust and embers, generated sound |
+| `js/08-look.js` | Fresco palette, storybook filter, painted camp ground and underground floors |
+| `data/layouts.js` | **props for every area (Market Ward, Lantern Close, Upper Ward, Castellan's Hall, Slate Uplands; the Hollow Choir is built in code) as plain data**; edit by hand or with the map editor |
+| `data/ward-gen.js` | seeded generator for the Market Ward, only used if `layouts.js` has no ward |
+| `js/09-town.js` | Market Ward: walls, shops, people, quests, dialogue, journal text, debug buttons |
+| `js/09b-districts.js` | Lantern Close, Upper Ward, Castellan's Hall, area changes with fades, the council meeting, companions |
+| `js/09c-uplands.js` | Slate Uplands: the Old Pilgrim Road, Three-Stone Rise, quarry, shelter and the Choir Ridge approach |
+| `js/09d-choir.js` | Hollow Choir Layer One (one continuous map), its puzzle, hazard, First Nave reveal and the final report |
+| `js/10-editor.js` | the in-game map editor |
+| `js/11-tuning.js` | the "Camera and look" sliders and the Copy report button |
+| `js/12-main.js` | layer setup and the main loop |
+| `css/style.css` | page and interface styles |
+| `vendor/three.min.js` | Three.js r149 (MIT license), included so it runs offline |
 
-## Format
-These files are Markdown text exports of the source design documents. Page furniture and some Word layout/table formatting have been flattened; content is intended to remain readable and version-controllable.
+## Where to tweak things
+- Colors: `LOOKS` in `08-look.js` (the `'C Fresco'` entry is the live palette).
+- Hatching, outlines, canvas texture: the `post` shader in `08-look.js` and `sketch()` in `01-engine.js`.
+- Camera: sliders in the game, or the starting values in `index.html`.
+- Walk speed: search `4.2` in `10-main.js`.
+- Dialogue text: search for a line in `05-story.js`, `06-vault.js` or `09-town.js`.
+- Building positions: the `house(...)`, `stall(...)` and `arch(...)` calls in `09-town.js`. Coordinates are x and z in metres; the Market Ward uses `Z0` (300) as its centre z.
+
+## Map editor
+Use **Debug: city**, then press **F2** (or the Map editor button). Click an object to select it and drag to move it.
+The view opens zoomed out and nearly top-down: the wheel or +/− zooms, T tilts between top-down and angled, WASD pans. Q/E turn, R/F resize, C copies, Delete removes. Houses also have size, color and window buttons.
+**Add** places a new house, stall, barrel, crate, tree, lamp or rock at the view centre.
+Edits autosave in your browser, per area (the editor works in whichever city area you are standing in). To keep them in the project, press **Save layout**, then **Download** (or Copy) and
+replace `data/layouts.js`. **Discard my edits** goes back to the file. Shops, gates, the fountain and named people are
+not editable yet.
+
+## Tuning panel
+Open **Camera and look** (top right). Slide values while you watch the result, then **Copy values** and paste them over
+`TUNE_DEFAULTS` in `js/00-config.js`. **Copy report** copies your position and save flags for bug reports.
+
+## In-game keys
+WASD or arrows move, Shift runs, E interacts, J opens the journal, B toggles the storybook filter.
+Debug buttons (top left): jump to the city or camp, step to the next area, skip to Sera, skip to the Choir, skip to the final report, reset city quests. F2 opens the map editor.
+
+## Working with Claude
+After you edit files, send the changed files back so edits start from your version.

@@ -37,12 +37,12 @@ function ambience(p,dt,t){
   hero.arms.forEach((a,i)=>a.rotation.x=-hero.legs[i].rotation.x*.7);
   [hero,kael,sive,vessa,...townFolk].forEach((q,i)=>{
     q.body.scale.y=1+Math.sin(t*2+i*1.7)*.025;
-    if(i){const x=p.x-q.g.position.x,z=p.z-q.g.position.z,turn=(Math.hypot(x,z)<3.5?Math.atan2(x,z):0)-q.g.rotation.y;q.g.rotation.y+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*5)}
+    if(i&&!q.follow){const x=p.x-q.g.position.x,z=p.z-q.g.position.z,turn=(Math.hypot(x,z)<3.5?Math.atan2(x,z):0)-q.g.rotation.y;q.g.rotation.y+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*5)}
   });
   if(!au)return;
   const below=p.z<-6,v=muted?0:1,now=au.currentTime;
   wind.gain.setTargetAtTime(v*(hush>0?.1:1)*(below?.008:.07+Math.sin(t*.4)*.025),now,.5);
-  hum.gain.setTargetAtTime(v*(below?.04:0),now,.8);
+  hum.gain.setTargetAtTime(v*(below?.04:(areaAtZ(p.z)=='slate'&&p.z<AREAS.slate.z0-4?.02:0)),now,.8);
   if(below&&!muted&&(drip-=dt)<0){
     drip=1.5+Math.random()*4;
     const o=au.createOscillator(),g=au.createGain();o.frequency.setValueAtTime(1300+Math.random()*500,now);o.frequency.exponentialRampToValueAtTime(600,now+.12);

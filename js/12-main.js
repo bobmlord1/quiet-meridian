@@ -3,6 +3,7 @@ for(const q of [hero,kael,sive,vessa,...townFolk,...citizens])q.g.traverse(o=>{i
 scene.traverse(o=>{if(o.isLight)o.layers.enable(1)});
 
 const clock=new T.Clock();let step=0,time=0;
+scene.traverse(o=>{if(o.isPointLight)AREA_LIGHTS.push(o)});lightsFor(areaAtZ(hero.g.position.z));
 renderer.setAnimationLoop(()=>{
   const dt=Math.min(clock.getDelta(),.05);time+=dt;
   let dx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+stick.x;
@@ -18,16 +19,16 @@ renderer.setAnimationLoop(()=>{
   }else step=0;
   hero.legs.forEach((l,i)=>l.rotation.x=Math.sin(step+i*Math.PI)*.6);
   p.y=floorY(p.z);
-  const [d,a,f]=ui.map(i=>+i.value),r=a*Math.PI/180;
+  const [d0,a0,f]=ui.map(i=>+i.value),[d,a]=camBlend(d0,a0,dt),r=a*Math.PI/180;
   if(camera.fov!=f){camera.fov=f;camera.updateProjectionMatrix()}
   look.lerp(editing?edCam:aim.set(p.x,p.y+1.2,p.z),1-Math.exp(-8*dt));
   camera.position.set(look.x,look.y+Math.sin(r)*d,look.z+Math.cos(r)*d);
   camera.lookAt(look);
   scene.fog.near=d+10;scene.fog.far=d+40;
-  scene.background.lerp(p.z<-4?dark:sky,.05);scene.fog.color.copy(scene.background);
+  scene.background.lerp((p.z<-4||AREAS[areaAtZ(p.z)].inside)?dark:sky,.05);scene.fog.color.copy(scene.background);
   flame.scale.y=1+Math.sin(time*11)*.15;
   recesses.forEach((m,i)=>m.scale.setScalar(1+Math.sin(time*2-i*1.2)*.08));
-  const label=p.z>200?'Market Ward':names.find(n=>p.z>n[0])[1],h=document.getElementById('area');
+  const label=areaAtZ(p.z)!='camp'?AREAS[areaAtZ(p.z)].name:names.find(n=>p.z>n[0])[1],h=document.getElementById('area');
   if(h.textContent!=label)h.textContent=label;
-  editorTick(dt);tick(p);ambience(p,dt,time);draw();
+  editorTick(dt);followerTick(dt);tick(p);ambience(p,dt,time);draw();
 });
