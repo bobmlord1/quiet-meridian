@@ -18,10 +18,10 @@ This area supports a short optional quest and gives the player a reason to under
 affects ordinary life.
 
 2. Geography
-The Southern Meadows lie downstream from Caer Veyr. A river path leaves the Low Quay and reaches a
+The Southern Meadows lie downstream from Inverraigh. A river path leaves the Low Quay and reaches a
 ferry landing. Across the river, narrow raised paths pass through wet grass and low willow stands.
 Subareas:
-1. Southbank Track: road from Caer Veyr.
+1. Southbank Track: road from Inverraigh.
 2. Ferry Landing: small platform, mooring post, and shelter.
 3. Reed Flats: low ground with gatherable plants and shallow water.
 4. Old Crossing: remains of a stone crossing visible when water is low.
