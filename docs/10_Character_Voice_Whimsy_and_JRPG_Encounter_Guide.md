@@ -114,12 +114,12 @@ Other NPC voice refinements are defined in the Regional Master and NPC Registry.
                                        steals survey chalk                        not a comedy cave
 
                                        Bram's house special; town rumors;         The fountain event remains
-    Caer Veyr
+    Inverraigh
                                        Tamsin/Corren walk-and-talk                uncanny and consequential
 
                                        Bell-goat; Lysa's practical humor;         Returning inhabitants must feel like
     Barleyfold
-                                       Aldermere domestic life                    people, not a gag
+                                       Muirneth domestic life                    people, not a gag
 
                                        Bellfinch folklore; Harl's literal field   The woods retain mystery and
     Grey Orchard
@@ -134,7 +134,7 @@ Other NPC voice refinements are defined in the Regional Master and NPC Registry.
                                                                                   and mythic
 
                                        Echo repeats the party's final word;       The dungeon remains solemn,
-    Hollow Choir
+    The Sorn Vault
                                        notebook-carrying banter                   beautiful, and unsettling
 
 
@@ -173,7 +173,7 @@ The tonal pass is successful when:
 2.   The protagonists feel warmer and more expressive without losing their professional competence.
 3.   Each major area has at least one memorable human or whimsical moment.
 4.   At least one encounter makes the player smile without undermining the mystery.
-5.   Aldermere's inhabitants feel ordinary, specific, and worth caring about before their fate is revealed.
+5.   Muirneth's inhabitants feel ordinary, specific, and worth caring about before their fate is revealed.
 6.   Serious scenes retain emotional weight and room for silence.
 7.   The added content remains within existing character and production scope.
 
