@@ -17,7 +17,7 @@ This area should deliver a different mood from the Barleyfold: less domestic, mo
 moderately dangerous without becoming a horror level.
 
 2. Geography and traversal
-The Grey Orchard lies north of Caer Veyr. The main road enters through a timber gate and follows an
+The Grey Orchard lies north of Inverraigh. The main road enters through a timber gate and follows an
 old forestry path. A side path leads to a clearing and then to the Old Watchtower.
 Subareas:
 1. Orchard Gate: transition from road to woodland; signs warn of unstable branches.
@@ -99,7 +99,7 @@ species as canon in this document.
                                                             THE VEYR MARCH | REGIONAL DESIGN PACKAGE
 
 
-   One wall has old weather marks that align with the Hollow Choir's geometry, but not with the Shale
+   One wall has old weather marks that align with the The Sorn Vault's geometry, but not with the Shale
     Vault pattern exactly.
 
 8. Implementation boundaries
