@@ -9,7 +9,7 @@ Prologue
 Document ID: VM-REG-01
 Version: 0.2
 Status: Proposed vertical-slice content
-Playable lead: Ilyra Senn (Wayfinder)
+Playable lead: Ilyra Dairn (Wayfinder)
 
 1. Area purpose
 The Shale Vault is the Wayfinder's unique opening environment. It establishes Ilyra as an already-
@@ -21,7 +21,7 @@ authored, with a small amount of player choice. It is not an open-world tutorial
 
 2. Narrative setup
 Ilyra is part of a Collegium expedition investigating a small pre-kingdom structure known as the Shale
-Vault. The site is not the Hollow Choir and is not a second major dungeon. It is an older, smaller ruin
+Vault. The site is not the The Sorn Vault and is not a second major dungeon. It is an older, smaller ruin
 containing an unusual geometric stone panel.
 Vessa Rell supervises the expedition. Kael Dorn handles practical fieldwork and safety. Sive Marr is a
 rival scholar whose expertise is genuine and whose competitive streak complicates the expedition.
@@ -74,7 +74,7 @@ interpretation differs by character.
    Vessa Rell — mentor and expedition supervisor.
    Kael Dorn — expedition guide.
    Sive Marr — rival scholar.
-   Ilyra Senn — player character.
+   Ilyra Dairn — player character.
 No other bespoke named character appears in this area.
 
 6. Prologue quest sequence
@@ -112,7 +112,7 @@ State created: VAULT_PANEL_STATE = PRESERVED or SCARRED; SIVE_RAPPORT = RESPECT,
 NEUTRAL.
 
 PRO-03 — Three Notes in Stone
-Purpose: conclude the prologue and provide a narrative reason to travel to Caer Veyr.
+Purpose: conclude the prologue and provide a narrative reason to travel to Inverraigh.
 Vessa asks Ilyra to take a copy of the pattern to Provost Sera Vey at the Lantern Collegium's regional
 office. The pattern resembles no known local script, but its final mark matches a fragment in the
 Collegium's March archive.
@@ -131,13 +131,13 @@ obvious electronic beeps or overt science-fiction sound design.
    One compact map or a small set of connected submaps.
    Three named NPCs besides Ilyra.
    No persistent companion party in the prologue.
-   No branching that changes whether the Wayfinder travels to Caer Veyr.
+   No branching that changes whether the Wayfinder travels to Inverraigh.
    Choices may change dialogue, notes, and relationship flags.
    The pattern is a narrative key, not a usable weapon or spell.
 
 9. Exit condition
 PRO-03 completes when Ilyra leaves the expedition site with the pattern copy and the player transitions
-to the Caer Veyr arrival scene.
+to the Inverraigh arrival scene.
 
 
 
