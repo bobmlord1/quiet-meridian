@@ -5,7 +5,7 @@
 
 
 Region Document — The Barleyfold and
-Aldermere Approach
+Muirneth Approach
 Document ID: VM-REG-03
 Version: 0.2
 Status: Proposed vertical-slice content
@@ -15,18 +15,18 @@ The Barleyfold is the player's first pastoral countryside area. It should contra
 stonework and institutions. It is productive, familiar, and maintained by people who have practical
 problems unrelated to the ancient structure.
 This area introduces the first quiet signs that the region's history is behaving incorrectly. It also
-establishes Aldermere as a place with people attached to it, not simply a mysterious map marker.
+establishes Muirneth as a place with people attached to it, not simply a mysterious map marker.
 
 2. Geographical layout
-The Barleyfold lies west and southwest of Caer Veyr. A paved road leaves the Market Ward, crosses a
+The Barleyfold lies west and southwest of Inverraigh. A paved road leaves the Market Ward, crosses a
 low stone bridge, and divides into farm lanes.
 Subareas:
-1. West Road: main entrance from Caer Veyr; cart ruts, roadside shrine, and a view back toward the
+1. West Road: main entrance from Inverraigh; cart ruts, roadside shrine, and a view back toward the
    town.
 2. Marr Farm: a working farm with grain store, fence line, animal pen, and a field that becomes the
     focus of the local quest.
 3. Old Orchard Lane: short optional path with gathering nodes and a collapsed boundary wall.
-4. Aldermere Track: a narrow route toward the low hills. It is initially blocked by a modest rockfall and
+4. Muirneth Track: a narrow route toward the low hills. It is initially blocked by a modest rockfall and
     a strange line of old boundary stones.
 5. Overlook: a vantage point from which the player can see a faint outline of structures that should not
     be present.
@@ -35,11 +35,11 @@ Subareas:
 Lysa Marr — farmer. Practical, direct, protective of her family's work and suspicious of people who
 treat the countryside as a research exhibit. She is not a folklore expert. She knows the field, the seasons,
 and the people who work it.
-Lysa's connection to Aldermere is initially indirect: her family has kept an old boundary marker and a
+Lysa's connection to Muirneth is initially indirect: her family has kept an old boundary marker and a
 harvest custom whose original meaning has been forgotten.
 
-4. Aldermere's first appearance
-During the first-slice sequence, a portion of Aldermere appears beyond the blocked track. It is
+4. Muirneth's first appearance
+During the first-slice sequence, a portion of Muirneth appears beyond the blocked track. It is
 incomplete and should not become a fully explorable settlement. From the overlook, the player first sees
 a chimney smoking and one lit window, although the location is absent from the current map.
 
@@ -71,7 +71,7 @@ Objectives:
 3. Examine the marker and field boundary.
 4. Compare the marker with the old boundary stone.
 5. Report findings to Lysa.
-6. Optional: consult Edda Quill in Caer Veyr or Nessa Orl at the shrine.
+6. Optional: consult Edda Quill in Inverraigh or Nessa Orl at the shrine.
 Choices and outcomes:
    Practical response: help Lysa harvest only the unaffected crop; grants supplies and LYSA_TRUST =
     PRACTICAL.
@@ -92,7 +92,7 @@ Their first appearance must not confirm the ultimate sacrifice or explain the me
 that the returning settlement contains people, not illusions.
 
 7. Quest: BF-02 — The House Beyond the Furrows
-Quest giver: unlocked at the Aldermere Overlook after BF-01 or after the first main-quest investigation.
+Quest giver: unlocked at the Muirneth Overlook after BF-01 or after the first main-quest investigation.
 
 
                                       WORKING DESIGN DOCUMENT • 2
@@ -102,12 +102,12 @@ Quest giver: unlocked at the Aldermere Overlook after BF-01 or after the first m
 
 Purpose: make the returning place emotionally legible by meeting three inhabitants as people.
 Objectives:
-1. Reach the Aldermere Overlook after the distant settlement appears.
+1. Reach the Muirneth Overlook after the distant settlement appears.
 2. Follow the newly visible lane to the edge of the manifestation.
 3. Speak with Mira Venn at the doorway.
 4. Respond to Orin Venn's challenge.
 5. Speak with Dalen Venn about the mill road and the three tones.
-6. Return to Caer Veyr and decide whom to inform.
+6. Return to Inverraigh and decide whom to inform.
 The settlement does not become fully explorable. When the three tones fade, the lane becomes indistinct
 and the player is returned to the Overlook. The residents remain visible for a final moment, then the
 location recedes.
@@ -117,7 +117,7 @@ Outcomes:
     LOWERED.
    Speaking with Dalen sets ALDERMERE_DALEN_MET = TRUE and records the three-note detail.
    After all three have been heard, the player returns to the Overlook and chooses which account to emphasize in a report to
-    Maelin, Sera, or Corren. This report occurs after leaving the manifestation scene; Corren is not speaking from inside Aldermere. Set ALDERMERE_REPORT = MAELIN, SERA, or CORREN.
+    Maelin, Sera, or Corren. This report occurs after leaving the manifestation scene; Corren is not speaking from inside Muirneth. Set ALDERMERE_REPORT = MAELIN, SERA, or CORREN.
    Completing the scene sets ALDERMERE_SEEN = TRUE.
 
 8. Environmental encounters and resources
@@ -130,7 +130,7 @@ Outcomes:
 The Barleyfold should feel warm and inhabited: timber fencing, weathered barns, cultivated rows,
 orchard edges, wind moving through grain, and a broad view of the town's walls. The anomalous field
 should be noticeable through an unnatural regularity in its rows rather than glowing effects.
-The Aldermere silhouette should appear beautiful and ordinary at a distance. Its wrongness comes from
+The Muirneth silhouette should appear beautiful and ordinary at a distance. Its wrongness comes from
 its existence, not an overt horror aesthetic.
 
 10. Implementation boundaries
