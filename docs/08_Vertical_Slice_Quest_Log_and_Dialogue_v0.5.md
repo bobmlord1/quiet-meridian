@@ -10,8 +10,8 @@ Document ID: VM-QUEST-08
 Version: 0.5
 Status: Full dialogue clarity and voice pass; quest logic retained except documented continuity
 corrections
-Lead protagonist: Ilyra Senn
-Required endpoint: First Nave reveal in Hollow Choir, Layer One
+Lead protagonist: Ilyra Dairn
+Required endpoint: First Nave reveal in The Sorn Vault, Layer One
 
 
 Dialogue pass v0.4 — Editorial note
@@ -28,7 +28,7 @@ to say what they say. The high-fantasy tone and restrained JRPG warmth remain un
 1. Scope
 This document defines the quest sequence, objectives, dialogue choices, gates, state changes, and
 recovery behavior for the first playable vertical slice. It covers Ilyra's Shale Vault prologue, arrival in
-Caer Veyr, the compact regional sandbox, and the first Hollow Choir expedition.
+Inverraigh, the compact regional sandbox, and the first The Sorn Vault expedition.
 The slice uses no more than 23 bespoke named characters. Ambient citizens are non-persistent filler and
 are not quest actors.
 Estimated first-playthrough duration: 2.5–4 hours depending on optional exploration and dialogue.
@@ -197,7 +197,7 @@ IRED                                                                 goat fence/
  ALDERMERE_DOMESTIC_SC
                                bool                           false                     first household banter in
  ENE_SEEN
-                                                                                        Aldermere
+                                                                                        Muirneth
 
                                                                                         Prevents repeating Harl's
  BELLFINCH_SCENE_SEEN          bool                           false                     optional bellfinch
@@ -242,7 +242,7 @@ Additional state definitions used by the authored scenes: `INTERIM_PLAN` is an e
    -> CV-02 The Unheard Tremor
    -> CV-03 Three Claims, One Door
    -> BF-01 A Field Out of Season (optional)
-   -> BF-02 The House Beyond the Furrows (optional; requires Aldermere manifestation)
+   -> BF-02 The House Beyond the Furrows (optional; requires Muirneth manifestation)
    -> GO-01 Marks in the Grey (optional)
    -> GO-02 A Bell Without a Rope (optional)
    -> SM-01 The Ferry That Returned (optional)
@@ -253,7 +253,7 @@ Additional state definitions used by the authored scenes: `INTERIM_PLAN` is an e
    -> DEMO COMPLETE
 
 The optional quests can be completed in any order after CV-03, subject to their local unlock conditions.
-BF-02 requires the Aldermere manifestation to have appeared. None is required to access HC-01.
+BF-02 requires the Muirneth manifestation to have appeared. None is required to access HC-01.
 Completing them adds context and dialogue but does not change the core resolution of the first
 expedition.
 
@@ -379,7 +379,7 @@ Kael: "Take your time. We can argue about what it means once we are back outside
 PRO-03 — Three Notes in Stone
 Type: Main / Prologue
 Start: Return to Expedition Camp
-Objectives: Report the result to Vessa; receive a sealed introduction to Provost Sera Vey; depart for Caer Veyr.
+Objectives: Report the result to Vessa; receive a sealed introduction to Provost Sera Vey; depart for Inverraigh.
 Reward: WAYFINDER_HAS_PATTERN = TRUE; prologue complete.
 #### Dialogue: Vessa
 Vessa: "There is a mark like this in the March archive. Sera Vey knows that collection better than
@@ -387,15 +387,15 @@ anyone. Take her your copy; she may recognize the pattern, or at least tell us w
 Player choices:
 15. "You don't want to come?"
 Vessa: "I would rather come with you. But someone has to stay and make sure nobody wanders into the
-vault while we are gone. You are the one who needs to take the pattern to Caer Veyr."
+vault while we are gone. You are the one who needs to take the pattern to Inverraigh."
 16. "Do you think the Collegium knows what this is?"
 Vessa: "No. If she recognizes it, she may know where it came from. If she does not, she can help us rule
 out a few possibilities."
 17. "And Sive?"
 Vessa: "Sive will probably claim they expected this. Do not let them convince you they did."
-The player departs. Transition to Caer Veyr.
+The player departs. Transition to Inverraigh.
 
-6. Caer Veyr quests
+6. Inverraigh quests
 
 CV-01 — A Room at the Wayfarer's Rest
 Type: Main / Arrival
@@ -408,7 +408,7 @@ Start: Enter Market Ward
 
 Objectives: Speak with Bram; secure lodging; deliver Vessa's introduction to the Collegium or accept Bram's
 directions to the Upper Ward.
-Reward: Rest point unlocked; Caer Veyr map access.
+Reward: Rest point unlocked; Inverraigh map access.
 #### Dialogue: Bram Hedd
 Bram: "You look like you have been underground since breakfast. Get a room, eat something hot, and
 sleep. You can ask your questions after supper. Before supper, I charge by the question."
@@ -435,7 +435,7 @@ Reward: TOWN_STATE = ALERT; TAMSIN_RAPPORT and CORREN_RAPPORT initialized to 0. 
 The fountain emits the sound of flowing water while remaining dry. Nearby citizens remember it as
 having worked in their childhood, although Edda's maintenance records show it was never connected to
 a water source.
-#### Dialogue: Tamsin Rook
+#### Dialogue: Tamsin Keldran
 Tamsin: "Everyone, step back from the fountain. Give us room to look. If the stone shifts or someone falls
 in, this crowd will make things worse."
 Player choices:
@@ -458,7 +458,7 @@ means later."
 25. [Observation Check] "The sound began after the shadow crossed the lower rim, not when the
     crowd moved."
 Tamsin: "Good. That gives us something to check. Show me where you saw the shadow cross the stone."
-#### Dialogue: Corren Vale
+#### Dialogue: Corren Aird
 Corren: "I was told there was trouble at the fountain. No one mentioned that half the market would
 come to watch."
 Player choices:
@@ -487,7 +487,7 @@ may be one part of something larger."
 32. "Can you explain it?"
 Sera: "I can tell you what the Collegium has recorded. I cannot explain it yet. I would rather admit that
 than give you a confident answer that turns out to be wrong."
-Outcome: Sera confirms that the pattern resembles a fragment associated with the Hollow Choir. Main
+Outcome: Sera confirms that the pattern resembles a fragment associated with the The Sorn Vault. Main
 quest advances to CV-03.
 
 CV-03 — Three Claims, One Door
@@ -650,8 +650,8 @@ Type: Side / character encounter
 Unlock trigger: On the first visit to the Overlook after BF-01 completes or TOWN_STATE = INVESTIGATING, play the
 distant settlement reveal and set ALDERMERE_VISIBLE = TRUE.
 Prerequisites: ALDERMERE_VISIBLE = TRUE.
-Start: Aldermere Overlook
-Objectives: Follow the newly visible lane; speak with Mira; respond to Orin; speak with Dalen; return to Caer Veyr.
+Start: Muirneth Overlook
+Objectives: Follow the newly visible lane; speak with Mira; respond to Orin; speak with Dalen; return to Inverraigh.
 Reward: first-hand witness account; contact flags for Mira, Orin, and Dalen; one report route; ALDERMERE_SEEN =
 TRUE.
 At the Overlook, a lane that was not there on the previous visit now leads toward a single house. A warm
@@ -669,10 +669,10 @@ Outcome: ALDERMERE_MIRA_MET = TRUE.
 Mira: "There are only a few houses, but the mill is just down the lane. Well, it should be. The river has
 made a mess of the road lately."
 Outcome: ALDERMERE_MIRA_MET = TRUE.
-57. [Historical Knowledge Check] "The records say Aldermere was abandoned generations ago."
+57. [Historical Knowledge Check] "The records say Muirneth was abandoned generations ago."
 Mira: "Then the records are wrong. We are standing in our own home. We have not abandoned
 anything."
-Outcome: ALDERMERE_MIRA_MET = TRUE; reveals that Mira knows the name Aldermere but does not
+Outcome: ALDERMERE_MIRA_MET = TRUE; reveals that Mira knows the name Muirneth but does not
 accept the historical date.
 #### Dialogue: Orin Venn
 Orin: "Mira, stay back a moment. We do not know these people."
@@ -702,7 +702,7 @@ three notes from under the hill. Not the shrine bells. Something else."
 Player choices:
 61. "You heard the same three tones we heard?"
 Dalen: "Three. The last one seemed to hang there. I felt it in my teeth before I could make out the sound."
-Outcome: ALDERMERE_DALEN_MET = TRUE; grants a journal note matching the Hollow Choir's three-note
+Outcome: ALDERMERE_DALEN_MET = TRUE; grants a journal note matching the The Sorn Vault's three-note
 resonance.
 62. "Can you show us the mill?"
 Dalen: "Not today. The lane past the bend is wrong. It should lead to the mill, but it brings you back to
@@ -746,7 +746,7 @@ Outcome: ALDERMERE_REPORT = SERA.
 Corren: "For once, I do not want this report to give any office an advantage. I will make sure it separates
 what we saw from what we think it means."
 Outcome: ALDERMERE_REPORT = CORREN.
-The player returns to Caer Veyr. Set ALDERMERE_SEEN = TRUE. No resident is harmed, and no full
+The player returns to Inverraigh. Set ALDERMERE_SEEN = TRUE. No resident is harmed, and no full
 settlement map is unlocked.
 
 GO-01 — Marks in the Grey
@@ -898,9 +898,9 @@ Outcome: PILGRIM_MARK = QUESTIONED.
 CV-04 — The Missing Register
 Type: Side
 Start: Edda Quill at the public archive
-Objectives: Compare the town maintenance register with the old boundary record; find the Aldermere entry;
+Objectives: Compare the town maintenance register with the old boundary record; find the Muirneth entry;
 decide whether to copy or restrict the page.
-Reward: historical record and additional Aldermere context.
+Reward: historical record and additional Muirneth context.
 #### Dialogue: Edda Quill
 Edda: "The archive does not lose books. It misfiles them. That is a much more respectable problem. I
 have found one page copied twice, and the two copies give different dates."
@@ -940,7 +940,7 @@ Outcome: REGISTER_ACCESS = SHARED.
 HC-01 — The First Note
 Type: Main
 Prerequisites: CV-03 complete; CHOIR_ACCESS_GRANTED = TRUE.
-Start: Choir Ridge entrance
+Start: Sorn Ridge entrance
 Party: Ilyra lead; Tamsin and Corren present.
 Objectives: Enter Threshold Hall; inspect Resonant Gallery; solve three-recess sequence; choose route through Split
 Passage; reach First Nave.
@@ -1003,7 +1003,7 @@ Corren: "Agreed. A rare moment when all three of us can leave with the same plan
 85. "We should stay and learn more."
 Tamsin: "Not until we know how to get back out. We have learned that this place can show us things. We
 have no idea what happens if we stay."
-On return to Caer Veyr, Maelin asks for a concise report and Sera asks to examine the pattern copy. The
+On return to Inverraigh, Maelin asks for a concise report and Sera asks to examine the pattern copy. The
 player chooses how the discovery should be handled; the demo ends after the report is delivered.
 Final player choices:
 86. Joint report: "The three of us saw the same thing. Put our accounts together."
@@ -1014,7 +1014,7 @@ Sera: "I will study it. I cannot promise I will understand it."
 88. Security-first: "Secure the ridge. We can argue over the record after no one is in danger."
 Tamsin: "I will put guards on the road before nightfall."
 The selected report approach changes the closing dialogue and saved report flag. All routes end on the
-same unresolved image of Aldermere.
+same unresolved image of Muirneth.
 
 10. Progression opportunities (non-numeric)
 These are authored opportunities for the proficiency/feat system, not automatic XP awards. The systems
@@ -1090,7 +1090,7 @@ separate metaphysical progression system.
      If the player fails a skill check, provide partial information or a second investigative route.
      If the player leaves a regional area mid-quest, quest state persists.
      No NPC can die in the first slice as a result of an optional decision.
-     No single optional quest is required to enter the Hollow Choir.
+     No single optional quest is required to enter the The Sorn Vault.
      If WAYFINDER_HAS_PATTERN is true but the panel was scarred, the puzzle is still solvable with a
       companion hint.
      Companion availability is guaranteed after CV-03; relationship choices change dialogue, not
@@ -1111,7 +1111,7 @@ The demo ends after HC-02. Save the following:
    Inventory and quest items.
    Any optional clue records.
    The selected final report approach.
-The closing scene should communicate that the Hollow Choir is connected to a place that the March's
+The closing scene should communicate that the The Sorn Vault is connected to a place that the March's
 accepted history says should not exist. It must not reveal the final sacrifice, the full nature of the Hush,
 or the complete cosmological explanation.
 
@@ -1234,7 +1234,7 @@ Lysa: "That would help. Do not tell the goat. It will think I am taking its side
 Outcome: BARLEYFOLD_LATCH_REPAIRED = TRUE; minor supplies. Do not overwrite LYSA_TRUST, which
 records the main BF-01 resolution.
 
-13.7 BF-02 — Aldermere: Ordinary things first
+13.7 BF-02 — Muirneth: Ordinary things first
 Trigger: After Mira's first greeting and before the player asks about the settlement's history. Set
 ALDERMERE_DOMESTIC_SCENE_SEEN = TRUE after the exchange.
 Participants: Mira, Orin, Dalen, Ilyra. Ilyra enters the yard alone; any recruited companions remain at the lane entrance and have no dialogue or reactions during this scene. Dalen is physically at the mill, offscreen; his lines are called from there and should be staged as a distant voice, not as if he were standing in the yard.
@@ -1275,7 +1275,7 @@ Harl: "No. Sometimes it sings after the rain. Sometimes it sings because it is a
 Ilyra: "That makes it a poor weather guide."
 Harl: "It is a very reliable bird. Just not at predicting weather."
 The bellfinch is a recurring local bird species, not an individual named creature or an explicit omen. Its
-three-note descending call can recur faintly near Choir Ridge.
+three-note descending call can recur faintly near Sorn Ridge.
 
 13.9 GO-02 — Old Watchtower: Maintenance ritual
 Trigger: Optional interaction with Edric after inspecting the bell chamber. Set EDRIC_RITUAL_SCENE_SEEN = TRUE
@@ -1364,9 +1364,9 @@ gate.
    The bellfinch's three-note call is an atmospheric motif, not a confirmed explanation for the Hollow
     Choir.
    The chalk-mite must not become a combat pet or recurring mascot.
-   The Aldermere domestic scene must precede any heavy exposition about the settlement's impossible
+   The Muirneth domestic scene must precede any heavy exposition about the settlement's impossible
     status.
-   The Hollow Choir echo must be brief and must not turn the dungeon into a comedy space.
+   The The Sorn Vault echo must be brief and must not turn the dungeon into a comedy space.
    Character affection should emerge through shared history, practical help, and teasing; do not force
     instant friendship.
    Keep scene lengths short. Most optional inserts should take 20–60 seconds to read or play.
@@ -1374,7 +1374,7 @@ gate.
 
 14. Dialogue pass notes and remaining continuity checks
    Primary dialogue edits: Vessa, Kael, Sive, Bram, Tamsin, Corren, Sera, Maelin, Edrin, Oren, Hesta,
-    Pellia, Lysa, Mira, Orin, Dalen, Harl, Jory, Ansel, Nessa, and the party exchanges in the Hollow Choir.
+    Pellia, Lysa, Mira, Orin, Dalen, Harl, Jory, Ansel, Nessa, and the party exchanges in the The Sorn Vault.
    Voice calibration: Vessa now teaches through practical advice; Kael speaks in concrete field terms;
     Sive remains incisive without sounding like a debate exercise; Tamsin favors observable facts and
     safety; Corren remains polished but speaks plainly when action is needed; Ilyra expresses curiosity
@@ -1388,12 +1388,12 @@ gate.
    Continuity item for implementation: the main quest-flow arrow lists optional quests in sequence, but
     Section 4 states they are freely orderable after CV-03. Implement them as parallel optional branches,
     not a mandatory chain.
-   Continuity item for implementation: BF-02 is described as available after the Aldermere
+   Continuity item for implementation: BF-02 is described as available after the Muirneth
     manifestation appears, while its unlock condition references either BF-01 completion or
     TOWN_STATE = INVESTIGATING. Use ALDERMERE_VISIBLE as the actual gate; the first Overlook
     visit should set it through the scripted reveal.
    Continuity item for implementation: the First Nave report choice refers to the same three-note
-    phenomenon, but the final line says the closing image is Aldermere. Stage the reflection as an
+    phenomenon, but the final line says the closing image is Muirneth. Stage the reflection as an
     identifiable settlement image without implying the full settlement has already materialized.
 
 
@@ -1505,7 +1505,7 @@ Lysa and other rural characters                       Practical and specific. Th
     begins triggers the reveal and sets the flag. BF-01 completion is not a mandatory requirement.
    At HC-02, the reflection should show only a partial, distant settlement image: mill wheel, road, and lit
     window. Do not imply the full settlement has physically appeared at this point.
-   The three-note sound is heard at the fountain, the Aldermere manifestation, and the Hollow Choir.
+   The three-note sound is heard at the fountain, the Muirneth manifestation, and the The Sorn Vault.
     Dialogue should describe the similarity without claiming a proven common cause.
    The “rubbing” item is renamed “pattern copy” throughout quest text and UI. Update item registry,
     objective text, journal entries, and companion barks to match.
