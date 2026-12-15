@@ -13,7 +13,7 @@ This repository contains the current text-exported design baseline for the first
 ## Important status notes
 - Many setting names and detailed content remain working proposals unless explicitly approved by the Project Owner.
 - “Levels as Worldbuilding” is a foundational design premise. The full numerical progression formulas are intentionally deferred.
-- The first vertical slice is a compact heroic-fantasy region with three interconnected protagonists, optional regional stories, and the first layer of the Hollow Choir.
+- The first vertical slice is a compact heroic-fantasy region with three interconnected protagonists, optional regional stories, and the first layer of the The Sorn Vault.
 - The quest log v0.5 is authoritative for quest flow, dialogue, scene staging, and quest-state behavior. Regional documents must be reconciled to it.
 - Combat direction is described in document 11; numerical tuning remains provisional.
 
