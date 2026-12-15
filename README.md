@@ -1,4 +1,4 @@
-# The Veyr March — Design Documents
+# The Quiet Meridian — Design Documents
 
 This repository contains the current text-exported design baseline for the first vertical slice.
 
@@ -9,11 +9,13 @@ This repository contains the current text-exported design baseline for the first
 - `09_AI_Implementation_Handoff.md` defines implementation expectations and progression-system constraints.
 - `10_Character_Voice_Whimsy_and_JRPG_Encounter_Guide.md` provides the tonal and encounter overlay.
 - `11_Combat_System_Specification.md` defines the current real-time combat direction and provisional prototype rules; numerical values are not final balance or canon.
+- `12_visual_style_guide.md` defines the working visual direction and rendering principles.
+- `13_Name_Change_Register.md` records approved former-to-current name mappings; current names are authoritative.
 
 ## Important status notes
-- Many setting names and detailed content remain working proposals unless explicitly approved by the Project Owner.
+- Approved names in the master registry and name-change register are current project terminology. Other setting details remain working proposals unless explicitly approved by the Project Owner.
 - “Levels as Worldbuilding” is a foundational design premise. The full numerical progression formulas are intentionally deferred.
-- The first vertical slice is a compact heroic-fantasy region with three interconnected protagonists, optional regional stories, and the first layer of the The Sorn Vault.
+- The first vertical slice is a compact heroic-fantasy region with three interconnected protagonists, optional regional stories, and the first layer of The Sorn Vault.
 - The quest log v0.5 is authoritative for quest flow, dialogue, scene staging, and quest-state behavior. Regional documents must be reconciled to it.
 - Combat direction is described in document 11; numerical tuning remains provisional.
 
