@@ -53,9 +53,9 @@ The following are approved directions:
 The following names are retained as working names from the approved regional direction, but remain
 subject to final creative approval:
         Region: Veyr March.
-        Central settlement: Caer Veyr.
-        Ancient structure: Hollow Choir.
-        Returning settlement: Aldermere.
+        Central settlement: Inverraigh.
+        Ancient structure: The Sorn Vault.
+        Returning settlement: Muirneth.
         Mysterious phenomenon/presence: the Hush.
         Working game title: The Veyr March.
 The Hush is a label used by people in the region for an unexplained pattern of events. It is not yet
@@ -64,7 +64,7 @@ established as a person, deity, machine, or conscious entity.
 4. Vertical-slice scope and named-character budget
 Hard budget: 23 bespoke named characters in the complete first vertical slice. This includes the three
 protagonists, all prologue characters, town NPCs, countryside NPCs, returning-settlement characters, and any
-named character encountered in the first Hollow Choir layer.
+named character encountered in the first The Sorn Vault layer.
 There are no additional named quest givers, named shopkeepers, named guards, or named ambient
 citizens in this slice unless the owner explicitly approves a roster change. Use generic role labels where
 needed (for example, "gate guard", "market seller", "Collegium assistant"). These ambient characters:
@@ -82,17 +82,17 @@ needed (for example, "gate guard", "market seller", "Collegium assistant"). Thes
 
 
                                                Wayfinder; player
-    C01                   Ilyra Senn                                    Shale Vault / all areas   Critical
+    C01                   Ilyra Dairn                                    Shale Vault / all areas   Critical
                                                lead in demo
 
 
                                                Warden; recruitable
-    C02                   Tamsin Rook          protagonist              Caer Veyr / all areas     Critical
+    C02                   Tamsin Keldran          protagonist              Inverraigh / all areas     Critical
                                                companion
 
 
                                                Envoy; recruitable
-    C03                   Corren Vale          protagonist              Caer Veyr / all areas     Critical
+    C03                   Corren Aird          protagonist              Inverraigh / all areas     Critical
                                                companion
 
 
@@ -179,18 +179,18 @@ needed (for example, "gate guard", "market seller", "Collegium assistant"). Thes
                                                                         meadows
 
 
-                                              Returning Aldermere       Aldermere
+                                              Returning Muirneth       Muirneth
  C21                  Mira Venn                                                                Critical
                                               resident                  manifestation
 
 
-                                                                        Aldermere
+                                                                        Muirneth
  C22                  Orin Venn               Mira's brother                                   High
                                                                         manifestation
 
 
-                                                                        Aldermere
- C23                  Dalen Venn              Aldermere miller                                 High
+                                                                        Muirneth
+ C23                  Dalen Venn              Muirneth miller                                 High
                                                                         manifestation
 
 
@@ -208,15 +208,15 @@ by title or collective label, not introduced as active named NPCs.
 5. Regional geography and streaming boundaries
 The region is divided into independently authored areas with short transition routes:
 1. Shale Vault Prologue — a compact expedition site outside the main March map.
-2. Caer Veyr — central hub with five districts, some represented as connected submaps or interiors.
-3. Barleyfold and Aldermere Approach — farms, lanes, and the first visible evidence of the returning
+2. Inverraigh — central hub with five districts, some represented as connected submaps or interiors.
+3. Barleyfold and Muirneth Approach — farms, lanes, and the first visible evidence of the returning
    settlement.
 4. Grey Orchard and Old Watchtower — woodland paths, a small ruin/dungeon, and the northern
    lookout.
 5. Southern Meadows — riverbank, ferry crossing, wetland paths, and a small trade stop.
 6. Slate Uplands and Old Pilgrim Road — exposed highland route, shrines, quarry traces, and the
-   approach to Choir Ridge.
-7. Hollow Choir, Layer One — first playable dungeon layer only.
+   approach to Sorn Ridge.
+7. The Sorn Vault, Layer One — first playable dungeon layer only.
 The vertical slice can show distant silhouettes or inaccessible paths to imply a larger world, but must not
 expose unfinished areas as traversable content.
 
@@ -387,12 +387,12 @@ protagonist feat.
 8. Quest and world-state conventions
 Quest IDs:
    PRO- = prologue.
-   CV- = Caer Veyr.
+   CV- = Inverraigh.
    BF- = Barleyfold.
    GO- = Grey Orchard / Watchtower.
    SM- = Southern Meadows.
    SU- = Slate Uplands / Old Pilgrim Road.
-   HC- = Hollow Choir.
+   HC- = The Sorn Vault.
 
 Flag names use uppercase snake case. Persistent flags are saved. Temporary dialogue selections are not
 persistent unless explicitly listed.
@@ -419,7 +419,7 @@ The first slice should support:
    Ilyra-only prologue.
    Ilyra + Tamsin for a short security-oriented segment.
    Ilyra + Corren for a short social/investigative segment.
-   Ilyra + Tamsin + Corren for the first Hollow Choir expedition.
+   Ilyra + Tamsin + Corren for the first The Sorn Vault expedition.
 The current combat direction is real-time, lead-controlled party combat with a full-pause command mode, as defined in VM-COMBAT-11. Narrative content may assume that direction for staging and encounter design. Numerical combat values in VM-COMBAT-11 remain provisional and must not be treated as final balance.
 
 10. Content and production acceptance criteria
@@ -431,15 +431,15 @@ The regional package is ready for implementation when:
     failure/recovery behavior.
 11. All required dialogue is original and assigned to a voice card.
 12. Optional content cannot softlock the main quest.
-13. The first Hollow Choir expedition can be completed even if optional regional quests are skipped.
+13. The first The Sorn Vault expedition can be completed even if optional regional quests are skipped.
 14. The demo ends at a meaningful narrative reveal, not an arbitrary locked door.
-15. The scope excludes full Aldermere materialization, later dungeon layers, final sacrifice sequence,
+15. The scope excludes full Muirneth materialization, later dungeon layers, final sacrifice sequence,
     and any full-game ending content.
 
 11. Open decisions deliberately deferred
    Final game title and final proper nouns.
    Exact kingdom, continent, and divine pantheon names.
-   Final explanation of the Hush and Hollow Choir.
+   Final explanation of the Hush and The Sorn Vault.
    Exact numerical level/proficiency formulas.
    Final combat balance and progression formulas; use VM-COMBAT-11 as the provisional implementation baseline.
    Exact map dimensions and movement speed.
