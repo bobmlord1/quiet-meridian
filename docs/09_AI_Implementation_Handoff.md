@@ -4,8 +4,8 @@
 **Version:** 0.5  
 **Package baseline:** Regional Design Package v0.3; handoff specification v0.5  
 **Status:** Comprehensive implementation contract; engine-neutral  
-**Primary playable lead:** Ilyra Senn (Wayfinder)  
-**Target endpoint:** First Nave reveal in Hollow Choir, Layer One
+**Primary playable lead:** Ilyra Dairn (Wayfinder)  
+**Target endpoint:** First Nave reveal in The Sorn Vault, Layer One
 
 ---
 
@@ -23,7 +23,7 @@ The goal is not to build a complete RPG framework, simulate an entire kingdom, o
 - A progression model that feels native to the fiction without requiring the final mathematical model to be finished.
 - A restrained JRPG warmth layer: sincere wonder, party chemistry, ordinary-life details, eccentric local encounters, and emotional character moments within a serious heroic-fantasy world.
 
-**Definition of success:** A player can start a new game, complete Ilyra's prologue, reach Caer Veyr, meet and recruit Tamsin and Corren, explore optional content across the region, enter the first layer of the Hollow Choir, complete the introductory dungeon sequence, and reach a meaningful demo endpoint. The game must preserve quest state, communicate objectives clearly, and remain completable when optional content is skipped or optional dialogue choices are declined.
+**Definition of success:** A player can start a new game, complete Ilyra's prologue, reach Inverraigh, meet and recruit Tamsin and Corren, explore optional content across the region, enter the first layer of the The Sorn Vault, complete the introductory dungeon sequence, and reach a meaningful demo endpoint. The game must preserve quest state, communicate objectives clearly, and remain completable when optional content is skipped or optional dialogue choices are declined.
 
 This is a content and gameplay implementation specification. It does not replace the project's technical architecture, combat specification, art bible, or final progression specification. Where those documents do not yet exist, use the smallest reversible implementation necessary and record the assumption. Version 0.5 adds machine-readable content contracts, stable identifiers, state/persistence requirements, repository preflight, a risk register, test strategy, and final delivery criteria.
 
@@ -42,7 +42,7 @@ This is a content and gameplay implementation specification. It does not replace
 | Emotional theme | Discovery and wonder |
 | First-game stakes | Regional, not world-ending or cosmic in scope |
 | Antagonistic force | Initially mysterious; the Hush is an in-world label, not a confirmed identity |
-| Ancient structure | Hollow Choir; ancient, strange, and subtly suggestive of an unfamiliar underlying technology or system, without explicit sci-fi presentation |
+| Ancient structure | The Sorn Vault; ancient, strange, and subtly suggestive of an unfamiliar underlying technology or system, without explicit sci-fi presentation |
 | Divine presence | Deities are real but distant; divine individuals are powerful and limited |
 | Magic | Diverse traditions; do not collapse every supernatural effect into one universal explanation |
 | Ending direction | Bittersweet, involving a meaningful sacrifice and an earned act of cooperation; final ending is outside this demo |
@@ -53,19 +53,19 @@ This is a content and gameplay implementation specification. It does not replace
 
 The following are approved as creative directions: heroic fantasy; distant but real deities; limited divine individuals; diverse magic; three interconnected rival protagonists; lead-character control with party companions; discovery as the primary emotional theme; regional first-game stakes; mysterious antagonist; subtle science-fiction undertone; complex relationships; bittersweet long-term ending; and a touch of JRPG warmth and whimsy.
 
-The following names and specific details remain working proposals unless the Project Owner separately approves them: The Veyr March, Caer Veyr, Hollow Choir, Aldermere, the Hush, individual supporting-character biographies, local faction details, precise history, and quest content. They are implementation-baseline content for this demo, but are not permission to invent additional canon beyond the documents.
+The following names and specific details remain working proposals unless the Project Owner separately approves them: The Veyr March, Inverraigh, The Sorn Vault, Muirneth, the Hush, individual supporting-character biographies, local faction details, precise history, and quest content. They are implementation-baseline content for this demo, but are not permission to invent additional canon beyond the documents.
 
 When the package labels a detail as proposed, working, provisional, or open, preserve it for the demo unless it blocks implementation. If it does block implementation, record the issue and choose the smallest reversible placeholder; do not silently convert it into permanent world canon.
 
 ### 2.3 Narrative truths that must be preserved
 
-- The setting should first read as heroic fantasy. The science-fiction undertone appears through the Hollow Choir's impossible architecture, spatial inconsistencies, and strange interactions—not obvious computers, spaceships, robots, or modern terminology.
-- The Hollow Choir is not simply a conventional temple, prison, weapon, or tomb. Its ultimate purpose is unknown in this slice.
+- The setting should first read as heroic fantasy. The science-fiction undertone appears through the The Sorn Vault's impossible architecture, spatial inconsistencies, and strange interactions—not obvious computers, spaceships, robots, or modern terminology.
+- The The Sorn Vault is not simply a conventional temple, prison, weapon, or tomb. Its ultimate purpose is unknown in this slice.
 - The Hush is a local label for an unexplained phenomenon or presence. Do not declare what it is.
 - The existence and origin of levels are not the central mystery of this game. Level metaphysics is a secondary world property.
-- The returning settlement of Aldermere contains people who behave like ordinary people. Do not portray Mira, Orin, or Dalen as holograms, illusions, quest props, or cryptic exposition devices.
-- The emotional importance of Aldermere must be earned through ordinary interactions before later story developments reveal the full cost of the regional crisis.
-- The demo does not implement or explain the final sacrifice, the full nature of the Hush, the origin of the Hollow Choir, or the ultimate cosmology.
+- The returning settlement of Muirneth contains people who behave like ordinary people. Do not portray Mira, Orin, or Dalen as holograms, illusions, quest props, or cryptic exposition devices.
+- The emotional importance of Muirneth must be earned through ordinary interactions before later story developments reveal the full cost of the regional crisis.
+- The demo does not implement or explain the final sacrifice, the full nature of the Hush, the origin of the The Sorn Vault, or the ultimate cosmology.
 
 ## 3. Roles and decision boundaries
 
@@ -80,7 +80,7 @@ The implementing agent is responsible for translating the approved package into 
 The implementing agent does **not** have authority to:
 - Add named characters to the vertical slice.
 - Add new main or side quests beyond the listed quest set.
-- Change the core mystery or reveal the hidden explanation of the Hush/Hollow Choir.
+- Change the core mystery or reveal the hidden explanation of the Hush/The Sorn Vault.
 - Change the selected lead or introduce protagonist switching.
 - Change the approved regional or narrative scope.
 - Make a level-up mandatory or routine in the demo.
@@ -102,10 +102,10 @@ The regional package contains the following documents. Use the Markdown source f
 | `00_Regional_Master_and_NPC_Registry` | Shared constraints, approved direction, working names, exact 23-person roster, flags conventions, voice cards, continuity |
 | `01_Prologue_Shale_Vault` | Prologue layout, Ilyra's opening, expedition interactions, puzzle and local implementation boundaries |
 | `02_Caer_Veyr` | Town districts, service points, local interactions, town states, NPC placement |
-| `03_Barleyfold_and_Aldermere` | Barleyfold geography, Lysa's quest, Aldermere manifestation and first resident contact |
+| `03_Barleyfold_and_Muirneth` | Barleyfold geography, Lysa's quest, Muirneth manifestation and first resident contact |
 | `04_Grey_Orchard_and_Old_Watchtower` | Woodland, watchtower, local encounters and quests |
 | `05_Southern_Meadows` | River, ferry, wetlands, Jory and related optional content |
-| `06_Slate_Uplands_and_Old_Pilgrim_Road` | Route to Choir Ridge, shrine custom, quarry and pilgrim-road content |
+| `06_Slate_Uplands_and_Old_Pilgrim_Road` | Route to Sorn Ridge, shrine custom, quarry and pilgrim-road content |
 | `07_Hollow_Choir_Layer_One` | First dungeon layer, spatial structure, puzzle/encounter requirements, endpoint room |
 | `08_Vertical_Slice_Quest_Log_and_Dialogue` | **Authority for quest graph, exact dialogue, choices, gates, flags, branch outcomes, journal text, one-shot scenes, and recovery behavior** |
 | `10_Character_Voice_Whimsy_and_JRPG_Encounter_Guide` | **Authority for tonal calibration, character acting, encounter rhythm, and whimsical inserts** |
@@ -142,18 +142,18 @@ Target first-playthrough duration: approximately 2.5–4 hours, depending on opt
 
 ### 5.2 Required player journey
 
-1. Start a new game as Ilyra Senn.
+1. Start a new game as Ilyra Dairn.
 2. Arrive at the Shale Vault expedition camp and learn the immediate objective.
 3. Interact with Vessa, Kael, and Sive; establish Ilyra's competence, curiosity, relationships, and approach.
 4. Explore the Shale Vault, solve its low-risk environmental puzzle, and recover the pattern.
-5. Return to camp, report the discovery, and transition to Caer Veyr.
+5. Return to camp, report the discovery, and transition to Inverraigh.
 6. Establish lodging and basic town familiarity at the Wayfarer's Rest.
 7. Witness the Unheard Tremor in the market square.
 8. Meet Tamsin and Corren through the shared investigation, preserving their disagreements and different institutional responsibilities.
 9. Complete the convergence meeting and recruit the two protagonists as party companions.
 10. Explore the region and complete any subset of optional content.
-11. Reach the Old Pilgrim Road and Choir Ridge.
-12. Enter the first layer of the Hollow Choir with Ilyra, Tamsin, and Corren.
+11. Reach the Old Pilgrim Road and Sorn Ridge.
+12. Enter the first layer of the The Sorn Vault with Ilyra, Tamsin, and Corren.
 13. Complete the first-layer exploration and puzzle/encounter sequence.
 14. Reach the First Nave, experience the demo-ending reveal, set `DEMO_COMPLETE = TRUE`, and save.
 
@@ -170,14 +170,14 @@ Implement the following locations. They may be separate maps, scenes, rooms, or 
 | Area document | Required playable subareas / landmarks |
 |---|---|
 | Shale Vault | Expedition Camp, Broken Stair, Dust Gallery, Sealed Chamber, Return Camp |
-| Caer Veyr | Upper Ward, Market Ward, Lantern Close, Old Shrine, Low Quay; interiors or submaps as needed |
-| Barleyfold / Aldermere approach | West Road, Marr Farm, Old Orchard Lane, Aldermere Track, Overlook; Aldermere itself is only a controlled manifestation encounter |
+| Inverraigh | Upper Ward, Market Ward, Lantern Close, Old Shrine, Low Quay; interiors or submaps as needed |
+| Barleyfold / Muirneth approach | West Road, Marr Farm, Old Orchard Lane, Muirneth Track, Overlook; Muirneth itself is only a controlled manifestation encounter |
 | Grey Orchard / Watchtower | Orchard Gate, Grey Path, Fallen Circle, Woodcutter's Shelter, Watchtower Rise, watchtower interior and roof |
 | Southern Meadows | Southbank Track, Ferry Landing, Reed Flats, Old Crossing, Trade Rest |
-| Slate Uplands / Old Pilgrim Road | Lower Pilgrim Road, Three-Stone Rise, Quarry Spur, Pilgrim Shelter, Choir Ridge Approach |
-| Hollow Choir Layer One | Threshold Hall, Resonant Gallery, Split Passage, Misaligned Room, First Nave |
+| Slate Uplands / Old Pilgrim Road | Lower Pilgrim Road, Three-Stone Rise, Quarry Spur, Pilgrim Shelter, Sorn Ridge Approach |
+| The Sorn Vault Layer One | Threshold Hall, Resonant Gallery, Split Passage, Misaligned Room, First Nave |
 
-Do not create fully playable areas for later Hollow Choir layers, the complete Aldermere settlement, the wider kingdom, or unseen regions. Distant scenery and inaccessible silhouettes are acceptable if they do not suggest the player can enter unfinished content.
+Do not create fully playable areas for later The Sorn Vault layers, the complete Muirneth settlement, the wider kingdom, or unseen regions. Distant scenery and inaccessible silhouettes are acceptable if they do not suggest the player can enter unfinished content.
 
 ### 6.2 Named character budget
 
@@ -210,7 +210,7 @@ Implement the quest IDs and titles exactly as listed. Do not add additional ques
 | CV-02 | The Unheard Tremor | Main | Yes |
 | CV-03 | Three Claims, One Door | Main / Convergence | Yes |
 | BF-01 | A Field Out of Season | Optional regional | No |
-| BF-02 | The House Beyond the Furrows | Optional regional | No; requires Aldermere manifestation |
+| BF-02 | The House Beyond the Furrows | Optional regional | No; requires Muirneth manifestation |
 | GO-01 | Marks in the Grey | Optional regional | No |
 | GO-02 | A Bell Without a Rope | Optional regional | No |
 | SM-01 | The Ferry That Returned | Optional regional | No |
@@ -219,7 +219,7 @@ Implement the quest IDs and titles exactly as listed. Do not add additional ques
 | HC-01 | The First Note | Main / Dungeon | Yes |
 | HC-02 | A Room Remembered | Main / Demo endpoint | Yes |
 
-The exact quest flow and per-quest gates are defined in the Quest Log. The broad sequence is PRO-01 → PRO-02 → PRO-03 → CV-01 → CV-02 → CV-03 → optional regional content → HC-01 → HC-02. Optional content can be completed in any order after CV-03, subject to its local prerequisites. BF-02 requires the Aldermere manifestation to be visible. No optional quest is a prerequisite for HC-01 or HC-02.
+The exact quest flow and per-quest gates are defined in the Quest Log. The broad sequence is PRO-01 → PRO-02 → PRO-03 → CV-01 → CV-02 → CV-03 → optional regional content → HC-01 → HC-02. Optional content can be completed in any order after CV-03, subject to its local prerequisites. BF-02 requires the Muirneth manifestation to be visible. No optional quest is a prerequisite for HC-01 or HC-02.
 
 ### 6.4 Core services
 
@@ -340,7 +340,7 @@ Persist all flags that affect:
 - Companion availability.
 - Town/region state.
 - One-time optional scenes.
-- Aldermere visibility and resident encounters.
+- Muirneth visibility and resident encounters.
 - Puzzle state if puzzle completion survives leaving the area.
 - Demo completion and save location.
 
@@ -365,11 +365,11 @@ Ilyra is the only controllable protagonist in this demo. Do not implement protag
 
 The content assumes the following party contexts:
 - Shale Vault: Ilyra with scripted expedition NPCs; no active combat party required.
-- Early Caer Veyr: Ilyra alone for most exploration.
+- Early Inverraigh: Ilyra alone for most exploration.
 - CV-02/CV-03: Tamsin and Corren are introduced through authored scenes.
 - After CV-03: Tamsin and Corren are party companions.
 - Selected regional scenes: use the companion context called for by the Quest Log; do not force both companions into every conversation.
-- Hollow Choir: Ilyra + Tamsin + Corren.
+- The Sorn Vault: Ilyra + Tamsin + Corren.
 
 ### 8.2 Companion minimum viable implementation
 
@@ -422,7 +422,7 @@ For the demo:
 - Support a small number of proficiency/feat opportunities if they are specified in the Quest Log.
 - No level-up is guaranteed by completing the demo.
 - Do not add repeatable actions that can be spammed for proficiency or experience.
-- Do not make the Hollow Choir or an optional quest automatically grant a level.
+- Do not make the The Sorn Vault or an optional quest automatically grant a level.
 - If a placeholder level display is needed, label it as prototype data and keep it replaceable.
 
 The demo should demonstrate how the progression model could fit the world, not prematurely settle its mathematics.
@@ -456,7 +456,7 @@ Quest objects should not be permanently missable if the player can accidentally 
 
 ### 10.3 Environmental puzzles
 
-The Shale Vault and Hollow Choir contain authored environmental puzzle sequences. Use the exact puzzle rules in the area and quest documents. Keep puzzle state explicit and recoverable.
+The Shale Vault and The Sorn Vault contain authored environmental puzzle sequences. Use the exact puzzle rules in the area and quest documents. Keep puzzle state explicit and recoverable.
 
 Requirements:
 - Communicate the puzzle's observable rules through environment, notes, or dialogue.
@@ -525,17 +525,17 @@ Placeholder priorities:
 2. Distinguishable protagonist silhouettes and portraits.
 3. Readable NPC interaction points.
 4. Clear puzzle objects and doors.
-5. Distinct lighting and atmosphere for town, countryside, and Hollow Choir.
+5. Distinct lighting and atmosphere for town, countryside, and The Sorn Vault.
 
 Do not create a broad new asset taxonomy or custom procedural pipeline solely for the demo.
 
 ### 13.2 Audio
 
 Minimum requirements:
-- Distinct ambient beds for town, countryside, and Hollow Choir.
+- Distinct ambient beds for town, countryside, and The Sorn Vault.
 - Basic interaction and feedback sounds.
 - A restrained audio interruption for the Unheard Tremor.
-- Distinct resonance/echo behavior in the Hollow Choir.
+- Distinct resonance/echo behavior in the The Sorn Vault.
 - Optional creature/environment sounds for the chalk-mite, bell-goat, and bellfinch if affordable.
 
 Do not use a loud, generic magical explosion to represent every anomaly. Silence, missing expected sounds, and subtle spatial audio can be more effective.
@@ -595,11 +595,11 @@ Deliver a playable milestone after each phase. Do not spend multiple phases prod
 - Implement the Shale Vault puzzle and safe reset behavior.
 - Add optional chalk-mite/camp warmth inserts.
 
-**Exit test:** a fresh player can complete the prologue and transition to Caer Veyr.
+**Exit test:** a fresh player can complete the prologue and transition to Inverraigh.
 
-### Phase 4 — Caer Veyr hub and protagonist convergence
+### Phase 4 — Inverraigh hub and protagonist convergence
 
-- Build the required Caer Veyr districts and service interactions.
+- Build the required Inverraigh districts and service interactions.
 - Implement CV-01, CV-02, and CV-03.
 - Introduce Tamsin and Corren with their distinct voices and institutional positions.
 - Implement party recruitment and minimal companion presentation.
@@ -609,14 +609,14 @@ Deliver a playable milestone after each phase. Do not spend multiple phases prod
 
 ### Phase 5 — Regional optional content
 
-- Implement Barleyfold/Aldermere, Grey Orchard/Watchtower, Southern Meadows, Slate Uplands/Old Pilgrim Road.
+- Implement Barleyfold/Muirneth, Grey Orchard/Watchtower, Southern Meadows, Slate Uplands/Old Pilgrim Road.
 - Implement BF-01, BF-02, GO-01, GO-02, SM-01, SU-01, and CV-04.
 - Add the regional whimsical encounters and local interactions.
 - Verify optional quests do not gate the main route.
 
-**Exit test:** all optional quests can be completed in their allowed order, and the Aldermere scene is accessible only after its manifestation trigger.
+**Exit test:** all optional quests can be completed in their allowed order, and the Muirneth scene is accessible only after its manifestation trigger.
 
-### Phase 6 — Hollow Choir Layer One and demo endpoint
+### Phase 6 — The Sorn Vault Layer One and demo endpoint
 
 - Build Threshold Hall, Resonant Gallery, Split Passage, Misaligned Room, and First Nave.
 - Implement HC-01 and HC-02.
@@ -650,10 +650,10 @@ The slice is not accepted because every scene exists in the editor. It is accept
 - [ ] All three stone pieces can be recovered and aligned.
 - [ ] The Sealed Chamber allows the authored choice branches.
 - [ ] A failed/unused skill check does not prevent pattern recovery.
-- [ ] PRO-03 can be completed and transitions to Caer Veyr.
+- [ ] PRO-03 can be completed and transitions to Inverraigh.
 - [ ] Saving/loading during the prologue preserves flags, quest state, and location.
 
-### 15.2 Caer Veyr and convergence
+### 15.2 Inverraigh and convergence
 
 - [ ] The player enters the correct town district and can navigate to required districts.
 - [ ] CV-01 can be completed without accepting optional services.
@@ -670,7 +670,7 @@ The slice is not accepted because every scene exists in the editor. It is accept
 - [ ] BF-01 supports its authored practical, research, and customary responses.
 - [ ] BF-02 cannot begin before `ALDERMERE_VISIBLE = TRUE`.
 - [ ] Mira, Orin, and Dalen are encountered in the authored sequence.
-- [ ] The Aldermere domestic scene plays before heavy mystery exposition.
+- [ ] The Muirneth domestic scene plays before heavy mystery exposition.
 - [ ] The player can respond warmly, directly, or playfully as authored.
 - [ ] GO-01 and GO-02 remain optional and one-shot scenes do not repeat.
 - [ ] SM-01 supports the authored ferry responses and optional banter.
@@ -678,7 +678,7 @@ The slice is not accepted because every scene exists in the editor. It is accept
 - [ ] CV-04 supports its archive access outcomes.
 - [ ] Every optional quest can be skipped without blocking HC-01.
 
-### 15.4 Hollow Choir
+### 15.4 The Sorn Vault
 
 - [ ] The player cannot enter Layer One before `CHOIR_ACCESS_GRANTED = TRUE`.
 - [ ] The player enters Threshold Hall with the expected party context.
@@ -698,7 +698,7 @@ The slice is not accepted because every scene exists in the editor. It is accept
 - [ ] All player-facing dialogue matches the Quest Log and tonal inserts.
 - [ ] Optional banter is skippable and contains no critical-only clue.
 - [ ] Serious scenes are not undercut by unrelated jokes.
-- [ ] The Hollow Choir remains strange and ancient, not explicit conventional sci-fi.
+- [ ] The The Sorn Vault remains strange and ancient, not explicit conventional sci-fi.
 - [ ] The Hush remains unexplained beyond what the source documents allow.
 - [ ] No level-up is mandatory or guaranteed.
 - [ ] The demo contains no repeatable XP/proficiency farming loop.
@@ -718,10 +718,10 @@ The slice is not accepted because every scene exists in the editor. It is accept
 
 Do not implement these unless the Project Owner expands the milestone:
 
-- Full Aldermere settlement exploration or its complete population.
-- The final Aldermere sacrifice sequence or full regional ending.
-- Deeper Hollow Choir layers.
-- Full explanation of the Hush, Hollow Choir, ancient builders, gods, or cosmos.
+- Full Muirneth settlement exploration or its complete population.
+- The final Muirneth sacrifice sequence or full regional ending.
+- Deeper The Sorn Vault layers.
+- Full explanation of the Hush, The Sorn Vault, ancient builders, gods, or cosmos.
 - Full pantheon codex or divine questline.
 - Final mathematical progression model or a guaranteed level-up.
 - Full skill/feat tree, large class system, or unrestricted build respec.
@@ -1049,8 +1049,8 @@ The following logical IDs should be used or mapped to the project's existing nam
 | `AREA_BF_WEST_ROAD` | West Road | Town approach and farm lanes |
 | `AREA_BF_MARR_FARM` | Marr Farm | Farmyard, affected field, animal pen |
 | `AREA_BF_OLD_ORCHARD_LANE` | Old Orchard Lane | Boundary wall and optional resource route |
-| `AREA_BF_ALDERMERE_TRACK` | Aldermere Track | Boundary stones and manifestation approach |
-| `AREA_BF_OVERLOOK` | Overlook | Distant Aldermere reveal |
+| `AREA_BF_ALDERMERE_TRACK` | Muirneth Track | Boundary stones and manifestation approach |
+| `AREA_BF_OVERLOOK` | Overlook | Distant Muirneth reveal |
 | `AREA_GO_ORCHARD_GATE` | Orchard Gate | Woodland entrance |
 | `AREA_GO_GREY_PATH` | Grey Path | Main woodland trail |
 | `AREA_GO_FALLEN_CIRCLE` | Fallen Circle | Marks and investigation site |
@@ -1067,7 +1067,7 @@ The following logical IDs should be used or mapped to the project's existing nam
 | `AREA_SU_THREE_STONE_RISE` | Three-Stone Rise | Shrine stones and Nessa's custom |
 | `AREA_SU_QUARRY_SPUR` | Quarry Spur | Quarry trace and optional evidence |
 | `AREA_SU_PILGRIM_SHELTER` | Pilgrim Shelter | Shelter and route context |
-| `AREA_SU_CHOIR_RIDGE` | Choir Ridge Approach | Dungeon entrance approach |
+| `AREA_SU_CHOIR_RIDGE` | Sorn Ridge Approach | Dungeon entrance approach |
 | `AREA_HC_THRESHOLD` | Threshold Hall | First entry and route orientation |
 | `AREA_HC_RESONANT_GALLERY` | Resonant Gallery | Echo interaction and environmental clue |
 | `AREA_HC_SPLIT_PASSAGE` | Split Passage | Branch choice and companion notebook exchange |
@@ -1117,7 +1117,7 @@ The Vertical Slice Quest Log Section 3 is authoritative. The full list is reprod
 | `CORREN_RAPPORT` | int/enum | `0` | Relationship nuance; not a recruitment gate |
 | `PARTY_TAMSIN_JOINED` | bool | `FALSE` | Tamsin companion availability |
 | `PARTY_CORREN_JOINED` | bool | `FALSE` | Corren companion availability |
-| `CHOIR_ACCESS_GRANTED` | bool | `FALSE` | Opens first Hollow Choir layer |
+| `CHOIR_ACCESS_GRANTED` | bool | `FALSE` | Opens first The Sorn Vault layer |
 | `LYSA_TRUST` | enum | `UNSET` | Optional Barleyfold outcome |
 | `GREY_MARKS` | enum | `UNSET` | `DOCUMENTED`, `ERASED`, or `WATCH` |
 | `EDRIC_REPORT` | enum | `UNSET` | `RESONANCE`, `CLOSED`, or `PATTERN` |
@@ -1129,7 +1129,7 @@ The Vertical Slice Quest Log Section 3 is authoritative. The full list is reprod
 | `ALDERMERE_ORIN_MET` | bool | `FALSE` | Orin introduction recorded |
 | `ALDERMERE_DALEN_MET` | bool | `FALSE` | Dalen introduction recorded |
 | `ALDERMERE_REPORT` | enum | `UNSET` | `MAELIN`, `SERA`, or `CORREN` report route |
-| `ORIN_GUARD` | enum | `UNSET` | Aldermere scene state: guarded/lowered |
+| `ORIN_GUARD` | enum | `UNSET` | Muirneth scene state: guarded/lowered |
 | `HARL_TRUST` | enum | `UNSET` | Optional Harl outcome |
 | `REGISTER_ACCESS` | enum | `UNSET` | `COPIED`, `RESTRICTED`, or `SHARED` |
 | `CHOIR_FIRST_NAVE_SEEN` | bool | `FALSE` | Demo endpoint scene recorded |
@@ -1140,7 +1140,7 @@ The Vertical Slice Quest Log Section 3 is authoritative. The full list is reprod
 | `MARKET_RUMOR_SCENE_SEEN` | bool | `FALSE` | One-shot market fountain rumor |
 | `CV03_PARTY_BANTER_SEEN` | bool | `FALSE` | One-shot post-meeting party walk |
 | `BARLEYFOLD_LATCH_REPAIRED` | bool | `FALSE` | Optional bell-goat fence/latch repair |
-| `ALDERMERE_DOMESTIC_SCENE_SEEN` | bool | `FALSE` | One-shot Aldermere domestic exchange |
+| `ALDERMERE_DOMESTIC_SCENE_SEEN` | bool | `FALSE` | One-shot Muirneth domestic exchange |
 | `BELLFINCH_SCENE_SEEN` | bool | `FALSE` | One-shot bellfinch conversation |
 | `EDRIC_RITUAL_SCENE_SEEN` | bool | `FALSE` | One-shot watchtower maintenance exchange |
 | `JORY_BANTER_SCENE_SEEN` | bool | `FALSE` | One-shot ferry banter |
@@ -1211,11 +1211,11 @@ Test saves made:
 - In Shale Vault camp.
 - Inside the Shale Vault before puzzle completion.
 - After the puzzle but before leaving the prologue.
-- In Caer Veyr before the tremor.
+- In Inverraigh before the tremor.
 - After CV-03 and companion recruitment.
 - In the middle of each optional regional quest.
-- After the Aldermere encounter.
-- Inside the Hollow Choir before and after the environmental puzzle.
+- After the Muirneth encounter.
+- Inside the The Sorn Vault before and after the environmental puzzle.
 - After `DEMO_COMPLETE = TRUE`.
 
 The game must never strand the player in an unloaded area or restore a quest to a state that contradicts the inventory, companion state, or visible environment.
@@ -1323,14 +1323,14 @@ Prioritize assets in this order:
 
 ### 29.3 Visual tone
 
-Keep recognizable heroic fantasy in the town, countryside, clothing, tools, shrines, and creatures. Add JRPG warmth through expressive character acting, inviting color in ordinary spaces, food and market details, distinctive silhouettes, and small eccentric encounters. Keep the Hollow Choir's geometry, material, and spatial behavior unsettling and subtly unfamiliar rather than displaying overt science-fiction hardware.
+Keep recognizable heroic fantasy in the town, countryside, clothing, tools, shrines, and creatures. Add JRPG warmth through expressive character acting, inviting color in ordinary spaces, food and market details, distinctive silhouettes, and small eccentric encounters. Keep the The Sorn Vault's geometry, material, and spatial behavior unsettling and subtly unfamiliar rather than displaying overt science-fiction hardware.
 
 ### 29.4 Audio asset checklist
 
-- Caer Veyr ambience: market activity, footsteps, river, distant work sounds.
+- Inverraigh ambience: market activity, footsteps, river, distant work sounds.
 - Countryside ambience: wind, birds, insects, water, sparse livestock.
 - Shale Vault ambience: enclosed air, grit, low structural resonance.
-- Hollow Choir ambience: restraint, silence, spatially unusual resonance.
+- The Sorn Vault ambience: restraint, silence, spatially unusual resonance.
 - UI feedback: interaction, choice, objective update, item acquisition, save/load result.
 - Story cue: the Unheard Tremor, distinct from ordinary magic effects.
 - Optional local motifs: bellfinch three-note call and location-specific creature sounds.
@@ -1372,9 +1372,9 @@ Where tooling permits, automate:
 
 Run at least these routes:
 
-**Route A — Critical path only:** Complete the prologue, town convergence, skip every optional quest, enter the Hollow Choir, and finish HC-02.
+**Route A — Critical path only:** Complete the prologue, town convergence, skip every optional quest, enter the The Sorn Vault, and finish HC-02.
 
-**Route B — Broad regional exploration:** Complete every optional quest available in the slice, including the Aldermere encounter, then finish the main route.
+**Route B — Broad regional exploration:** Complete every optional quest available in the slice, including the Muirneth encounter, then finish the main route.
 
 **Route C — Alternate dialogue:** Select skeptical, blunt, playful, and cautious options across the game; verify the main story remains completable and responses remain coherent.
 
@@ -1402,9 +1402,9 @@ The phase sequence in Section 14 remains authoritative. The following details ma
 | 1. Movement and area flow | Playable movement, interaction test object, two connected spaces, spawn/return table | No lost state across an area transition |
 | 2. Narrative foundation | Dialogue runtime, quest state service, flag registry, journal, save/load, validation script | PRO-01 survives save/reload without duplicated effects |
 | 3. Shale Vault prologue | Required Shale Vault spaces, PRO-01/02/03, puzzle, camp/creature inserts | Prologue playable end-to-end from a fresh save |
-| 4. Caer Veyr convergence | Required town districts, CV-01/02/03, party recruitment, town state | Ilyra meets and recruits both companions; state survives reload |
-| 5. Regional content | All optional area content and quests, Aldermere first contact | Optional routes work and cannot block the critical route |
-| 6. Hollow Choir | Layer One spaces, HC-01/02, endpoint reveal, completion save | Full slice reaches demo endpoint from critical-path-only route |
+| 4. Inverraigh convergence | Required town districts, CV-01/02/03, party recruitment, town state | Ilyra meets and recruits both companions; state survives reload |
+| 5. Regional content | All optional area content and quests, Muirneth first contact | Optional routes work and cannot block the critical route |
+| 6. The Sorn Vault | Layer One spaces, HC-01/02, endpoint reveal, completion save | Full slice reaches demo endpoint from critical-path-only route |
 | 7. Release candidate | Final regression, content validation, build instructions, changelog, test report | Reproducible build with no Blocker/Critical defects |
 
 A phase is not complete because the relevant files exist. It is complete only when its exit gate has been played or tested and the evidence is recorded.
@@ -1434,7 +1434,7 @@ Any change to the following requires Project Owner approval:
 - Named-character roster or 23-person budget.
 - Quest count, quest title, main/optional status, or critical-path order.
 - Authored dialogue branch that changes character meaning or consequence.
-- Hush/Hollow Choir/Aldermere revelation or any full-game ending detail.
+- Hush/The Sorn Vault/Muirneth revelation or any full-game ending detail.
 - Scope, region boundary, or demo endpoint.
 - Level/proficiency/feat rules that establish final numerical behavior.
 - Engine, core architecture, combat model, or save-system replacement.
@@ -1481,7 +1481,7 @@ The final vertical-slice handoff is not just an executable. It must include:
 The vertical slice is complete only when:
 
 - A new player can start from a clean save and reach the endpoint without developer intervention.
-- The required prologue, convergence, and Hollow Choir content is implemented.
+- The required prologue, convergence, and The Sorn Vault content is implemented.
 - All 15 authored quest IDs are present, with optional quests skippable.
 - All 23 registered named characters are handled within the budget; no extra named character is introduced.
 - All required authored dialogue and branches are represented accurately.
