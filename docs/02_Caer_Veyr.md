@@ -4,13 +4,13 @@
 
 
 
-Region Document — Caer Veyr
+Region Document — Inverraigh
 Document ID: VM-REG-02
 Version: 0.2
 Status: Proposed vertical-slice content
 
 1. Area purpose
-Caer Veyr is the vertical slice's central hub, safe haven, social environment, and primary source of
+Inverraigh is the vertical slice's central hub, safe haven, social environment, and primary source of
 regional context. It should feel functional without requiring a simulation of every resident. The 23-
 character roster is shared across the entire slice; only the specific named characters assigned here
 receive bespoke content in town.
@@ -30,8 +30,8 @@ Named characters:
    Castellan Maelin Voss.
    Marshal Edrin Holt.
    Oren Pell.
-   Tamsin Rook.
-   Corren Vale.
+   Tamsin Keldran.
+   Corren Aird.
 Gameplay functions:
    Main quest briefings.
    Authority and faction dialogue.
@@ -72,7 +72,7 @@ Landmarks:
 Named characters:
    Provost Sera Vey.
    Edda Quill.
-   Ilyra Senn.
+   Ilyra Dairn.
 Gameplay functions:
    Research dialogue.
    Historical Knowledge and Learned Arts checks.
@@ -184,14 +184,14 @@ The town has three broad story states:
      TOWN_STATE = ARRIVAL: ordinary routines; protagonist convergence begins.
      TOWN_STATE = ALERT: after the Unheard Tremor; more guards and concerned dialogue appear.
      TOWN_STATE = INVESTIGATING: after the first authorization; town offers access to the surrounding
-      region and Hollow Choir approach.
+      region and The Sorn Vault approach.
 The vertical slice does not implement a full evacuation or siege.
 
 8. Audio and art direction
 Use restrained medieval town ambience: hammering, cart wheels, river movement, conversation,
 market calls, birds, and occasional bells. The strange event should briefly interrupt the soundscape
 rather than add a loud supernatural explosion.
-Caer Veyr must be memorable through silhouette and navigation: river, bridge, elevated castle, and the
+Inverraigh must be memorable through silhouette and navigation: river, bridge, elevated castle, and the
 Collegium's pale stone roofline.
 
 9. Implementation acceptance criteria
