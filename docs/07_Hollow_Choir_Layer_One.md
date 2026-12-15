@@ -4,21 +4,21 @@
 
 
 
-Region Document — Hollow Choir,
+Region Document — The Sorn Vault,
 Layer One
 Document ID: VM-REG-07
 Version: 0.2
 Status: Proposed vertical-slice content
 
 1. Area purpose
-The first layer of the Hollow Choir is the vertical slice's principal dungeon experience. It should reward
+The first layer of the The Sorn Vault is the vertical slice's principal dungeon experience. It should reward
 the player's regional exploration and make the Shale Vault pattern meaningful without explaining the
 entire ancient system.
 The dungeon is not a generic monster cave. It is an ancient structure whose rooms, transitions, and
 mechanisms feel designed for a purpose the player does not yet understand.
 
 2. Entrance and access
-The entrance lies beneath Choir Ridge, reached from the Slate Uplands. A later stone shelter and shrine
+The entrance lies beneath Sorn Ridge, reached from the Slate Uplands. A later stone shelter and shrine
 marks the modern pilgrimage approach.
 Access is granted by the main quest after the town investigation and the party convergence. The first
 expedition should include Ilyra, Tamsin, and Corren.
