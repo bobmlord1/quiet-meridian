@@ -24,11 +24,16 @@ and open http://localhost:8000. Internet is only used for the Google fonts, whic
 | `js/09b-districts.js` | Lantern Close, Upper Ward, Castellan's Hall, area changes with fades, the council meeting, companions |
 | `js/09c-uplands.js` | Slate Uplands: the Old Pilgrim Road, Three-Stone Rise, quarry, shelter and the Choir Ridge approach |
 | `js/09d-choir.js` | Hollow Choir Layer One (one continuous map), its puzzle, hazard, First Nave reveal and the final report |
+| `js/09e-characters.js` | loads glb character models, converts them to the storybook material and animates them (Ilyra today) |
 | `js/10-editor.js` | the in-game map editor |
 | `js/11-tuning.js` | the "Camera and look" sliders and the Copy report button |
 | `js/12-main.js` | layer setup and the main loop |
 | `css/style.css` | page and interface styles |
 | `vendor/three.min.js` | Three.js r149 (MIT license), included so it runs offline |
+| `vendor/GLTFLoader.js` | Three.js glTF loader r149 (MIT), bundled as a plain script |
+| `data/characters.js` | which models replace which stand-in characters, with height, outline and idle settings |
+| `tools/make-character.py` | slims a Meshy glb into a data file the game can embed |
+| `data/ilyra-glb.js` | Ilyra's model embedded as text (made in Meshy). The original slimmed file is `assets/ilyra.glb` |
 
 ## Where to tweak things
 - Colors: `LOOKS` in `08-look.js` (the `'C Fresco'` entry is the live palette).
@@ -56,3 +61,18 @@ Debug buttons (top left): jump to the city or camp, step to the next area, skip 
 
 ## Working with Claude
 After you edit files, send the changed files back so edits start from your version.
+
+## Character models
+Ilyra is a Meshy model (rigged with a Mixamo skeleton, 10,000 triangles, one Walking clip). The game draws a model with the
+storybook material and hatching, and plays its walk clip by distance walked. When a character stands still, the legs and hips
+go back to the rest pose.
+
+To add another character (hands-on, no help needed):
+1. Make and rig the model in Meshy, with a walk animation, and download the `.glb`.
+2. Run `python3 tools/make-character.py path/to/model.glb Tamsin` (needs Python and `pip install pillow`).
+   It writes `data/tamsin-glb.js` and prints the two lines to add.
+3. Add the `<script src="data/tamsin-glb.js">` line to `index.html` and the registration line to `data/characters.js`.
+   The name must match the character's name in the game (Tamsin, Corren, Vessa, Kael, Sive, Bram, Hesta, Pellia, Sera, ...).
+   It replaces every stand-in with that name, including followers.
+Each character has `height` (metres), `outline` (thickness) and `idle` (which moment of the walk clip to hold when standing).
+Check your Meshy plan's licence terms: free-tier models usually need attribution.

@@ -38,10 +38,10 @@ function add(geo,color,x,y,z,outline,parent=scene){
   return m;
 }
 // outline shell: push each corner out along its averaged normal so edges never split
-function hull(g){
+function hull(g,t=.04){
   const o=g.clone(),p=o.attributes.position,n=o.attributes.normal,sum={},ids=[];
   for(let i=0;i<p.count;i++){const k=[p.getX(i),p.getY(i),p.getZ(i)].map(v=>v.toFixed(3)).join();ids.push(k);(sum[k]||(sum[k]=new T.Vector3())).add(new T.Vector3().fromBufferAttribute(n,i))}
-  ids.forEach((k,i)=>{const v=sum[k].clone().normalize().multiplyScalar(.04);p.setXYZ(i,p.getX(i)+v.x,p.getY(i)+v.y,p.getZ(i)+v.z)});
+  ids.forEach((k,i)=>{const v=sum[k].clone().normalize().multiplyScalar(t);p.setXYZ(i,p.getX(i)+v.x,p.getY(i)+v.y,p.getZ(i)+v.z)});
   return o;
 }
 const box=(w,h,d,c,x,y,z,o,p)=>add(new T.BoxGeometry(w,h,d),c,x,y,z,o,p);

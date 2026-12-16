@@ -30,5 +30,5 @@ renderer.setAnimationLoop(()=>{
   recesses.forEach((m,i)=>m.scale.setScalar(1+Math.sin(time*2-i*1.2)*.08));
   const label=areaAtZ(p.z)!='camp'?AREAS[areaAtZ(p.z)].name:names.find(n=>p.z>n[0])[1],h=document.getElementById('area');
   if(h.textContent!=label)h.textContent=label;
-  editorTick(dt);followerTick(dt);tick(p);ambience(p,dt,time);draw();
+  editorTick(dt);followerTick(dt);charTick();tick(p);ambience(p,dt,time);draw();
 });

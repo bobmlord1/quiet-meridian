@@ -77,7 +77,7 @@ function person(x,y,z,coat,hair,name){
     k.font='bold 34px sans-serif';k.textAlign='center';k.lineWidth=7;k.strokeStyle='#231f2e';k.strokeText(name,128,44);k.fillStyle='#f4ecd8';k.fillText(name,128,44);
     const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c)}));s.scale.set(1.8,.45,1);s.position.y=2.25;s.layers.set(1);g.add(s);camera.layers.enable(1);
   }
-  return {g,legs,arms,body};
+  return {g,legs,arms,body,name};
 }
 const vessa=person(1.8,0,3.5,0x7a5c9e,0xcfcbd6,'Vessa');
 const kael=person(4,0,7.4,0x9a6b3f,0x3b2a22,'Kael');
