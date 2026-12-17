@@ -133,3 +133,34 @@ A published page cannot load files from other sites, so assets must be embedded 
 - Hatching thresholds and line sensitivity are estimates; adjust after more playtesting.
 - Balance between sharp characters and the painted world needs more testing across areas.
 - Check readability of every new surface type against the dialogue panels.
+
+## 14. Heraldry: the Golden Bough
+
+The **Golden Bough** is an approved national heraldic device associated with Corren Aird's homeland. It is a symbol of the nation, not Corren's personal or family crest. Its meaning and silhouette must remain consistent wherever it appears: official banners, seals, uniforms, documents, government buildings and other state materials.
+
+### Canonical silhouette
+
+The Golden Bough is a compact, upright, three-pronged emblem. Its silhouette is closer to a stylized trident than to a literal botanical branch.
+
+- Three distinct prongs rise from one narrow, shared base.
+- The central prong is vertical and taller than the two outer prongs.
+- The outer prongs angle upward and outward, with a slight curve.
+- Each prong ends in a sharp, leaf-like point.
+- The overall form is symmetrical and vertically oriented.
+- Render it as solid gold, without internal lines, veins, engraving or other internal decoration.
+
+The three prongs must remain clearly separate and readable at small sizes; the shared base must remain visible. Do not reinterpret the device as a tree, leafy sprig, conventional crown or ordinary three-pointed fork. Do not add extra branches or decorative detail.
+
+### Meaning
+
+The three prongs represent the three foundations of the nation:
+
+1. **Crown** — continuity and legitimate authority.
+2. **Land** — the country itself and its inherited resources.
+3. **People** — the communities that give the nation purpose.
+
+They converge into one base to express shared responsibility for the country's future. The symbol therefore communicates stewardship and continuity, rather than military strength or the personal prestige of a ruling family.
+
+### Existing character artwork
+
+The approved design is the three-pronged gold emblem already visible on the right side of Corren's existing portrait. Preserve that silhouette and placement. This specification documents the established design; it does not authorize changing or regenerating existing portraits, 3D models or other approved artwork.
