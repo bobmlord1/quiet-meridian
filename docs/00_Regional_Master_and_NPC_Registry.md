@@ -249,6 +249,30 @@ recognizable in serious scenes and lighter scenes.
     wonderfully mundane. His courtesy is genuine as well as useful; avoid making him a smug
     aristocrat.
 
+6.1a Protagonist personal histories and signature details
+
+These approved details are character canon. Use them as continuity references for dialogue, incidental behavior, and flavor text. They do not authorize changes to existing character artwork or add new named characters.
+
+**Ilyra Dairn — the chicken embroidery**
+
+When Ilyra was young, a particularly stubborn hen around her family's home often followed her while she did chores, investigated anything she dropped, and appeared in places where it did not belong. Ilyra became fascinated by its habits and spent time observing it, trying to understand its behavior. When Ilyra left home to begin her work as a Wayfinder, her mother embroidered a small chicken onto Ilyra's mantle. The stitching is imperfect, but Ilyra has kept it. The embroidery is a personal keepsake: it connects her to home and reminds her that even ordinary things are worth noticing closely.
+
+Use this detail with warmth and sincerity, not as a running gag or a magical mascot. Ilyra may compare an unfamiliar creature or curious behavior to the hen, and may become unexpectedly animated when explaining something that others consider trivial. If asked about the embroidery, she is likely to tell the story earnestly and only afterward realize how much she has said.
+
+**Tamsin Keldran — the inherited armor**
+
+Tamsin's armor reflects years of Warden service. It was assembled over time from issued pieces, replacements, repairs, and practical modifications rather than acquired as a single ceremonial set. She maintains it because damaged equipment can put someone else in danger. Its history is expressed through continued use and upkeep, not ornament or personal glory.
+
+The design already present on her breastplate was there when she received the armor. It is not a national emblem, Warden insignia, or rank marker, and Tamsin did not commission or design it. Its maker, original meaning, and history are unknown. Tamsin has simply kept it as part of the armor. Do not assign it an official interpretation or turn it into a hidden institutional symbol without further approval.
+
+Show her care for the armor through practical behavior: checking straps before travel, noticing damage to another person's equipment, and quietly making repairs. She remembers people she has protected but rarely makes speeches about duty.
+
+**Corren Aird — the Golden Bough**
+
+Corren wears the Golden Bough as a national heraldic device, not as a personal or family crest. Its approved shape, symbolism, and reproduction rules are defined in the Visual Style Guide, Section 14. It represents Crown, Land, and People, joined in shared responsibility for the nation's future. Corren's use of it reflects the public responsibility of an Envoy; do not recast it as a private family emblem.
+
+
+
 
 
 
