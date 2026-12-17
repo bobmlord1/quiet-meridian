@@ -164,3 +164,20 @@ They converge into one base to express shared responsibility for the country's f
 ### Existing character artwork
 
 The approved design is the three-pronged gold emblem already visible on the right side of Corren's existing portrait. Preserve that silhouette and placement. This specification documents the established design; it does not authorize changing or regenerating existing portraits, 3D models or other approved artwork.
+
+## 15. Character signature details
+
+Character-specific keepsakes and inherited equipment are part of the approved designs. Their visual identity must remain stable across models, portraits, dialogue illustrations, and future asset revisions.
+
+### Ilyra's chicken embroidery
+
+Preserve the small chicken-head embroidery on the viewer-left (Ilyra's character-right) shoulder of her blue/indigo mantle. It is a personal keepsake embroidered by her mother when Ilyra left home. Keep it as a small stitched clothing detail; do not turn it into a badge, large graphic, magical mark, or separate mascot. Preserve the existing mantle and character silhouette.
+
+### Tamsin's breastplate design
+
+Preserve the design already present on Tamsin's breastplate. It was part of the armor when she received it; it is not a national emblem, Warden insignia, or rank marker. Its original maker and meaning are unknown. Do not replace it, redesign it, or add an invented heraldic interpretation. Tamsin's armor should continue to read as practical equipment accumulated and maintained through service, not as a newly commissioned ceremonial uniform.
+
+### Corren's Golden Bough
+
+The Golden Bough remains governed by Section 14. It is a national heraldic device, not Corren's personal or family crest. Preserve the existing three-pronged silhouette and existing character artwork.
+
