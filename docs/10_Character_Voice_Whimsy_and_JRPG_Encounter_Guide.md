@@ -92,6 +92,13 @@ than receiving thanks. Her deadpan humor and occasional awkwardness should softe
 making her less capable.
 Corren: uses polished language and deliberate timing, but can be caught genuinely enjoying a local dish, game, or
 custom. He should be charming without being smug.
+
+Ilyra's chicken embroidery is a keepsake her mother stitched onto her mantle when Ilyra left home. If it comes up, treat the story as a sincere expression of home and curiosity, not a mascot joke.
+
+Tamsin's armor is maintained working equipment with a history of service. She may quietly repair another person's gear; do not have her explain the breastplate design as an official Warden or national symbol. Its origin and meaning are unknown.
+
+Corren's Golden Bough is a national emblem, not a family crest. His relationship to it should express the responsibility of representing his homeland, not personal aristocratic vanity. See the Visual Style Guide for the fixed emblem design.
+
 Vessa: teases to reassure, not to belittle. She can make an important lesson feel like a shared joke.
 Kael: measures plans against weather, food, rope, and the condition of people's boots. He has a few field
 superstitions that are funny because he refuses to call them superstitions.
