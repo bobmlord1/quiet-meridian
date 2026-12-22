@@ -1,4 +1,4 @@
-// ---- Caer Veyr districts: Lantern Close, Upper Ward and the Castellan's Hall; area changes; companions ----
+// ---- Inverraigh districts: Lantern Close, Upper Ward and the Castellan's Hall; area changes; companions ----
 const districtTick={},AREA_LIGHTS=[],followers=[],trail=[];
 function lightsFor(id){for(const l of AREA_LIGHTS)l.visible=areaAtZ(l.position.z)===id}
 function go(id,x,z,after){
@@ -17,11 +17,11 @@ const SLATE_PATH=[[-3,3,3,14.5],[-14,14,3,8],[-3,3,-9,3],[-10,10,-14,-8]];
 function paintGround(kind,w,d){
   const c=document.createElement('canvas');c.width=704;c.height=Math.round(704*d/w);const k=c.getContext('2d');
   let s=kind.length*97+11;const r=()=>(s=s*16807%2147483647)/2147483647;
-  const pal={flag:['#b9b5ae','#aaa6a2','#c4beb2','#a29e9c'],earth:['#a8987c','#9a8b72','#b3a386','#8f8268'],slate:['#8a949f','#7c8792','#97a1ab','#6f7a85'],choir:['#8a93a1','#7f8896','#939caa','#79828f'],wood:['#8a6a4a','#7d5f42','#94744f','#6f543b']}[kind];
+  const pal={flag:['#b9b5ae','#aaa6a2','#c4beb2','#a29e9c'],earth:['#a8987c','#9a8b72','#b3a386','#8f8268'],slate:['#8a949f','#7c8792','#97a1ab','#6f7a85'],sorn:['#8a93a1','#7f8896','#939caa','#79828f'],wood:['#8a6a4a','#7d5f42','#94744f','#6f543b']}[kind];
   k.fillStyle=pal[0];k.fillRect(0,0,c.width,c.height);
   if(kind=='wood'){for(let y=0;y<c.height;y+=26){k.globalAlpha=1;k.fillStyle=pal[(y/26|0)%4];k.fillRect(0,y,c.width,24);for(let x=-r()*200;x<c.width;x+=180+r()*140){k.globalAlpha=.6;k.fillStyle='#4a3626';k.fillRect(x,y,3,24)}}}
   else if(kind=='flag'){for(let y=0;y<c.height;y+=58)for(let x=-(y/58%2)*40;x<c.width;x+=84){k.globalAlpha=1;k.fillStyle=pal[(r()*4)|0];k.fillRect(x+2,y+2,80,54)}}
-  else if(kind=='choir'){
+  else if(kind=='sorn'){
     for(let y=0;y<c.height;y+=96)for(let x=0;x<c.width;x+=96){k.globalAlpha=1;k.fillStyle=pal[(r()*4)|0];k.fillRect(x+2,y+2,92,92)}
     for(let i=0;i<500;i++){k.globalAlpha=.25;k.fillStyle=r()<.5?'#5d6674':'#b4bcc8';k.fillRect(r()*c.width,r()*c.height,2+r()*5,2)}
   }
@@ -33,6 +33,11 @@ function paintGround(kind,w,d){
   }
   else{for(let i=0;i<2200;i++){k.globalAlpha=.5;k.fillStyle=pal[(r()*4)|0];k.fillRect(r()*c.width,r()*c.height,2+r()*5,2+r()*4)}
     for(let i=0;i<70;i++){k.globalAlpha=.25;k.fillStyle='#6f8c59';k.beginPath();k.ellipse(r()*c.width,r()*c.height,18+r()*40,8+r()*16,r()*3,0,7);k.fill()}}
+  if(kind!='wood'){   // weathering: moss, stains, dirt and fallen leaves
+    for(let i=0;i<260;i++){k.globalAlpha=.16+r()*.14;k.fillStyle=['#7f9a68','#8aa070','#6f8a5c'][i%3];k.beginPath();k.ellipse(r()*c.width,r()*c.height,3+r()*14,2+r()*7,r()*3,0,7);k.fill()}
+    for(let i=0;i<24;i++){k.globalAlpha=.1+r()*.1;k.fillStyle=i%2?'#a08a68':'#5d564c';k.beginPath();k.ellipse(r()*c.width,r()*c.height,24+r()*60,12+r()*30,r()*3,0,7);k.fill()}
+    for(let i=0;i<70;i++){k.globalAlpha=.8;k.fillStyle=['#b5733a','#c99a3e','#8a9a4a','#a5552e'][i%4];k.beginPath();k.ellipse(r()*c.width,r()*c.height,3+r()*3,1.6+r()*1.6,r()*3,0,7);k.fill()}
+  }
   return new T.CanvasTexture(c);
 }
 function floorOf(id,w,d,kind,zc=0){
@@ -48,7 +53,7 @@ function perimeter(id,hw,hd,h,gap=3.6,hs=2,mat=wallT,eg=0){
 }
 const npc=(id,x,z,coat,hair,name,vis=true)=>{const q=person(x,0,AREAS[id].z0+z,coat,hair,name);q.g.visible=vis;townFolk.push(q);const b=[x,AREAS[id].z0+z,.45];block.push(b);q.blk=b;return q};
 function pickSpot(p,id,L){let best=1.7;for(const s of L){const d=Math.hypot(p.x-s[2],p.z-AREAS[id].z0-s[3]);if(d<best){best=d;target=s}}}
-const doorAt=(x,z,w=1,h=1.9)=>box(w,h,.1,0x6e4a35,x,h/2,z,true);
+const doorAt=(x,z,w=1,h=1.9)=>{tbox(w,h,.12,pm('wood',0xc9a074),x,h/2,z,true);tbox(w+.3,.16,.2,pm('wood',0x6e4a35),x,h+.08,z,true);for(const sx of [-1,1])tbox(.14,h,.2,pm('wood',0x6e4a35),x+sx*(w/2+.07),h/2,z,true)};
 function pick2(name,line,list,next){say(name,line,list.map(([t,lines,set])=>[t,()=>{Object.assign(S,set);commit();seq(lines,next)}]))}
 
 // ---- Lantern Close ----
@@ -72,10 +77,10 @@ const seraTalk=()=>pick2('Sera','Vessa\u2019s handwriting. Either she has found 
   ['The panel responded to three intervals.',[['Sera','Let me see the copy. Better yet, bring it inside. We can look at it properly there, without half the market trying to read over your shoulder.']],{sera:1}],
   ['The fountain did the same thing.',[['Sera','Then we have heard the same sound in two different places. The vault may not be causing it. It may be one part of something larger.']],{sera:1}],
   ['Can you explain it?',[['Sera','I can tell you what the Collegium has recorded. I cannot explain it yet. I would rather admit that than give you a confident answer that turns out to be wrong.']],{sera:1}]],
-  ()=>seq([['Lantern Close','Sera studies the pattern copy and confirms that it resembles a fragment associated with the Hollow Choir.']]));
+  ()=>seq([['Lantern Close','Sera studies the pattern copy and confirms that it resembles a fragment associated with the Sorn Vault.']]));
 districtTick.lantern=p=>{
   if(busy()||target)return;
-  const L=[['back','To the Market Ward',0,10.6,()=>go('ward',-11.5,-4.2)],['edda','Talk to Edda',6,-5.2,()=>toast('Edda\u2019s archive records arrive in a later build.')]];
+  const L=[['back','To the Market Ward',0,10.6,()=>go('ward',-11.5,-4.2)],['edda','Talk to Edda',6,-5.2,()=>toast('Edda is busy at the archive. Come back later.')]];
   if(S.tam&&S.cor&&!S.sera)L.push(['sera','Talk to Sera',-5,-5.2,seraTalk]);
   pickSpot(p,'lantern',L);
 };
@@ -87,10 +92,12 @@ districtTick.lantern=p=>{
   walk.push([-15,15,z0-7,z0+11],[-1.8,1.8,z0+11,z0+14.5],[14,19.5,z0-1.8,z0+1.8]);
   for(const s of [-1,1])box(.6,2.6,.6,0xd8c8ae,18,1.3,z0+s*1.3,true);box(.8,.6,3.2,0xd8c8ae,18,2.9,z0,true);box(.2,2.4,2,0x3a3438,18.5,1.2,z0);tag('Old Pilgrim Road',18,4,z0);
   buildAll('upper');
+  const hn0=scene.children.length;
   house(0,-11,14,6,4.6,0xbfb5a4,0x5f646e,false,1,z0);
   box(5,.3,1.2,0xcfc4b2,0,.15,z0-7.4,true);box(4,.3,.9,0xcfc4b2,0,.45,z0-7.6,true);doorAt(0,z0-7.97,2,2.6);
   for(const s of [-1,1])box(.8,2.2,.08,0x7a3a3a,s*3.6,2.6,z0-7.95,true);
   tag('Castellan\u2019s Hall',0,6,z0-8);
+  {const hg=new T.Group();hg.position.set(0,0,z0-10.4);scene.add(hg);PENDING_MODELS.push([hg,'guildhall',{hideList:scene.children.slice(hn0,-1)}])}
   house(-11,-9.5,6,5,3.4,0xa8a59a,0x5f646e,false,1,z0);doorAt(-11,z0-6.97);tag('Marchwarden House',-11,4.6,z0-6.9);
   house(11,-9.5,6,5,3.4,0xb5aa94,0x4f6070,false,1,z0);doorAt(11,z0-6.97);tag('Crown\u2019s Accord Office',11,4.6,z0-6.9);
   box(1.6,1.1,.1,0xd8c28f,-8,1.5,z0+5.5,true);for(const dx of [-.7,.7])box(.1,1.6,.1,0x6e4a35,-8+dx,.8,z0+5.5);
@@ -180,8 +187,8 @@ if(S.joined)joinParty();
 
 // ---- more debug shortcuts ----
 for(const [label,fn] of [
-  ['Debug: next area',()=>{const ids=['ward','lantern','upper','hall','slate','choir','camp'],cur=areaAtZ(hero.g.position.z);go(ids[(ids.indexOf(cur)+1)%ids.length])}],
-  ['Debug: skip to Choir',()=>{Object.assign(S,{vessa:1,kael:1,sive:1,done:1,pattern:1,report:1,entered:1,brSpoke:1,brRoom:1,brDir:1,cv1:1,fnt:1,tam:1,cor:1,alert:1,sera:1,meet:1,plan:'SECURE',joined:1,access:1,invest:1,atRidge:1});joinParty();save();go('choir')}],
+  ['Debug: next area',()=>{const ids=['ward','lantern','upper','hall','slate','sorn','camp'],cur=areaAtZ(hero.g.position.z);go(ids[(ids.indexOf(cur)+1)%ids.length])}],
+  ['Debug: skip to Sorn',()=>{Object.assign(S,{vessa:1,kael:1,sive:1,done:1,pattern:1,report:1,entered:1,brSpoke:1,brRoom:1,brDir:1,cv1:1,fnt:1,tam:1,cor:1,alert:1,sera:1,meet:1,plan:'SECURE',joined:1,access:1,invest:1,atRidge:1});joinParty();save();go('sorn')}],
   ['Debug: skip to report',()=>{Object.assign(S,{vessa:1,kael:1,sive:1,done:1,pattern:1,report:1,entered:1,brSpoke:1,brRoom:1,brDir:1,cv1:1,fnt:1,tam:1,cor:1,alert:1,sera:1,meet:1,plan:'SECURE',joined:1,access:1,invest:1,atRidge:1,hcStart:1,gal:1,passed:1,reachNave:1,nave:1,out:1});joinParty();save();go('hall')}],
   ['Debug: skip to Sera',()=>{Object.assign(S,{vessa:1,kael:1,sive:1,done:1,pattern:1,report:1,entered:1,brSpoke:1,brRoom:1,brDir:1,cv1:1,fnt:1,tam:1,cor:1,alert:1});save();go('lantern')}]
-])bar.append(Object.assign(document.createElement('button'),{textContent:label,onclick:e=>{fn();e.target.blur()}}));
+])if(DEBUG)bar.append(Object.assign(document.createElement('button'),{textContent:label,onclick:e=>{fn();e.target.blur()}}));

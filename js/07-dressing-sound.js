@@ -14,7 +14,7 @@ function cloud(n,color,size,x1,w,y1,h,z1,d){
 const motes=cloud(260,0xd8d0f0,.035,-6,12,-4,3.5,-40,30), embers=cloud(30,0xffb347,.07,-3.3,.6,.4,2,6.7,.6);
 
 // ---- sound, generated in code ----
-let au=null,wind,hum,drip=2,muted=false;
+let au=null,wind,hum,drip=2,muted=false,noiseBuf,mur,lastFs=0,musicT=3;
 try{muted=localStorage.getItem('qm-mute')=='1'}catch(e){}
 function startSound(){
   if(au){au.resume();return}
@@ -24,6 +24,7 @@ function startSound(){
     const src=au.createBufferSource(),low=au.createBiquadFilter();src.buffer=buf;src.loop=true;low.frequency.value=420;
     wind=au.createGain();wind.gain.value=0;src.connect(low).connect(wind).connect(au.destination);src.start();
     const o=au.createOscillator();o.frequency.value=55;hum=au.createGain();hum.gain.value=0;o.connect(hum).connect(au.destination);o.start();
+    noiseBuf=buf;const s2=au.createBufferSource(),bp=au.createBiquadFilter();s2.buffer=buf;s2.loop=true;s2.playbackRate.value=.7;bp.type='bandpass';bp.frequency.value=520;bp.Q.value=.7;mur=au.createGain();mur.gain.value=0;s2.connect(bp).connect(mur).connect(au.destination);s2.start();
   }catch(e){au=null}
 }
 addEventListener('pointerdown',startSound);addEventListener('keydown',startSound);
@@ -31,15 +32,40 @@ const sb=Object.assign(document.createElement('button'),{style:'position:fixed;r
 const label=()=>sb.textContent=muted?'Sound off':'Sound on';label();document.body.append(sb);
 sb.onclick=()=>{muted=!muted;label();try{localStorage.setItem('qm-mute',muted?'1':'0')}catch(e){}};
 
+const SURFACE={camp:'earth',slate:'earth',ward:'stone',lantern:'stone',upper:'stone',hall:'wood',sorn:'hall'};
+function footfall(kind){
+  if(!au||muted||!noiseBuf)return;const now=au.currentTime,v=TUNE.sfx*(kind=='earth'?.22:.3);
+  const src=au.createBufferSource(),f=au.createBiquadFilter(),g=au.createGain();src.buffer=noiseBuf;src.playbackRate.value=.8+Math.random()*.5;
+  f.type=kind=='earth'?'lowpass':'bandpass';f.frequency.value={earth:520,stone:1500,wood:850,hall:1100}[kind];f.Q.value=kind=='earth'?.4:1.1;
+  g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(v,now+.006);g.gain.exponentialRampToValueAtTime(.0005,now+(kind=='hall'?.2:.09));
+  src.connect(f).connect(g).connect(au.destination);src.start(now,Math.random()*2);src.stop(now+.25);
+  if(kind=='wood'||kind=='hall')ping(kind=='wood'?150:110,v*.5,.1);
+}
+// a quiet generative score: slow chords on a pentatonic scale, a darker drone below ground and in the Sorn Vault
+function score(p,dt){
+  musicT-=dt;if(musicT>0||!au||muted||TUNE.music<.02)return;
+  const dark=p.z<-4||AREAS[areaAtZ(p.z)].inside,scale=dark?[110,130.8,164.8,196,220]:[220,246.9,277.2,329.6,370,440],now=au.currentTime;
+  for(let n=0;n<3;n++){
+    const f=scale[(Math.random()*scale.length)|0]*(Math.random()<.35?2:1),o=au.createOscillator(),g=au.createGain();
+    o.type=dark?'sine':'triangle';o.frequency.value=f;o.detune.value=(Math.random()-.5)*8;
+    g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.03*TUNE.music,now+1.8);g.gain.linearRampToValueAtTime(0,now+6.5);
+    o.connect(g).connect(au.destination);o.start(now+n*.4);o.stop(now+7);
+  }
+  musicT=6+Math.random()*4;
+}
 function ambience(p,dt,t){
   motes(-dt*.08);embers(dt*.7);
   fire.intensity=.45+Math.sin(t*13)*.06+Math.sin(t*7.3)*.05;
   hero.arms.forEach((a,i)=>a.rotation.x=-hero.legs[i].rotation.x*.7);
   [hero,kael,sive,vessa,...townFolk].forEach((q,i)=>{
     q.body.scale.y=1+Math.sin(t*2+i*1.7)*.025;
+    if(!q.follow&&q.arms)q.arms.forEach((a,j)=>a.rotation.x=Math.sin(t*1.5+i+j*Math.PI)*.05);
     if(i&&!q.follow){const x=p.x-q.g.position.x,z=p.z-q.g.position.z,turn=(Math.hypot(x,z)<3.5?Math.atan2(x,z):0)-q.g.rotation.y;q.g.rotation.y+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*5)}
   });
   if(!au)return;
+  const fs=Math.floor(step/Math.PI);if(fs!==lastFs){if(step>0&&!busy())footfall(SURFACE[areaAtZ(p.z)]=='earth'&&p.z<-4?'hall':SURFACE[areaAtZ(p.z)]||'earth');lastFs=fs}
+  if(mur){const inTown=areaAtZ(p.z)=='ward'&&!(muted),w=inTown?Math.max(0,1-Math.hypot(p.x,p.z-AREAS.ward.z0-2)/26):0;mur.gain.setTargetAtTime(inTown?.03*TUNE.sfx*(.4+w):0,au.currentTime,.6)}
+  score(p,dt);
   const below=p.z<-6,v=muted?0:1,now=au.currentTime;
   wind.gain.setTargetAtTime(v*(hush>0?.1:1)*(below?.008:.07+Math.sin(t*.4)*.025),now,.5);
   hum.gain.setTargetAtTime(v*(below?.04:(areaAtZ(p.z)=='slate'&&p.z<AREAS.slate.z0-4?.02:0)),now,.8);

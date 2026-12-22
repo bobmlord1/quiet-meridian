@@ -11,7 +11,7 @@ function camBlend(d,a,dt){
   const k=1-Math.exp(-6*dt);cd+=(td-cd)*k;ca+=(ta-ca)*k;return [cd,ca];
 }
 const edCam=new T.Vector3(),edRay=new T.Raycaster(),edPt=new T.Vector2(),edPlane=new T.Plane(new T.Vector3(0,1,0),0);
-const EXPORT_KEYS=['type','x','z','rot','s','w','d','h','wall','roof','rh','ridgeZ','face','col'],HEX_KEYS=['wall','roof','col'];
+const EXPORT_KEYS=['type','x','z','rot','s','w','d','h','wall','roof','rh','ridgeZ','face','col','model'],HEX_KEYS=['wall','roof','col'];
 const WALLS=[0xcbbfa6,0xb7ab94,0xa89f8f,0xc2b08a,0xb19b82,0xd6c9ae,0x9d9283],ROOFS=[0x7a5a48,0x6b6f76,0x7d6a50,0x8a6048,0x5f646e,0x66704f,0x7a4a3a];
 const NEW_PROP={house:{w:4.5,d:4.5,h:2.6,wall:0xcbbfa6,roof:0x7a5a48,rh:1.4,ridgeZ:false,face:0},stall:{col:0x9a5446},barrel:{},crate:{},tree:{},lamp:{},rock:{}};
 const clean=p=>{const o={};for(const k of EXPORT_KEYS)if(p[k]!==undefined)o[k]=p[k];return o};
@@ -29,6 +29,7 @@ const mk2=(label,fn,parent)=>{const b=Object.assign(document.createElement('butt
 const row=t=>{const d=document.createElement('div');d.style.margin='6px 0';if(t)d.innerHTML=t;edBox.append(d);return d};
 row('<b style="color:var(--amber)">Map editor</b> <small id="edsrc"></small>');
 const rAdd=row('Add at the view centre:');Object.keys(NEW_PROP).forEach(t=>mk2(t,()=>edAdd(t),rAdd));
+const rMod=row('Models:');Object.keys(MODEL_CONFIG).filter(n=>MODEL_CONFIG[n].kind=='prop').forEach(n=>mk2(n,()=>edAddModel(n),rMod));
 const edInfo=row('Click an object to select it.');
 const rAct=row();
 [['Turn \u21b6 (Q)',()=>edDo(p=>p.rot=(p.rot||0)-Math.PI/12)],['Turn \u21b7 (E)',()=>edDo(p=>p.rot=(p.rot||0)+Math.PI/12)],['Bigger (R)',()=>edDo(p=>p.s=Math.min(3,(p.s||1)*1.1))],['Smaller (F)',()=>edDo(p=>p.s=Math.max(.4,(p.s||1)/1.1))],['Copy (C)',()=>edCopy()],['Delete (X)',()=>edDelete()],['Hero here',()=>{if(sel){hero.g.position.set(sel.x,0,zz()+sel.z+2)}}]].forEach(([l,f])=>mk2(l,f,rAct));
@@ -63,6 +64,7 @@ function edAdd(t){
   const p=Object.assign({type:t,x:Math.round(edCam.x*4)/4,z:Math.round((edCam.z-zz())*4)/4,rot:0,s:1},NEW_PROP[t]);
   props().push(p);buildProp(p,curA());edSelect(p);autosave();
 }
+function edAddModel(n){const p={type:'model',model:n,x:Math.round(edCam.x*4)/4,z:Math.round((edCam.z-zz())*4)/4,rot:0,s:1};props().push(p);buildProp(p,curA());edSelect(p);autosave()}
 function edCopy(){if(!sel)return;const p=Object.assign({},clean(sel),{x:sel.x+1,z:sel.z+1});props().push(p);buildProp(p,curA());edSelect(p);autosave()}
 function edDelete(){if(!sel)return;removeProp(sel);edSelect(null);autosave()}
 
@@ -113,4 +115,4 @@ function editorTick(dt){
   edCam.z=Math.max(zz()-hb()[1]-6,Math.min(zz()+hb()[1]+6,edCam.z+((keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0))*sp));
   if(edHelper&&sel)edHelper.update();
 }
-mk2('Map editor (F2)',toggleEditor,bar);
+if(DEBUG)mk2('Map editor (F2)',toggleEditor,bar);

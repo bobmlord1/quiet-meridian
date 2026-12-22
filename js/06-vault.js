@@ -44,9 +44,9 @@ function panel(){
 }
 function report(){
  const early=S.panel=='PRESERVED'&&!S.researchNote?[['Vessa','Good. Copy it before anyone tries to move the pieces again. We can work out what it means once we have a record.']]:[];
- const end=()=>say('Prologue complete','You set out for Caer Veyr with the pattern copy and a sealed introduction to Provost Sera Vey.',[['Continue',()=>{close();enter()}]]);
+ const end=()=>say('Prologue complete','You set out for Inverraigh with the pattern copy and a sealed introduction to Provost Sera Vey.',[['Continue',()=>{close();enter()}]]);
  seq(early,()=>say('Vessa','There is a mark like this in the March archive. Sera Vey knows that collection better than anyone. Take her your copy; she may recognize the pattern, or at least tell us where to look next.',[
-  ['You don’t want to come?','I would rather come with you. But someone has to stay and make sure nobody wanders into the vault while we are gone. You are the one who needs to take the pattern to Caer Veyr.'],
+  ['You don’t want to come?','I would rather come with you. But someone has to stay and make sure nobody wanders into the vault while we are gone. You are the one who needs to take the pattern to Inverraigh.'],
   ['Do you think the Collegium knows what this is?','No. If she recognizes it, she may know where it came from. If she does not, she can help us rule out a few possibilities.'],
   ['And Sive?','Sive will probably claim they expected this. Do not let them convince you they did.']
  ].map(([q,a])=>[q,()=>{S.report=1;commit();seq([['Vessa',a]],end)}])));

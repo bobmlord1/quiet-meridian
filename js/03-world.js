@@ -20,12 +20,14 @@ for(let i=0;i<260;i++){const x=rnd()*18-9,z=rnd()*13+.5;if(Math.abs(x)>2.2)add(n
 for(let i=0;i<46;i++){const s=i%2?1:-1;rock(s*(9.6+rnd()),.3,rnd()*14,.6+rnd()*.7,0x8d8794)}
 for(let x=-9;x<=9;x+=1.4)rock(x,.1,14.7,.55+rnd()*.3,0x8d8794);
 for(const s of [-1,1])for(let x=3;x<10;x+=1.5)rock(s*x,.4,-.2,.7+rnd()*.5,0x7d7786);
-function tent(x,z,c){const t=add(new T.ConeGeometry(1.7,2,4),c,x,1,z,true);t.rotation.y=Math.PI/4}
+function tent(x,z,c){const g=new T.Group();g.position.set(x,0,z);scene.add(g);const t=add(new T.ConeGeometry(1.7,2,4),c,0,1,0,true,g);t.rotation.y=Math.PI/4;PENDING_MODELS.push([g,'tent',{hide:true,yaw:x<0?.5:-.5,blk:[x,z,1.5]}])}
 tent(-6.5,8,0xd9785a); tent(-6,11.8,0xe3c16f); tent(6.5,10.5,0x5f8fb0);
-box(2.2,.15,1,0x9b6b43,5,.85,6,true); box(.15,.8,.8,0x6e4a35,4.1,.4,6); box(.15,.8,.8,0x6e4a35,5.9,.4,6);
+const deskN=scene.children.length;box(2.2,.15,1,0x9b6b43,5,.85,6,true); box(.15,.8,.8,0x6e4a35,4.1,.4,6); box(.15,.8,.8,0x6e4a35,5.9,.4,6);
 box(.7,.4,.5,0xb54f45,4.6,1.15,6,true); box(.7,.05,.5,0xf1e4c3,5.5,.96,6,true); box(.45,.08,.14,0x8a6246,5.1,.97,6.32,true); box(.22,.35,.22,0xffc865,5.1,1.1,5.68,true);
+{const dg=new T.Group();dg.position.set(5,0,6);scene.add(dg);PENDING_MODELS.push([dg,'desk',{hideList:scene.children.slice(deskN,-1),shadow:false}])}
 box(1.4,1,.12,0xd8c28f,3.5,1.4,2,true); box(.14,1,.14,0x6e4a35,3.5,.5,2);
-for(let i=0;i<7;i++)rock(-3+Math.cos(i*.9)*.7,.1,7+Math.sin(i*.9)*.7,.2,0x6f6a75);
+{const n0=scene.children.length;for(let i=0;i<7;i++)rock(-3+Math.cos(i*.9)*.7,.1,7+Math.sin(i*.9)*.7,.2,0x6f6a75);const fg=new T.Group();fg.position.set(-3,0,7);scene.add(fg);PENDING_MODELS.push([fg,'campfire',{hideList:scene.children.slice(n0,-1)}])}
+{const sg=new T.Group();sg.position.set(8.3,0,2.5);scene.add(sg);PENDING_MODELS.push([sg,'shelves',{yaw:-Math.PI/2,blk:[8.2,2.5,1.1]}])}
 const flame=new T.Mesh(new T.ConeGeometry(.35,.8,5),new T.MeshBasicMaterial({color:0xffa23a}));flame.position.set(-3,.45,7);scene.add(flame);
 const fire=new T.PointLight(0xff9440,1,9);fire.position.set(-3,1.2,7);scene.add(fire);
 
@@ -63,6 +65,19 @@ const recesses=[-1.2,0,1.2].map(x=>{const r=new T.Mesh(new T.CircleGeometry(.38,
 const glow=new T.PointLight(0x6fe0d0,.8,11);glow.position.set(0,-1.5,-36);scene.add(glow);
 for(const s of [-1,1]){box(.2,1.2,.2,0x6e4a35,s*3.6,-3.4,-30,true);add(new T.OctahedronGeometry(.25),0xffc865,s*3.6,-2.6,-30);const l=new T.PointLight(0xffb060,.7,10);l.position.set(s*3.6,-2.4,-30);scene.add(l)}
 
+// a painted name plaque as a sprite; characters' plaques ignore depth so walls and awnings never hide them
+function plaque(text,depth,size=.42){
+  const c=document.createElement('canvas'),tex=new T.CanvasTexture(c),spr=new T.Sprite(new T.SpriteMaterial({map:tex,depthTest:!!depth,depthWrite:false}));
+  const draw=()=>{
+    const k=c.getContext('2d'),font='bold 34px Alegreya Sans, sans-serif';k.font=font;
+    const m=k.measureText&&k.measureText(text),tw=(m&&m.width)||text.length*18,W=Math.ceil(tw+46),H=64;
+    c.width=W;c.height=H;k.font=font;k.textAlign='center';k.textBaseline='middle';
+    k.fillStyle='#efe2c4';k.strokeStyle='#4a3a30';k.lineWidth=5;k.beginPath();if(k.roundRect)k.roundRect(3,3,W-6,H-6,14);else k.rect(3,3,W-6,H-6);k.fill();k.stroke();
+    k.fillStyle='#3b2c26';k.fillText(text,W/2,H/2+2);tex.needsUpdate=true;spr.scale.set(size*W/H,size,1);
+  };
+  draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+  spr.renderOrder=depth?1:20;return spr;
+}
 function person(x,y,z,coat,hair,name){
   const g=new T.Group();g.position.set(x,y,z);scene.add(g);shadow(0,.03,0,.55,.45,g);
   const limb=(w,h,c,dx,y)=>{const q=new T.BoxGeometry(w,h,.22);q.translate(0,-h/2,0);return add(q,c,dx,y,0,true,g)};
@@ -72,11 +87,7 @@ function person(x,y,z,coat,hair,name){
   add(new T.IcosahedronGeometry(.3,1),0xe8b48c,0,1.6,0,true,g);
   const top=new T.IcosahedronGeometry(.32,1);top.scale(1,.8,1);add(top,hair,0,1.72,-.06,true,g);
   for(const dx of [-.1,.1])box(.06,.08,.04,0x231f2e,dx,1.6,.29,false,g);
-  if(name){
-    const c=document.createElement('canvas');c.width=256;c.height=64;const k=c.getContext('2d');
-    k.font='bold 34px sans-serif';k.textAlign='center';k.lineWidth=7;k.strokeStyle='#231f2e';k.strokeText(name,128,44);k.fillStyle='#f4ecd8';k.fillText(name,128,44);
-    const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c)}));s.scale.set(1.8,.45,1);s.position.y=2.25;s.layers.set(1);g.add(s);camera.layers.enable(1);
-  }
+  if(name){const s=plaque(name,false);s.position.y=2.3;s.layers.set(1);g.add(s);camera.layers.enable(1)}
   return {g,legs,arms,body,name};
 }
 const vessa=person(1.8,0,3.5,0x7a5c9e,0xcfcbd6,'Vessa');

@@ -1,47 +1,60 @@
-// ---- real character models (glb): they replace the stand-in figures of the same name ----
-// A model is converted to the storybook material, outlined, put on the "characters" layer and animated by distance walked.
+// ---- animated character models: they replace the stand-in figures ----
+// A model is painted with the storybook material, outlined, put on the "characters" layer and animated by distance walked
+// (the walk clip, or the run clip when moving fast). Standing still, the legs and hips go to the rest pose.
 const MODELS=[];
-function loadCharacter(b64,onReady){
-  if(!T.GLTFLoader){console.warn('GLTFLoader missing; keeping the stand-in characters');return}
-  const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
-  new T.GLTFLoader().parse(bytes.buffer,'',onReady,e=>console.warn('character failed to load',e));
+// the height of the skinned body as it will actually be drawn (bone scales included), in the model's own units
+function posedHeight(model){
+  model.updateMatrixWorld(true);const box=new T.Box3(),v=new T.Vector3();
+  model.traverse(o=>{if(!o.isSkinnedMesh)return;o.skeleton.update();const pa=o.geometry.attributes.position;
+    for(let i=0;i<pa.count;i+=4){v.fromBufferAttribute(pa,i);o.boneTransform(i,v);v.applyMatrix4(o.matrixWorld);box.expandByPoint(v)}});
+  return box.max.y-box.min.y;
 }
-function dressModel(model,height,outline){
-  const meshes=[];model.traverse(o=>{if(o.isMesh||o.isSkinnedMesh)meshes.push(o)});   // collect first: adding outline shells while walking the tree would never end
-  meshes.forEach(o=>{
-    const map=o.material&&o.material.map;if(map)map.encoding=T.LinearEncoding;       // keep the painted colors exactly as authored
-    o.material=Object.assign(new T.MeshToonMaterial({map,gradientMap:ramp,color:0xffffff}),{onBeforeCompile:sketch});
-    o.frustumCulled=false;
-    if(o.isSkinnedMesh){const h=new T.SkinnedMesh(hull(o.geometry,outline),inkMat);h.bind(o.skeleton,o.bindMatrix);h.frustumCulled=false;o.add(h)}
-  });
-  const box=new T.Box3().setFromObject(model),k=height/Math.max(.1,box.max.y-box.min.y);
-  model.scale.multiplyScalar(k);
-  model.traverse(o=>o.layers.set(1));
-}
-function attachModel(q,name,opt){
-  loadCharacter(opt.glb,gltf=>{
-    const model=gltf.scene,height=opt.height||1.9;
+function attachCharacter(q,label,modelName,opts={}){
+  modelGltf(modelName).then(gltf=>{
+    if(!gltf)return;
+    const cfg=MODEL_CONFIG[modelName]||{},meta=MODEL_META[modelName]||{},height=opts.height||cfg.height||1.9;
+    const model=T.SkeletonUtils.clone(gltf.scene);
     let skel=null;model.traverse(o=>{if(o.isSkinnedMesh)skel=o.skeleton});
     const rest=new Map();if(skel)skel.bones.forEach(b=>rest.set(b,{q:b.quaternion.clone(),p:b.position.clone()}));
-    dressModel(model,height,opt.outline||.02);
-    q.g.children.forEach(c=>{if(c.material!==shadowMat&&!c.isSprite)c.visible=false});   // hide the stand-in; keep the shadow and name tag
+    const k=height/Math.max(.1,posedHeight(model));                                 // measure the posed body: some rigs carry a 0.01 armature scale
+    dressMeshes(model,.02,opts.tint);
+    model.scale.multiplyScalar(k);model.traverse(o=>o.layers.set(1));
+    q.g.scale.setScalar(1);                                                        // the stand-in child figure is drawn small; the model has its own height
+    q.g.children.forEach(c=>{if(c.material!==shadowMat&&!c.isSprite)c.visible=false});
     q.g.add(model);
-    const clip=gltf.animations[0];
-    if(clip){const mixer=new T.AnimationMixer(model),action=mixer.clipAction(clip);action.play();action.paused=true;
-      MODELS.push({q,name,mixer,action,dur:clip.duration,skel,rest,idle:opt.idle||0,last:0,isHero:q===hero})}
+    const mixer=new T.AnimationMixer(model),find=n=>gltf.animations.find(a=>new RegExp(n,'i').test(a.name));
+    const make=c=>{if(!c)return null;const a=mixer.clipAction(c);a.play();a.paused=true;a.enabled=false;return {a,dur:c.duration}};
+    const walk=make(find('walk')||gltf.animations[0]),run=make(find('run'));
+    if(walk)MODELS.push({q,name:label,mixer,walk,run,skel,rest,idle:meta.idle||0,last:0,lastT:performance.now(),isHero:q===hero,base:null});
   });
 }
 for(const name in CHARACTER_MODELS){
   const targets=name==='Ilyra'?[hero]:[hero,kael,sive,vessa,...townFolk,...citizens].filter(q=>q.name===name);
-  for(const q of targets)attachModel(q,name,CHARACTER_MODELS[name]);
+  for(const q of targets)attachCharacter(q,name,CHARACTER_MODELS[name]);
 }
+citizens.forEach((q,i)=>attachCharacter(q,'citizen',q.child?'npc_child':CROWD_MODELS[i%CROWD_MODELS.length],{tint:CROWD_TINTS[i%CROWD_TINTS.length]}));
+PENDING_MODELS.forEach(([g,name,opts])=>{useModel(g,name,opts||{});if(opts&&opts.blk)block.push(opts.blk)});PENDING_MODELS.length=0;
+
 function charTick(){
+  const tt=performance.now()/1000,now=performance.now();
   for(const m of MODELS){
-    const ph=m.isHero?step:(m.q.ph||0),moving=ph!==m.last;m.last=ph;
-    m.action.time=moving?(ph/((m.isHero?3.5:3.8)*3)*m.dur)%m.dur:m.idle;      // one stride cycle per ~3 m walked
+    const ph=m.isHero?step:(m.q.ph||0),dt=Math.max(.001,(now-m.lastT)/1000);m.lastT=now;
+    const moving=m.isHero?step>0:ph!==m.last,rate=Math.abs(ph-m.last)/dt;m.last=ph;
+    const k=m.isHero?3.5:3.8,isRun=moving&&m.run&&rate>20,use=isRun?m.run:m.walk;
+    for(const c of [m.walk,m.run])if(c)c.a.enabled=(c===use);
+    use.a.time=moving?(ph/(k*(isRun?4.2:3))*use.dur)%use.dur:m.idle;               // one stride per ~3 m walked (4.2 m running)
     m.mixer.update(0);
-    if(!moving&&m.skel)for(const b of m.skel.bones){                          // standing: legs and hips go back to the rest pose
+    if(moving){m.base=null;continue}
+    if(!m.skel)continue;
+    // Standing. The mixer only rewrites a bone when the clip value changes, so the idle sway is set from a stored base pose
+    // every frame, never added on top of the bone's current rotation (that made the head and torso spin).
+    if(!m.base){m.base=new Map();for(const b of m.skel.bones)if(/(Spine1?|Head)$/.test(b.name))m.base.set(b,b.quaternion.clone())}
+    for(const b of m.skel.bones){
       if(/(UpLeg|Leg|Foot|ToeBase|Hips)$/.test(b.name)){const r=m.rest.get(b);b.quaternion.copy(r.q);if(/Hips$/.test(b.name))b.position.copy(r.p)}
+      const q=m.base.get(b);if(!q)continue;
+      b.quaternion.copy(q);
+      if(/Spine1?$/.test(b.name))b.rotateX(Math.sin(tt*1.7)*.01);
+      else{b.rotateY(Math.sin(tt*.6)*.035);b.rotateX(Math.sin(tt*1.1)*.01)}
     }
   }
 }

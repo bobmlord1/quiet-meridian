@@ -1,27 +1,22 @@
-// ---- Caer Veyr: Market Ward (built far from the camp; the player is moved here) ----
+// ---- Inverraigh: Market Ward (built far from the camp; the player is moved here) ----
 const Z0=300,townFolk=[],citizens=[];let hush=0,lastT=performance.now(),nextHit=0,hits=0,nextBell=performance.now()+20000;
-function tag(text,x,y,z){
-  const c=document.createElement('canvas');c.width=384;c.height=64;const k=c.getContext('2d');
-  k.font='bold 34px sans-serif';k.textAlign='center';k.lineWidth=7;k.strokeStyle='#231f2e';k.strokeText(text,192,44);k.fillStyle='#f4ecd8';k.fillText(text,192,44);
-  const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c)}));s.scale.set(2.7,.45,1);s.position.set(x,y,z);s.layers.set(1);scene.add(s);
-}
+function tag(text,x,y,z){const s=plaque(text,true,.62);s.position.set(x,y,z);s.layers.set(1);scene.add(s)}
 {
   const c=document.createElement('canvas');c.width=704;c.height=544;const k=c.getContext('2d');let s=913;const r=()=>(s=s*16807%2147483647)/2147483647;
   k.fillStyle='#a39a8f';k.fillRect(0,0,704,544);
   for(let y=0;y<544;y+=17)for(let x=-(y/17%2)*11;x<704;x+=22){k.globalAlpha=.9;k.fillStyle=['#b4aa9c','#a29a90','#bcb3a4','#9a9288'][(r()*4)|0];k.fillRect(x+1+r()*2,y+1+r()*2,19,14)}
   k.globalAlpha=.16;for(let i=0;i<90;i++){k.fillStyle=['#6f8c59','#7d7a9a','#b0905f'][i%3];k.beginPath();k.ellipse(r()*704,r()*544,20+r()*50,10+r()*24,r()*3,0,7);k.fill()}
+  for(let i=0;i<300;i++){k.globalAlpha=.16+r()*.14;k.fillStyle=['#7f9a68','#8aa070','#6f8a5c'][i%3];k.beginPath();k.ellipse(r()*704,r()*544,3+r()*14,2+r()*7,r()*3,0,7);k.fill()}   // moss between the stones
+  for(let i=0;i<30;i++){k.globalAlpha=.1+r()*.1;k.fillStyle=i%2?'#a08a68':'#5d564c';k.beginPath();k.ellipse(r()*704,r()*544,24+r()*60,12+r()*30,r()*3,0,7);k.fill()}   // dirt and stains
+  for(let i=0;i<90;i++){k.globalAlpha=.8;k.fillStyle=['#b5733a','#c99a3e','#8a9a4a','#a5552e'][i%4];k.beginPath();k.ellipse(r()*704,r()*544,3+r()*3,1.6+r()*1.6,r()*3,0,7);k.fill()}   // fallen leaves
+  k.globalAlpha=1;
   const m=new T.Mesh(new T.PlaneGeometry(44,34),Object.assign(new T.MeshToonMaterial({map:new T.CanvasTexture(c),gradientMap:ramp}),{onBeforeCompile:sketch}));
   m.rotation.x=-Math.PI/2;m.position.set(0,.012,Z0);scene.add(m);
 }
 const wallT=stoneMat('wall',0xf1dcc0),wc=[0xcbbfa6,0xb7ab94,0xa89f8f,0xc2b08a,0xb19b82],rc=[0x7a5a48,0x6b6f76,0x7d6a50,0x8a6048],pick=a=>a[(rnd()*a.length)|0];
 function house(x,z,w,d,h,col,rcol,alongZ,face,zz=Z0){
-  z+=zz;box(w,h,d,col,x,h/2,z,true);
-  const rh=h<2?.9:1.3+rnd()*.5,r=((alongZ?w:d)/2+.35)/.866,g=new T.CylinderGeometry(r,r,(alongZ?d:w)+.7,3);
-  g.rotateZ(Math.PI/2);g.rotateX(-Math.PI/2);g.scale(1,rh/(1.5*r),1);
-  const m=add(g,rcol,x,h+rh/3,z,true);if(alongZ)m.rotation.y=Math.PI/2;
-  shadow(x,.03,z,w*.7+.6,d*.7+.6);
-  if(face)for(const dx of [-w/4,w/4])box(.55,.6,.06,0xf3d9a0,x+dx,h*.6,z+face*(d/2+.02));
-  return m;
+  const g=makeHouse({w,d,h,wall:col,roof:rcol,ridgeZ:alongZ,rh:h<2?.9:1.3+rnd()*.5,face,door:false,chimney:rnd()<.35});
+  g.position.set(x,0,z+zz);scene.add(g);return g.userData.roof;
 }
 tbox(44,3.4,1,wallT,0,1.7,Z0-16);tbox(44,3.4,1,wallT,0,1.7,Z0+16);tbox(1,3.4,32,wallT,21,1.7,Z0);
 tbox(1,3.4,13.6,wallT,-21,1.7,Z0-9.2);tbox(1,3.4,13.6,wallT,-21,1.7,Z0+9.2);
@@ -29,17 +24,22 @@ for(const s of [-1,1]){tbox(1.2,4.4,1.2,wallT,-21,2.2,Z0+s*2.2);for(const e of [
 tbox(1.2,.9,5.6,wallT,-21,4.5,Z0);tag('West Gate',-21,5.6,Z0);
 // the three shops
 house(-4,-8.5,9,5,3.6,0xc4a77c,0x7a4a3a,false,1);
-box(1.1,2,.1,0x6e4a35,-4,1,Z0-5.97,true);box(1.4,.7,.1,0xe3c16f,-6.6,2.8,Z0-5.8,true);tag('Wayfarer’s Rest',-4,4.6,Z0-5.9);
+tbox(1.1,2,.12,pm('wood',0xc9a074),-4,1,Z0-5.97,true);tbox(1.4,.16,.2,pm('wood',0x6e4a35),-4,2.1,Z0-5.95,true);box(1.4,.7,.1,0xe3c16f,-6.6,2.8,Z0-5.8,true);tag('Wayfarer’s Rest',-4,4.6,Z0-5.9);
 house(17,-1,6,6,3.4,0x9d9283,0x5f646e,false,0);
 box(.1,1.8,1.4,0xff9a3a,13.98,.9,Z0-1);box(.9,2,.9,0x8a8480,18.2,4.4,Z0-1,true);box(.6,.55,.4,0x4a4650,13,.28,Z0-1.4,true);
 const forgeLight=new T.PointLight(0xff9440,.8,8);forgeLight.position.set(13,1.6,Z0-1);forgeLight.layers.enableAll();scene.add(forgeLight);tag('Rill Forge',13,4.4,Z0-1);
 house(4.8,-8.5,7,5,3.2,0xaaa285,0x66704f,false,1);
-box(1,1.9,.1,0x6e4a35,4.8,.95,Z0-5.97,true);const aw=box(2.8,.12,1.3,0x5f7f6a,4.8,2.3,Z0-5.4,true);aw.rotation.x=.25;tag('Reed Remedies',4.8,4.4,Z0-5.9);
+tbox(1,1.9,.12,pm('wood',0xc9a074),4.8,.95,Z0-5.97,true);const aw=pmesh(new T.BoxGeometry(2.8,.12,1.3),stripeMat(0x5f7f6a),4.8,2.3,Z0-5.4);aw.rotation.x=.25;tag('Reed Remedies',4.8,4.4,Z0-5.9);
 // fountain, stalls, arches
-add(new T.CylinderGeometry(1.9,2,.7,10),0xcfc4b2,0,.35,Z0+2,true);add(new T.CylinderGeometry(1.5,1.5,.05,10),0x6f6a78,0,.7,Z0+2);
-add(new T.CylinderGeometry(.3,.4,1.5,8),0xcfc4b2,0,.9,Z0+2,true);add(new T.CylinderGeometry(.7,.35,.25,8),0xcfc4b2,0,1.7,Z0+2,true);shadow(0,.03,Z0+2,2.7,2.7);
+const fountainG=new T.Group();fountainG.position.set(0,0,Z0+2);scene.add(fountainG);
+{const fm=pm('stone',0xe2dccd,true);                                               // built-in fountain; the model replaces it once loaded
+  pmesh(lathe([[0,0],[2.05,0],[2.12,.5],[2.0,.74],[1.7,.74],[1.7,.5],[0,.5]]),fm,0,0,0,fountainG);
+  add(new T.CylinderGeometry(1.55,1.55,.05,20),0x4a5058,0,.52,0,false,fountainG);
+  pmesh(lathe([[0,0],[.45,0],[.3,1.1],[.55,1.3],[.95,1.55],[.2,1.4],[0,1.4]]),fm,0,.5,0,fountainG);
+  shadow(0,.03,Z0+2,2.7,2.7)}
+PENDING_MODELS.push([fountainG,'fountain',{hide:true,shadow:false}]);
 // ---- editable props (houses, stalls, barrels, ...) come from data/ward-layout.js, or are generated ----
-const BLK={stall:1.5,barrel:.45,crate:.5,tree:.7,lamp:.25,rock:.6};
+const BLK={stall:1.5,barrel:.8,crate:.6,tree:.7,lamp:.25,rock:.6};
 // Layouts of every area: local edits (from the map editor) win over data/layouts.js, which wins over the generator.
 let LAY=null,laySource='data file';
 try{const e=localStorage.getItem('qm-edits-v2');if(e){LAY=JSON.parse(e);laySource='local edits'}}catch(e){}
@@ -51,46 +51,66 @@ function buildProp(p,area){
   if(area)p.a=area;
   const g=new T.Group();g.userData.prop=p;scene.add(g);
   switch(p.type){
-    case 'house':{
-      const rh=p.rh||1.3,r=((p.ridgeZ?p.w:p.d)/2+.35)/.866,gg=new T.CylinderGeometry(r,r,(p.ridgeZ?p.d:p.w)+.7,3);
-      box(p.w,p.h,p.d,p.wall,0,p.h/2,0,true,g);
-      gg.rotateZ(Math.PI/2);gg.rotateX(-Math.PI/2);gg.scale(1,rh/(1.5*r),1);
-      const m=add(gg,p.roof,0,p.h+rh/3,0,true,g);if(p.ridgeZ)m.rotation.y=Math.PI/2;
-      shadow(0,.03,0,p.w*.7+.6,p.d*.7+.6,g);
-      if(p.face)for(const dx of [-p.w/4,p.w/4])box(.55,.6,.06,0xf3d9a0,dx,p.h*.6,p.face*(p.d/2+.02),false,g);
-      break}
+    case 'house':g.add(makeHouse({w:p.w,d:p.d,h:p.h,wall:p.wall,roof:p.roof,rh:p.rh,ridgeZ:p.ridgeZ,face:p.face,door:!!p.face,chimney:Math.abs(Math.round(p.x*3+p.z))%3==0}));break;
     case 'stall':{
-      box(2.6,1,1.1,0xa87850,0,.5,0,true,g);for(const dx of [-1.2,1.2])box(.12,2.4,.12,0x6e4a35,dx,1.2,-.4,false,g);
-      const c=box(3.2,.12,1.7,p.col||0x9a5446,0,2.5,-.3,true,g);c.rotation.x=.18;
-      for(let i=0;i<5;i++)add(new T.SphereGeometry(.17,6,5),[0xd96a4a,0xe3c16f,0x8fb36a][i%3],-1+i*.5,1.15,0,true,g);
+      pbox(2.6,1,1.1,'wood',0xd8b88a,0,.5,0,g);pbox(2.7,.1,1.2,'wood',0xb08a60,0,1.02,0,g,false);
+      for(const dx of [-1.2,1.2])pbox(.14,2.4,.14,'wood',0x9a7a5a,dx,1.2,-.4,g,false);
+      const canopy=pmesh(new T.BoxGeometry(3.2,.1,1.8),stripeMat(p.col||0x9a5446),0,2.5,-.3,g);canopy.rotation.x=.18;
+      for(let i=0;i<8;i++)box(.4,.18,.05,i%2?0xefe5cf:(p.col||0x9a5446),-1.4+i*.4,2.34,.6,false,g);
+      for(const dx of [-.7,0,.7]){pmesh(new T.CylinderGeometry(.2,.15,.17,8),pm('wood',0xc9a074),dx,1.17,0,g,false);for(let i=0;i<3;i++)add(new T.SphereGeometry(.14,6,5),[0xd96a4a,0xe3c16f,0x8fb36a][((i+Math.round(dx*3))%3+3)%3],dx-.08+i*.08,1.32,(i%2)*.05,false,g)}
+      for(const dx of [-1.55,1.55]){const sk=pmesh(new T.SphereGeometry(.3,8,6),pm('plaster',0xc2a070),dx,.22,.3,g);sk.scale.set(1,.85,.85);pmesh(new T.CylinderGeometry(.07,.1,.12,6),pm('wood',0x8a6a48),dx,.46,.3,g,false)}
       shadow(0,.03,0,1.9,1.1,g);break}
-    case 'barrel':add(new T.CylinderGeometry(.35,.4,.7,8),0x8a6246,0,.35,0,true,g);shadow(0,.03,0,.6,.6,g);break;
-    case 'crate':box(.8,.8,.8,0x9b7a52,0,.4,0,true,g);shadow(0,.03,0,.8,.8,g);break;
-    case 'tree':box(.3,1.2,.3,0x6e4a35,0,.6,0,false,g);add(new T.ConeGeometry(1,2.2,6),0x5f7a4c,0,2.2,0,true,g);add(new T.ConeGeometry(.75,1.6,6),0x6a8656,0,3.1,0,true,g);shadow(0,.03,0,1.2,1.2,g);break;
-    case 'lamp':box(.12,2.6,.12,0x4a4650,0,1.3,0,true,g);box(.35,.4,.35,0xf3d9a0,0,2.8,0,true,g);shadow(0,.03,0,.5,.5,g);break;
-    case 'rock':add(new T.IcosahedronGeometry(.6,0),0x8d8794,0,.35,0,true,g);shadow(0,.03,0,.9,.8,g);break;
+    case 'barrel':{
+      pmesh(lathe([[0,0],[.3,0],[.38,.14],[.42,.4],[.38,.66],[.3,.8],[0,.8]]),pm('wood',0xffffff,true),0,0,0,g);
+      for(const y of [.2,.6])pmesh(new T.CylinderGeometry(.43-Math.abs(y-.4)*.12,.43-Math.abs(y-.4)*.12,.06,14),mat(0x4a4650),0,y,0,g,false);
+      shadow(0,.03,0,.6,.6,g);break}
+    case 'crate':{
+      pbox(.8,.8,.8,'wood',0xe0c090,0,.4,0,g);
+      for(const sx of [-1,1])for(const sz of [-1,1])pbox(.09,.84,.09,'wood',0x8a6a48,sx*.4,.42,sz*.4,g,false);
+      pbox(.84,.09,.84,'wood',0x8a6a48,0,.8,0,g,false);shadow(0,.03,0,.8,.8,g);break}
+    case 'tree':{
+      pmesh(new T.CylinderGeometry(.16,.3,1.8,7),pm('bark',0xb89a78),0,.9,0,g);
+      [[0,2.7,0,1.2,0xc5dc9a],[.75,2.2,.25,.85,0xb4d08a],[-.7,2.3,-.3,.9,0xd0e5a6]].forEach(([x,y,z,r,c],i)=>pmesh(lump(r,i*3),pm('leaf',c,true),x,y,z,g));
+      shadow(0,.03,0,1.5,1.5,g);break}
+    case 'lamp':{
+      pmesh(new T.CylinderGeometry(.05,.08,2.6,8),mat(0x4a4650),0,1.3,0,g);box(.5,.06,.06,0x4a4650,.2,2.55,0,false,g);
+      box(.32,.4,.32,0xf3d9a0,.4,2.3,0,false,g);for(const sx of [-1,1])for(const sz of [-1,1])box(.04,.44,.04,0x3a3438,.4+sx*.17,2.3,sz*.17,false,g);
+      add(new T.ConeGeometry(.28,.2,4),0x3a3438,.4,2.62,0,true,g).rotation.y=Math.PI/4;shadow(0,.03,0,.5,.5,g);break}
+    case 'rock':{
+      const r=pmesh(lump(.62,p.x),pm('stone',0xb9b1a5,true),0,.3,0,g);r.scale.set(1,.8,.9);
+      const m=pmesh(lump(.32,p.z),pm('leaf',0x9dba78,true),0,.68,0,g,false);m.scale.set(1.1,.45,1);shadow(0,.03,0,.9,.8,g);break}
   }
+  // models replace the built-in shapes once they have loaded (the shapes stay as a fallback)
+  const pmod=PROP_MODELS[p.type];
+  if(pmod)useModel(g,pmod.m,{hide:true,fit:pmod.fit});
+  else if(p.type=='house'&&p.h>=2.4){const cot=Math.abs(Math.round(p.x*2+p.z))%2==0,cl=(v,a,b)=>Math.max(a,Math.min(b,v));useModel(g,cot?'cottage':'shop',{hide:true,fit:cot?{w:cl(p.w*1.25,4.2,5.6)}:{h:cl(p.h*2,5.2,6.4)},yaw:p.face<0?Math.PI:0})}
+  else if(p.type=='model'&&p.model)useModel(g,p.model,{});
   p.obj=g;
-  if(BLK[p.type]){p.blk=[0,0,0];block.push(p.blk)}
+  if(BLK[p.type]||(p.type=='model'&&MODEL_BLOCK[p.model])){p.blk=[0,0,0];block.push(p.blk)}
   placeProp(p);return g;
 }
 function placeProp(p){
   p.obj.position.set(p.x,0,zOf(p)+p.z);p.obj.rotation.y=p.rot||0;p.obj.scale.setScalar(p.s||1);
-  if(p.blk){p.blk[0]=p.x;p.blk[1]=zOf(p)+p.z;p.blk[2]=BLK[p.type]*(p.s||1)}
+  if(p.blk){p.blk[0]=p.x;p.blk[1]=zOf(p)+p.z;p.blk[2]=(BLK[p.type]||MODEL_BLOCK[p.model]||.5)*(p.s||1)}
 }
 function dropObj(p){scene.remove(p.obj);if(p.blk){const i=block.indexOf(p.blk);if(i>=0)block.splice(i,1);delete p.blk}}
 function removeProp(p){dropObj(p);const L=PROPS[p.a],j=L.indexOf(p);if(j>=0)L.splice(j,1)}
 function rebuildProp(p){dropObj(p);buildProp(p)}
 function buildAll(area){PROPS[area]=LAY[area]||(LAY[area]=[]);PROPS[area].forEach(p=>buildProp(p,area))}
 buildAll('ward');
-function arch(x,z,label,dz,zz=Z0){z+=zz;for(const dx of [-1.3,1.3])box(.6,2.6,.6,0xd8c8ae,x+dx,1.3,z,true);box(3.2,.6,.8,0xd8c8ae,x,2.9,z,true);box(2,2.4,.2,0x3a3438,x,1.2,z+dz*.5);tag(label,x,4,z)}
+function arch(x,z,label,dz,zz=Z0){
+  z+=zz;const sm=pm('stone',0xe0d4bc);
+  for(const dx of [-1.3,1.3])tbox(.7,2.7,.7,sm,x+dx,1.35,z,true);
+  tbox(3.5,.65,.9,sm,x,2.95,z,true);tbox(.7,.5,1,sm,x,3.45,z,true);
+  box(2,2.4,.2,0x3a3438,x,1.2,z+dz*.5);tag(label,x,4.2,z);
+}
 arch(-11.5,-6.4,'Lantern Close',-1);arch(10.5,-6.4,'Upper Ward',-1);arch(11.5,10.8,'Low Quay',1);
 // people
 const mk=(x,z,coat,hair,name,vis=true)=>{const q=person(x,0,Z0+z,coat,hair,name);q.g.visible=vis;townFolk.push(q);const b=[x,Z0+z,.45];block.push(b);q.blk=b;return q};
 mk(-4,-4.9,0xc08a4e,0x6b5a4a,'Bram');mk(12.2,-1.4,0x9a4a3c,0x2d2430,'Hesta');mk(5.5,-4.9,0x4f8a6b,0xb86f4a,'Pellia');
 const tamQ=mk(-2.6,3.6,0x5b7aa8,0x7a2f2f,'Tamsin',false),corQ=mk(2.6,3.6,0x7a4a6e,0xd9b866,'Corren',false);
 const guards=[-1.7,1.7].map(z=>{const q=mk(-18.5,z,0x6a6f78,0x3a3028,'',false);box(.08,2.2,.08,0x6e4a35,.5,1,0,true,q.g);return q});
-for(const [x,z,a,b] of [[-3.5,4.5,0xb98a5a,0x3b2a22],[3.5,4.8,0x7a9a7a,0xa8522f],[.5,7,0x9a7aa0,0xcfcbd6],[3.4,3.2,0xc9a14a,0x5a3a2a],[4.1,4,0xa05a5a,0x2b2230]]){const q=person(x,0,Z0+z,a,b);q.g.rotation.y=Math.atan2(-x,2-z);if(x==3.4)q.g.scale.setScalar(.72);citizens.push(q);q.still=1}
+for(const [x,z,a,b] of [[-3.5,4.5,0xb98a5a,0x3b2a22],[3.5,4.8,0x7a9a7a,0xa8522f],[.5,7,0x9a7aa0,0xcfcbd6],[3.4,3.2,0xc9a14a,0x5a3a2a],[4.1,4,0xa05a5a,0x2b2230]]){const q=person(x,0,Z0+z,a,b);q.g.rotation.y=Math.atan2(-x,2-z);if(x==3.4){q.g.scale.setScalar(.72);q.child=true};citizens.push(q);q.still=1}
 for(const [a,b] of [[0xb98a5a,0x3b2a22],[0x6f8fb0,0x231f2e],[0xc9a14a,0x5a3a2a],[0x7b8a6a,0x8a6a3a],[0xa05a5a,0x2b2230],[0x9a7aa0,0xa8522f],[0x7a9a7a,0xcfcbd6]]){const q=person(...(()=>{let x,z;do{x=-12+rnd()*24;z=Z0-4+rnd()*13}while(inBlock(x,z,.9)||Math.hypot(x,z-Z0-2)<3.4||citizens.some(o=>Math.hypot(x-o.g.position.x,z-o.g.position.z)<1.2));return [x,0,z]})(),a,b);q.t=[q.g.position.x,q.g.position.z];citizens.push(q)}
 block.push([0,Z0+2,2.4]);
 walk.push([-14,14,Z0-5.7,Z0+10.5],[-23,-13,Z0-2,Z0+2]);
@@ -180,7 +200,7 @@ const rumor=()=>seq([['Market Ward','Three citizens offer three explanations for
 function enter(){close();S.area='ward';S.entered=1;go('ward')}
 function townTick(p){
   const now=performance.now(),dt=Math.min((now-lastT)/1000,.1);lastT=now;
-  if(p.z<100){if(S.report&&!busy()&&!target&&Math.hypot(p.x,p.z-12.5)<1.7)target=['depart','Set out for Caer Veyr',0,0,enter];return}
+  if(p.z<100){if(S.report&&!busy()&&!target&&Math.hypot(p.x,p.z-12.5)<1.7)target=['depart','Set out for Inverraigh',0,0,enter];return}
   const A=areaAtZ(p.z);if(A!='ward'){const f=districtTick[A];if(f)f(p,dt);return}
   wander(dt);hush=Math.max(0,hush-dt);
   if(!S.joined)tamQ.g.visible=corQ.g.visible=!!S.fnt;guards.forEach(q=>q.g.visible=!!S.alert);sounds(p,now);
@@ -190,7 +210,7 @@ function townTick(p){
   if(S.cv1&&!S.fnt&&Math.hypot(p.x,p.z-Z0-2)<7)return fountainEvent();
   const no=n=>()=>toast(n+' isn’t built yet.');
   const L=[['bram',S.cv1&&!S.stew?'Share the house special':'Talk to Bram',-4,-4.2,bramTalk],['hesta','Talk to Hesta',11.5,-1.4,hesta],['pellia','Talk to Pellia',5.5,-4.2,pellia],
-    ['x1','To Lantern Close',-11.5,-5,()=>go('lantern',0,11)],['x2','To the Upper Ward',10.5,-5,()=>go('upper',0,11)],['x3','To the Low Quay',11.5,9.6,no('The Low Quay')]];
+    ['x1','To Lantern Close',-11.5,-5,()=>go('lantern',0,11)],['x2','To the Upper Ward',10.5,-5,()=>go('upper',0,11)],['x3','To the Low Quay',11.5,9.6,()=>toast('This way is not open yet.')]];
   if(S.fnt&&!S.tam)L.push(['tam','Talk to Tamsin',-2.6,2.8,tamsin]);
   if(S.fnt&&!S.cor)L.push(['cor','Talk to Corren',2.6,2.8,corren]);
   if(S.fnt&&!S.rumor)L.push(['rumor','Listen to the crowd',0,5.9,rumor]);
@@ -207,7 +227,7 @@ function townLog(mark){
     if(!S.meet||!S.access)h+='<h3>Three Claims, One Door</h3>'+mark(S.meet,'Attend a meeting in Castellan\u2019s Hall')+mark(S.meet,'Hear each institution\u2019s position')+mark(S.plan,'Choose an interim investigative arrangement')+mark(S.access,'Obtain access to the Old Pilgrim Road');
     else{
       done.push('Three Claims, One Door');
-      if(!S.nave)h+='<h3>The First Note</h3>'+mark(S.atRidge,'Reach the Choir Ridge entrance')+mark(S.hcStart,'Enter the Threshold Hall')+mark(S.gal,'Solve the three-recess sequence')+mark(S.passed,'Choose a route through the Split Passage')+mark(S.reachNave,'Reach the First Nave');
+      if(!S.nave)h+='<h3>The First Note</h3>'+mark(S.atRidge,'Reach the Sorn Ridge entrance')+mark(S.hcStart,'Enter the Threshold Hall')+mark(S.gal,'Solve the three-recess sequence')+mark(S.passed,'Choose a route through the Split Passage')+mark(S.reachNave,'Reach the First Nave');
       else if(!S.demo){done.push('The First Note');h+='<h3>A Room Remembered</h3>'+mark(S.nave,'Inspect the central depression')+mark(S.nave,'Record the three-note resonance')+mark(S.nave,'Compare the reflection with Ilyra\u2019s pattern')+mark(S.out,'Return to the surface')+mark(S.demo,'Report to Maelin and Sera')}
       else{done.push('The First Note','A Room Remembered');h+='<h3>The first expedition is complete.</h3>'}
     }
@@ -220,5 +240,5 @@ for(const [label,fn] of [
   ['Debug: city',()=>{Object.assign(S,{vessa:1,kael:1,sive:1,done:1,pattern:1,report:1});enter()}],
   ['Debug: camp',()=>go('camp')],
   ['Debug: reset city quests',()=>{for(const k of ['brSpoke','brRoom','brDir','cv1','stew','fnt','tam','cor','alert','rumor','tamR','corR','sera','meet','plan','joined','access','invest','banter','atRidge','hcStart','echo','gal','split','frag','passed','reachNave','nave','out','demo','clue'])delete S[k];save();location.reload()}]
-])bar.append(Object.assign(document.createElement('button'),{textContent:label,onclick:e=>{fn();e.target.blur()}}));
+])if(DEBUG)bar.append(Object.assign(document.createElement('button'),{textContent:label,onclick:e=>{fn();e.target.blur()}}));
 

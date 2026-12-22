@@ -18,10 +18,10 @@ function stoneTex(kind){
 const stoneMat=(kind,tint)=>{const m=new T.MeshToonMaterial({map:stoneTex(kind),gradientMap:ramp,color:tint||0xffffff});m.onBeforeCompile=sketch;return m};
 const wallMat=stoneMat('wall'),stepMat=stoneMat('step'),crackMat=stoneMat('step',0xc8b6ae);
 // a box whose texture repeats at a steady size on every face
-function tbox(w,h,d,m,x,y,z,o){
+function tbox(w,h,d,m,x,y,z,o,parent=scene){
   const g=new T.BoxGeometry(w,h,d),uv=g.attributes.uv,dm=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];
   for(let i=0;i<24;i++){const [a,b]=dm[i>>2];uv.setXY(i,uv.getX(i)*a/2.5,uv.getY(i)*b/2.5)}
-  const mesh=new T.Mesh(g,m);mesh.position.set(x,y,z);scene.add(mesh);
+  const mesh=new T.Mesh(g,m);mesh.position.set(x,y,z);parent.add(mesh);
   if(o)mesh.add(new T.Mesh(hull(g),inkMat));return mesh;
 }
 

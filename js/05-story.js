@@ -8,7 +8,7 @@ function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTime
 function save(){S.x=hero.g.position.x;S.z=hero.g.position.z;try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
 function commit(){toast(save()?'Progress saved':'This browser blocked saving')}
 function ready(){return !!(S.done||S.vessa&&(S.kael||S.supplies)&&S.sive)}
-const busy=()=>!$('talk').hidden||!$('journal').hidden||editing||trans;
+const busy=()=>!$('talk').hidden||!$('journal').hidden||editing||trans||!$('title').hidden;
 addEventListener('pagehide',save);setInterval(()=>save(),3000);
 
 // ---- dialogue, text from VM-QUEST-08 ----
@@ -30,10 +30,15 @@ const TALK={
   ['[Historical Knowledge] Your last paper uses the same three-part interval as the local boundary marks.','You read my paper? Most people do not get past the title. All right. At least I know I will have someone to argue with.','RESPECT']]}
 };
 function say(name,line,choices){
- const el=$('talk');el.innerHTML='';el.hidden=false;stick={x:0,y:0};drag=null;
- el.append(Object.assign(document.createElement('b'),{textContent:name}),Object.assign(document.createElement('div'),{textContent:line}));
- choices.forEach(([text,fn])=>el.append(Object.assign(document.createElement('button'),{textContent:text,onclick:fn})));
- el.querySelector('button').focus();
+  const el=$('talk');el.innerHTML='';el.hidden=false;stick={x:0,y:0};drag=null;
+  const body=document.createElement('div');
+  body.append(Object.assign(document.createElement('b'),{textContent:name}),Object.assign(document.createElement('div'),{textContent:line}));
+  choices.forEach(([text,fn])=>body.append(Object.assign(document.createElement('button'),{textContent:text,onclick:fn})));
+  const idx=typeof PORTRAIT_INDEX!=='undefined'?PORTRAIT_INDEX[String(name).split(' ')[0]]:undefined;
+  el.classList.toggle('has-portrait',idx!==undefined);
+  if(idx!==undefined)el.append(Object.assign(document.createElement('div'),{className:'portrait',style:'background-image:url('+PORTRAITS_IMG+');background-size:'+PORTRAIT_COUNT*100+'% 100%;background-position:'+(PORTRAIT_COUNT>1?idx*100/(PORTRAIT_COUNT-1):0)+'% 0'}));
+  el.append(body);
+  el.querySelector('button').focus();
 }
 const close=()=>{$('talk').hidden=true};
 function talk(id){

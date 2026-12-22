@@ -1,0 +1,20 @@
+[
+  {"file": "../assets/raw-models/characters/Meshy_AI_Corren_Rigged_20261217_animate.glb", "name": "corren", "size": 1024},
+  {"file": "../assets/raw-models/characters/Meshy_AI_Tamsin_Rigged_20261217_animate.glb", "name": "tamsin", "size": 1024},
+  {"file": "../assets/raw-models/npcs/Meshy_AI_generic_town_npc_rigged_20261217_animate.glb", "name": "npc_generic", "size": 1024},
+  {"file": "../assets/raw-models/npcs/Meshy_AI_female_town_npc_rigged_20261217_animate.glb", "name": "npc_female", "size": 1024},
+  {"file": "../assets/raw-models/npcs/Meshy_AI_child_male_npc_rigged_20261217_animate.glb", "name": "npc_child", "size": 1024},
+  {"file": "../assets/raw-models/props/Meshy_AI_Expedition_Field_Tent_2k_Low_Poly_20261217_texture_remesh_tri.glb", "name": "tent", "size": 512},
+  {"file": "../assets/raw-models/props/Meshy_AI_Campfire_and_Tripod_2k_Low_Poly_20261217_texture_remesh_tri.glb", "name": "campfire", "size": 512},
+  {"file": "../assets/raw-models/props/Meshy_AI_Camp_Field_Desk_2k_Low_Poly_20261217_texture_remesh_tri.glb", "name": "desk", "size": 512},
+  {"file": "../assets/raw-models/props/Meshy_AI_Camp_Supply_Shelves_2k_Low_Poly_20261217_texture_remesh_tri.glb", "name": "shelves", "size": 512},
+  {"file": "../assets/raw-models/props/Meshy_AI_Dried_Up_Town_Fountain_2k_Low_Poly_20261218_texture_remesh_tri.glb", "name": "fountain", "size": 1024},
+  {"file": "../assets/raw-models/props/Meshy_AI_Town_Building_Large_Guildhall_3k_Low_20261218_texture_remesh_tri.glb", "name": "guildhall", "size": 1024},
+  {"file": "../assets/raw-models/props/Meshy_AI_Town_Building_Medium_Shop_3k_Low_Poly_20261218_texture_remesh_tri.glb", "name": "shop", "size": 1024},
+  {"file": "../assets/raw-models/props/Meshy_AI_Town_Building_Small_Cottage_3k_Low_Poly_20261218_texture_remesh_tri.glb", "name": "cottage", "size": 1024},
+  {"file": "../assets/raw-models/props/Meshy_AI_Town_Low_Poly_Tree_2k_Low_Poly_20261218_texture_remesh_tri.glb", "name": "tree", "size": 512},
+  {"file": "../assets/raw-models/props/Meshy_AI_Town_Market_Stall_2k_Low_Poly_20261217_texture_remesh_tri.glb", "name": "stall", "size": 1024},
+  {"file": "../assets/raw-models/props/Meshy_AI_Town_Storage_Barrels_2k_Low_Poly_20261217_texture_remesh_tri.glb", "name": "barrels", "size": 512},
+  {"file": "../assets/raw-models/props/Meshy_AI_Town_Wooden_Crates_2k_Low_Poly_20261217_texture_remesh_tri.glb", "name": "crates", "size": 512},
+  {"file": "../assets/raw-models/props/Meshy_AI_Town_Street_Lamp_Post_2k_Low_Poly_20261217_texture_remesh_tri.glb", "name": "lamp", "size": 512}
+]
