@@ -12,7 +12,8 @@ function posedHeight(model){
 function attachCharacter(q,label,modelName,opts={}){
   modelGltf(modelName).then(gltf=>{
     if(!gltf)return;
-    const cfg=MODEL_CONFIG[modelName]||{},meta=MODEL_META[modelName]||{},height=opts.height||cfg.height||1.9;
+    const cfg=MODEL_CONFIG[modelName]||{},meta=MODEL_META[modelName]||{},height=heightOf(modelName);
+    if(!height){console.warn(modelName+' is missing from HEIGHT_CHART in data/model-config.js');return}
     const model=T.SkeletonUtils.clone(gltf.scene);
     let skel=null;model.traverse(o=>{if(o.isSkinnedMesh)skel=o.skeleton});
     const rest=new Map();if(skel)skel.bones.forEach(b=>rest.set(b,{q:b.quaternion.clone(),p:b.position.clone()}));
@@ -22,6 +23,7 @@ function attachCharacter(q,label,modelName,opts={}){
     q.g.scale.setScalar(1);                                                        // the stand-in child figure is drawn small; the model has its own height
     q.g.children.forEach(c=>{if(c.material!==shadowMat&&!c.isSprite)c.visible=false});
     q.g.add(model);
+    q.g.children.forEach(c=>{if(c.isSprite)c.position.y=height+.4});                  // name plaque sits just above the head
     const mixer=new T.AnimationMixer(model),find=n=>gltf.animations.find(a=>new RegExp(n,'i').test(a.name));
     const make=c=>{if(!c)return null;const a=mixer.clipAction(c);a.play();a.paused=true;a.enabled=false;return {a,dur:c.duration}};
     const walk=make(find('walk')||gltf.animations[0]),run=make(find('run'));
@@ -34,6 +36,16 @@ for(const name in CHARACTER_MODELS){
 }
 citizens.forEach((q,i)=>attachCharacter(q,'citizen',q.child?'npc_child':CROWD_MODELS[i%CROWD_MODELS.length],{tint:CROWD_TINTS[i%CROWD_TINTS.length]}));
 PENDING_MODELS.forEach(([g,name,opts])=>{useModel(g,name,opts||{});if(opts&&opts.blk)block.push(opts.blk)});PENDING_MODELS.length=0;
+
+// every character in the chart, side by side next to the player, labelled with its height
+let lineup=null;
+function toggleLineup(){
+  if(lineup){for(const q of lineup){scene.remove(q.g);for(let i=MODELS.length-1;i>=0;i--)if(MODELS[i].q===q)MODELS.splice(i,1)}lineup=null;return}
+  const p=hero.g.position,names=Object.keys(HEIGHT_CHART);
+  lineup=names.map((n,i)=>{const q=person(p.x+(i-(names.length-1)/2)*1.5,0,p.z+2,0x888888,0x444444,n.replace('npc_','')+' '+heightOf(n).toFixed(2));
+    attachCharacter(q,'lineup',n);return q});
+}
+if(DEBUG)bar.append(Object.assign(document.createElement('button'),{textContent:'Debug: height lineup',onclick:toggleLineup}));
 
 function charTick(){
   const tt=performance.now()/1000,now=performance.now();

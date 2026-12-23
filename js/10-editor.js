@@ -44,10 +44,10 @@ mk2('Save layout',()=>{edOut.value=layoutText();edOut.hidden=false;rOut.hidden=f
 mk2('Close (F2)',()=>toggleEditor(),rSave);
 const rOut=row();rOut.hidden=true;rOut.append(edOut);
 mk2('Copy',()=>{copyText(edOut.value);toast('Layout copied')},rOut);
-mk2('Download',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([edOut.value]));a.download='ward-layout.js';a.click()},rOut);
+mk2('Download',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([edOut.value]));a.download='layouts.js';a.click()},rOut);
 let resetArmed=false;
 mk2('Discard my edits',function(){const b=rOut.lastChild;if(!resetArmed){resetArmed=true;toast('Press again to discard edits and reload');return}try{localStorage.removeItem('qm-ward-edits')}catch(e){}location.reload()},rSave);
-row('<small>WASD pan, wheel or +/\u2212 zoom, T tilts the view, drag to move (Alt = no snapping). Edits autosave in this browser. Save layout, then replace data/ward-layout.js to keep them in the project.</small>');
+row('<small>WASD pan, wheel or +/\u2212 zoom, T tilts the view, drag to move (Alt = no snapping). Edits autosave in this browser. Save layout, then replace data/layouts.js to keep them in the project.</small>');
 
 function edSelect(p){
   sel=p;if(edHelper){scene.remove(edHelper);edHelper=null}

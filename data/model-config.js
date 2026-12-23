@@ -1,9 +1,15 @@
 // How each model is used. Characters: height in metres. Props: fit sets one size and the rest follows
 //   fit {w: width, h: height, max: largest footprint side}   yaw: turn in radians (if a model faces the wrong way)
 // Meshy exports every prop at roughly the same size, so these numbers decide how big each one is in the game.
+// ---- THE HEIGHT CHART: the only place character sizes are set ----
+// PERSON_HEIGHT is Ilyra, in metres, feet to top of hair. Everyone else is a multiple of her, so changing it resizes the
+// whole cast together. Check with the "Debug: height lineup" button.
+const PERSON_HEIGHT=2.1;
+const HEIGHT_CHART={ilyra:1,corren:1.08,tamsin:1,npc_generic:.99,npc_female:.95,npc_child:.7};
+const heightOf=name=>PERSON_HEIGHT*HEIGHT_CHART[name];
 const MODEL_CONFIG={
-  ilyra:{kind:'character',height:1.9},corren:{kind:'character',height:1.9},tamsin:{kind:'character',height:1.5},
-  npc_generic:{kind:'character',height:1.7},npc_female:{kind:'character',height:1.65},npc_child:{kind:'character',height:1.25},
+  ilyra:{kind:'character'},corren:{kind:'character'},tamsin:{kind:'character'},
+  npc_generic:{kind:'character'},npc_female:{kind:'character'},npc_child:{kind:'character'},
   tent:{kind:'prop',fit:{max:3.4}},campfire:{kind:'prop',fit:{max:1.8}},desk:{kind:'prop',fit:{w:2.2}},shelves:{kind:'prop',fit:{w:2.4}},
   fountain:{kind:'prop',fit:{max:4.4}},tree:{kind:'prop',fit:{h:5}},lamp:{kind:'prop',fit:{h:3.2}},crates:{kind:'prop',fit:{h:1.1}},
   barrels:{kind:'prop',fit:{max:1.6}},stall:{kind:'prop',fit:{w:3.2}},cottage:{kind:'prop',fit:{w:5.2}},shop:{kind:'prop',fit:{h:6}},guildhall:{kind:'prop',fit:{h:9.5}}

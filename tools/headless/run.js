@@ -33,6 +33,12 @@ if(ok){
   const at=(x,z)=>{ev(`hero.g.position.set(${x},0,AREAS[areaAtZ(hero.g.position.z)].z0+${z})`);frames(3,100)};
   const worldH=ev("MODELS.map(m=>{const mdl=m.q.g.children[m.q.g.children.length-1];mdl.updateMatrixWorld(true);const b=new THREE.Box3(),v=new THREE.Vector3();mdl.traverse(o=>{if(o.isSkinnedMesh&&!o.children.length==0||o.isSkinnedMesh){o.skeleton.update();const pa=o.geometry.attributes.position;for(let i=0;i<pa.count;i+=6){v.fromBufferAttribute(pa,i);o.boneTransform(i,v);v.applyMatrix4(o.matrixWorld);b.expandByPoint(v)}}});return m.name+':'+(b.max.y-b.min.y).toFixed(2)}).join(' ')");
   console.log('drawn heights (m):',worldH);
+  const want=ev("JSON.stringify(Object.fromEntries(Object.keys(HEIGHT_CHART).map(n=>[n,heightOf(n)])))"),chart=JSON.parse(want),names={Ilyra:'ilyra',Tamsin:'tamsin',Corren:'corren'};
+  ev("toggleLineup()");await wait(3000);
+  const drawn=ev("lineup.map(q=>{const m=q.g.children[q.g.children.length-1];return posedHeight(m)})");
+  Object.keys(chart).forEach((n,i)=>{if(!(Math.abs(drawn[i]/chart[n]-1)<.03)){console.log('HEIGHT MISMATCH',n,drawn[i],'wanted',chart[n]);process.exitCode=1}});
+  for(const h of worldH.split(' ')){const [who,v]=h.split(':');if(names[who]&&Math.abs(v/chart[names[who]]-1)>.03){console.log('HEIGHT MISMATCH',who,v);process.exitCode=1}}
+  console.log('heights checked against chart');ev("toggleLineup()");
   ev("Object.assign(S,{vessa:1,kael:1,sive:1,done:1,pattern:1,report:1,entered:1,brSpoke:1,brRoom:1,brDir:1,cv1:1,fnt:1,tam:1,cor:1,alert:1});save();go('lantern')");
   await wait(600);frames(4,50);
   at(-5,-4.5);console.log('sera target',ev('target&&target[0]'));ev('target[4]()');talkAll(12,1);console.log('sera',ev('S.sera'));

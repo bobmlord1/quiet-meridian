@@ -1,12 +1,16 @@
 // ---- models: loading, painting and placing the glb files from data/models ----
 const MODEL_CACHE={},TEMPLATES={};
+// Read textures as ordinary images. The default loader fetch()es them from blob: addresses, which sandboxed preview pages block.
+function gltfLoader(){
+  return new T.GLTFLoader().register(parser=>{parser.textureLoader=new T.TextureLoader(parser.options.manager);return {name:'image-textures'}});
+}
 function modelGltf(name){
   if(MODEL_CACHE[name])return MODEL_CACHE[name];
   return MODEL_CACHE[name]=new Promise(res=>{
     const go=()=>{
       if(!MODEL_DATA[name]){console.warn('no model data for',name);return res(null)}
       const bytes=Uint8Array.from(atob(MODEL_DATA[name]),c=>c.charCodeAt(0));
-      new T.GLTFLoader().parse(bytes.buffer,'',res,e=>{console.warn('model failed to load',name,e);res(null)});
+      gltfLoader().parse(bytes.buffer,'',res,e=>{console.warn('model failed to load',name,e);res(null)});
     };
     if(MODEL_DATA[name])return go();
     const sc=document.createElement('script');sc.src='data/models/'+name+'.js';sc.onload=go;sc.onerror=()=>{console.warn('missing data/models/'+name+'.js');res(null)};document.head.append(sc);

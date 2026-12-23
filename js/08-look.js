@@ -29,7 +29,9 @@ document.body.append(bar);
 paint('C Fresco');
 
 // ---- storybook shader experiment ----
-const rt=new T.WebGLRenderTarget(1,1,{samples:4});
+// 24-bit depth: the default for this kind of target is 16-bit, which makes flat layers (painted floors) flicker at a distance
+const rt=new T.WebGLRenderTarget(1,1,{samples:4,depthTexture:new T.DepthTexture(1,1,T.UnsignedIntType)});
+camera.near=.5;camera.updateProjectionMatrix();
 const post=new T.ShaderMaterial({
  uniforms:{map:{value:rt.texture},px:{value:new T.Vector2()},pr:{value:1},wob:TUNE_U.wobble,edge:TUNE_U.edge,can:TUNE_U.canvas,frm:TUNE_U.frame},
  vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
