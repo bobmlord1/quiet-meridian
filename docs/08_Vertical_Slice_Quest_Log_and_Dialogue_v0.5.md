@@ -8,12 +8,12 @@ First Vertical Slice — Quest Log and
 Dialogue Script
 Document ID: VM-QUEST-08
 Version: 0.5
-Status: Dialogue clarity and voice pass with proficiency integration and companion relationship-event audits; quest graph and demo endpoint retained
+Status: Multi-pass dialogue audit completed across authored and runtime content; proficiency and relationship-event audits retained; runtime parity defects recorded
 Lead protagonist: Ilyra Dairn
 Required endpoint: First Nave reveal in The Sorn Vault, Layer One
 
 
-Dialogue pass v0.4 — Editorial note
+Dialogue pass v0.5 and repository-wide audit — Editorial note
 This v0.5 pass reviews dialogue for first-read comprehension, natural spoken rhythm, clear physical
 referents, consistent character voice, grammatical correctness, and continuity between spoken lines and
 gameplay. It preserves the quest graph, branch structure, named-character budget, and demo endpoint
