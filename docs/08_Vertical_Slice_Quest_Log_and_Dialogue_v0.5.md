@@ -1539,7 +1539,9 @@ Tamsin: "It is still with me. That counts."
 Player choice: "I'll carry the notebook. You two can negotiate the lamp." / "Corren, you have the free
 hand." / "Tamsin, you volunteered for the rope; take the notebook too."
 Each option produces a short companion response only. No inventory penalty or hidden relationship
-gate.
+gate. After the party settles the equipment, the route discussion continues:
+Tamsin: "The longer gallery is the safer route."
+Corren: "The shorter passage saves time. I mention it only because someone should."
 
 13.14 HC-01 — Misaligned Room: The wall that retreats
 Trigger: Optional inspection of the far wall in the Misaligned Room before reaching the First Nave. Set
@@ -1586,6 +1588,8 @@ When the floor plate opens the east-wall niche, the feedback reads: “The floor
 
 **HC-01 — Resonant Gallery**
 Recess interaction prompt: “Three shallow recesses are set into the wall. Touch them in order.”
+If the panel was preserved, the pattern copy reads: “Fine lines link three recesses. The line leaves the second recess for the first, then runs on to the third.”
+If the panel was scarred, the pattern copy reads: “The line leaves the second recess for the first. The last link is too faint to read.” The prompt when inspecting the damaged copy is: “One link is hard to make out.”
 After the correct sequence is entered, the party may inspect the recesses again; Ilyra says: “The recesses are lit. The way north is open.”
 Optional record fragment in the longer gallery: “A shallow tablet records a row of marks: three gaps, a pause, then three again. It echoes the pattern copy.” This is optional corroborating evidence, not a required puzzle key.
 
