@@ -7,7 +7,7 @@
 Region Document — The Sorn Vault,
 Layer One
 Document ID: VM-REG-07
-Version: 0.2
+Version: 0.3
 Status: Proposed vertical-slice content
 
 1. Area purpose
