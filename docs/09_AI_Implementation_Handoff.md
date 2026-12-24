@@ -741,7 +741,7 @@ The following are intentionally deferred. Implementers must not mistake their ab
 | Dependency | Current status | Temporary handling |
 |---|---|---|
 | Engine and repository architecture | Use existing approved project architecture | Audit before implementation; do not replace core architecture without approval |
-| Combat direction and party command model | Defined in `docs/11_Combat_System_Specification.md`; numerical tuning provisional | Implement the documented real-time model; isolate tunable values in data and report any engine conflict |
+| Combat encounters and implementation | Deferred for this phase; `docs/11_Combat_System_Specification.md` remains a reference document only | Do not add encounters, combat checks, combat growth awards, or revise combat rules in this phase |
 | Global level advancement formula/probability | Deferred; not required for the demo | Do not implement or invent a level-up trigger |
 | Effective attribute scaling for checks | Defined in `docs/15_Proficiency_Framework.md` | Use the shared formula; do not add a second scaling pass |
 | Proficiency ceilings, check formula, and growth awards | Defined in `docs/15_Proficiency_Framework.md` | Implement the central model and authored learning events |
@@ -904,7 +904,8 @@ Use stable uppercase identifiers for content references. Human-readable display 
 | Puzzle | `PUZ_<AREA>_<NAME>` | `PUZ_SHV_THREE_PART_PANEL` |
 | One-shot scene | `SCN_<AREA>_<NAME>` | `SCN_CV_MARKET_TREMOR` |
 | Item | `ITEM_<CATEGORY>_<NAME>` | `ITEM_QUEST_PATTERN_COPY` |
-| Narrative flag | Existing uppercase snake case | `WAYFINDER_HAS_PATTERN` |\n| Relationship event | `REL-<SCOPE>-<QUEST_OR_SCENE>-<EVENT>` | `REL-SHARED-HC01-FIRST-NAVE` |
+| Narrative flag | Existing uppercase snake case | `WAYFINDER_HAS_PATTERN` |
+| Relationship event | `REL-<SCOPE>-<QUEST_OR_SCENE>-<EVENT>` | `REL-SHARED-HC01-FIRST-NAVE` |
 | Technical flag | `SYS_<SUBSYSTEM>_<NAME>` | `SYS_SAVE_RECOVERY_PENDING` |
 
 Once an ID is used in a save file or released build, do not rename it casually. If a rename is necessary, provide a migration mapping and update all references.
@@ -1005,7 +1006,8 @@ Effects must be explicit, typed, logged, and idempotent where applicable.
 | `complete_objective` | Complete a specific objective |
 | `grant_item` / `remove_item` | Modify inventory when explicitly authored |
 | `grant_access` | Open a defined route, location, or service |
-| `set_rapport` | Set a defined enum/local relationship response value when explicitly authored |\n| `increase_rapport` | Apply a positive, bounded, idempotent companion relationship event using its event ID, character ID, and amount |
+| `set_rapport` | Set a defined enum/local relationship response value when explicitly authored |
+| `increase_rapport` | Apply a positive, bounded, idempotent companion relationship event using its event ID, character ID, and amount |
 | `add_journal_entry` | Reveal a player-facing authored journal entry |
 | `recruit_companion` | Add an approved protagonist to the party |
 | `play_scene` | Queue an authored scene by stable ID |
