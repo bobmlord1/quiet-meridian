@@ -91,9 +91,9 @@ const splitScene=()=>seq([['Corren','Ilyra, are you writing all of this down?'],
   ()=>seq([['Tamsin','The longer gallery is the safer route.'],['Corren','The shorter passage saves time. I mention it only because someone should.']])));
 const fragment=()=>{S.frag=1;commit();seq([['Record fragment','A shallow tablet records a row of marks: three gaps, a pause, then three again. It echoes the pattern copy.']])};
 const farWall=()=>pick2('Misaligned Room','The far wall seems to move away as you approach.',[
-  ['[Observation] The ribs spread apart as we approach.',[['Tamsin','Then the wall has not moved. It only looks that way.']],{dMark:1}],
-  ['[Learned Arts] The spacing follows the same three-part interval as the pattern copy.',[['Ilyra','Three, a pause, then three again. I will note it.']],{dMark:1,dArts:1}],
-  ['Move on.',[],{}]]);
+  ['The ribs seem farther apart as we approach.',[['Tamsin','Then the wall has not moved. It only looks that way.']],{hcWallSeen:1}],
+  ['The spacing repeats the three-part interval from the pattern copy.',[['Ilyra','Three, a pause, then three again. I will note it.']],{hcWallSeen:1}],
+  ['Move on.',[],{hcWallSeen:1}]]);
 function naveScene(){
   navePlaying=true;S.reachNave=1;save();tones();reflect.visible=true;setTimeout(()=>reflect.visible=false,8000);
   seq([['First Nave','Three low notes sound. The shallow depression in the floor shows a settlement beneath a different sky: a road, a mill wheel, and a lit window.'],['Ilyra','That is not a reflection. There is a road, a mill, and a light in one of the windows.'],['Tamsin','Can we get there?']],
@@ -119,7 +119,7 @@ districtTick.sorn=p=>{
   if(!S.nave&&!navePlaying&&z<-58.5)return naveScene();
   const L=[['out','Leave the Sorn Vault',0,25,()=>go('slate',0,-14.6,()=>{if(S.nave){S.out=1;save()}})],['rec','Touch the recesses',-3.8,-3.5,()=>S.gal?seq([['Ilyra','The recesses are lit. The way north is open.']]):hcPuzzle()]];
   if(!S.frag)L.push(['frag','Read the record fragment',-12,-24,fragment]);
-  if(!S.dMark)L.push(['far','Study the far wall',0,-47.2,farWall]);
+  if(!S.hcWallSeen)L.push(['far','Study the far wall',0,-47.2,farWall]);
   pickSpot(p,'sorn',L);
 };
 // the report to Maelin and Sera ends the slice
