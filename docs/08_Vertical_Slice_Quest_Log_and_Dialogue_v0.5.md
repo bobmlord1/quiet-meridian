@@ -1170,6 +1170,40 @@ The following terms in the earlier progression table are activities or contextua
 - The current route contains no combat encounter. Martial, Guard, Evasion, and Rebuff therefore have no current vertical-slice growth opportunity. Their first practical demonstrations must be designed with the combat encounters and reconciled against the Combat System Specification; do not simulate combat proficiency growth through unrelated exploration actions.
 - The check registry above is the complete set of existing proficiency checks identified in this document after removing the non-functional bell-goat label. Any new check must be added here with a proficiency, relevant attribute, success outcome, failure outcome, and non-blocking recovery before implementation.
 
+#### Explicit proficiency-growth event registry
+
+The following are the complete one-time non-combat proficiency-growth awards for the current vertical slice. Each row is a learning event, not a reward for merely completing a quest or passing a check. The trigger must be implemented at the described point of demonstrated learning; do not replace it with a generic quest-completion award.
+
+| Learning event ID | Trigger and learning evidence | Proficiency | Award |
+|---|---|---|---:|
+| GROW-PRO01-FIELDCRAFT-PREPARATION | Ilyra applies Vessa's field-kit instructions to prepare for the expedition and completes the pre-entry field-read/preparation task. | Fieldcraft | +1 |
+| GROW-PRO02-LEARNED-ARTS-RESONANCE | Ilyra selects the Learned Arts approach to the panel resonance and completes the attempt, receiving its authored result/feedback. Award on either success or failure because the attempt and feedback are the learning event; do not award for the other panel approaches. | Learned Arts | +1 |
+| GROW-BF01-OBSERVATION-SOIL | Ilyra examines the field evidence and connects the observed soil/season details to the anomalous growth. | Observation | +1 |
+| GROW-BF01-FIELDCRAFT-ASSESSMENT | Ilyra uses the soil, season, and field conditions to make a practical assessment of the site. | Fieldcraft | +1 |
+| GROW-BF02-OBSERVATION-TESTIMONY | Ilyra hears the relevant witness accounts and actively compares remembered events with the available record. | Observation | +1 |
+| GROW-BF02-DIPLOMACY-WITNESSES | Ilyra completes the witness conversations after hearing the concerns and boundaries expressed by the people involved. This is practice in handling a difficult exchange, not a reward for passing CHK-BF02-ORIN-DIP. | Diplomacy | +1 |
+| GROW-GO01-OBSERVATION-MARKS | Ilyra examines the tree marks and interprets the evidence about their direction. | Observation | +1 |
+| GROW-GO01-FIELDCRAFT-ROUTE | Ilyra applies the terrain and route conditions to follow the marked route safely; merely accepting Harl's direction without engaging with the route does not trigger this event. | Fieldcraft | +1 |
+| GROW-GO02-OBSERVATION-STRUCTURE | Ilyra inspects the watchtower/bell evidence and tests a specific structural hypothesis. | Observation | +1 |
+| GROW-GO02-FIELDCRAFT-INSPECTION | Ilyra uses practical knowledge of the structure and its condition to carry out the safe inspection. | Fieldcraft | +1 |
+| GROW-SM01-FIELDCRAFT-CROSSING | Ilyra assesses the current and rope tension, then applies that assessment to the ferry crossing. This is a substantial new practical application. | Fieldcraft | +2 |
+| GROW-SM01-OBSERVATION-CURRENT | Ilyra interprets the relationship between the visible current, rope behavior, and other crossing evidence. | Observation | +1 |
+| GROW-SU01-HISTORICAL-CUSTOM | Ilyra hears the relevant account of the local custom and places it in its historical context. | Historical Knowledge | +1 |
+| GROW-SU01-DIPLOMACY-CUSTOM | Ilyra completes the exchange after considering how the custom matters to the people who maintain it. This is not a reward for agreeing with an NPC or passing a hidden approval test. | Diplomacy | +1 |
+| GROW-CV04-HISTORICAL-REGISTER | Ilyra compares the conflicting records and identifies the older counting system or the limits of what the records establish. | Historical Knowledge | +2 |
+| GROW-CV04-OBSERVATION-CONTRADICTION | Ilyra identifies a meaningful discrepancy between the documents without assuming that either record is wholly reliable. | Observation | +1 |
+| GROW-HC01-OBSERVATION-RECESS | Ilyra independently reconstructs or applies the pattern interval and completes the First Nave sequence. Do not award this if a companion supplies the decisive answer and Ilyra only repeats it. | Observation | +2 |
+
+**Award rules and exclusions**
+
+- Every event ID is persistent and idempotent. Apply its award once only across save/load, retries, re-entry, and duplicate event delivery. Clamp the resulting value to the character's current proficiency ceiling.
+- The event trigger, not a check result or quest flag alone, authorizes the award. A check may succeed without teaching anything; a failed attempt may teach something only where the event row explicitly says that the attempt and feedback constitute learning.
+- Do not award proficiency growth merely for CHK-PRO01-SIVE-HIST, CHK-CV02-FOUNTAIN-OBS, CHK-CV02-CORREN-DIP, CHK-CV03-INTERIM-DIP, CHK-BF02-MIRA-HIST, CHK-BF02-ORIN-DIP, CHK-GO01-MARKS-OBS, CHK-CV04-REGISTER-HIST, CHK-PRO02-CHALKMITE-OBS, or CHK-HC01-RECESS-OBS succeeding. Those checks retain only their separately authored outcomes unless a learning event above is independently triggered.
+- No proficiency-growth event is assigned to CV-02 introductions, CV-03 negotiation, HC-02 reporting, the optional chalk-mite observation, companion recruitment, rapport awards, journal entries, or quest completion by itself.
+- BF-02 is an Ilyra-only scene. Its learning events award Ilyra only and do not change the companion-presence or rapport rules.
+- No learning events are defined for Martial, Guard, Evasion, or Rebuff. Combat remains deferred; do not create combat growth through exploration or dialogue.
+- No catch-up award is granted for an event the player bypasses. Optional content remains optional and no listed growth award is required to reach HC-01, HC-02, or the demo endpoint.
+
 
 No quest awards a character level by itself. Any actual level advancement remains governed by the
 separate metaphysical progression system.
