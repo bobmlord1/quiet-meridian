@@ -8,7 +8,7 @@ Character Voice, Whimsy, and JRPG
 Encounter Guide
 Document ID: VM-TONE-10
 Version: 0.3
-Status: Proposed production guidance, aligned with approved creative direction
+Status: Approved production guidance, aligned with approved creative direction
 
 
 1. Purpose
@@ -188,3 +188,18 @@ The tonal pass is successful when:
 
 
                                         WORKING DESIGN DOCUMENT • 4
+
+
+10. Dialogue production standard
+
+All new and existing dialogue must follow the mandatory seven-pass review and repository synchronization requirements in docs/14_Dialogue_Craft_and_Refinement_Protocol.md. This guide defines the desired voice and tone; docs/14 defines the required craft and review process; docs/08 remains the exact source for quest dialogue and branch outcomes.
+
+- Treat the voice descriptions as behavioral tendencies, not catchphrase generators. A character should not perform the same joke, sentence shape, or emotional beat in every scene.
+- Use the scene's actual situation and relationship to determine how much warmth, formality, humor, or friction is appropriate. Do not add banter to meet a quota.
+- Let the protagonists disagree in ways that arise from their roles and priorities. Do not reduce Tamsin to bluntness, Corren to polished wit, or Ilyra to curiosity alone.
+- Keep ordinary NPCs specific to their work, family, local knowledge, and immediate concerns. Not every resident should be eccentric, cryptic, or unusually articulate.
+- Preserve the distinction between the strange event and the characters' interpretation of it. Characters may report what they saw, offer a theory, or admit uncertainty; do not make speculation sound confirmed.
+- When a serious scene has earned a quiet or sincere response, do not append a joke simply to end on a clever line.
+- When dialogue is revised, check the complete exchange and its adjacent scene beats under docs/14. A line that works alone may still break pacing, knowledge, continuity, or the response it replaces.
+- Do not add new canon, named characters, relationship effects, proficiency checks, quest flags, or mechanics through dialogue polish. Record any required new content in docs/08 and obtain the appropriate approval.
+
