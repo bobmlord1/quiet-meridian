@@ -57,8 +57,9 @@ Choices:
    Respect the custom: restore the offering and leave the stones alone. PILGRIM_MARK = RESPECTED.
    Document the alignment: use Observation or Historical Knowledge to record a geometric relation
     that matches the Shale Vault pattern. PILGRIM_MARK = DOCUMENTED.
-   Question the custom: ask Nessa why the practice continues. She answers plainly: "Because people
-    still need to promise they'll come back." PILGRIM_MARK = QUESTIONED.
+   Question the custom: ask Nessa why the practice continues. Use the exact SU-01 dialogue and
+    response authored in docs/08; this area overview is not a separate dialogue source. PILGRIM_MARK =
+    QUESTIONED.
 All paths reward a local history entry and a small trust improvement with Nessa. No divine intervention
 occurs.
 
