@@ -306,17 +306,18 @@ The schema illustrates required concepts only. Integrate it into the chosen arch
 
 ### 7.5 Skill checks and alternate responses
 
-Current dialogue checks are qualitative labels, not finalized numeric thresholds. Examples include `Diplomacy Check`, `Observation Check`, `Learned Arts Check`, `Fieldcraft Check`, and `Historical Knowledge Check`.
+The numeric non-combat check model is established in `docs/15_Proficiency_Framework.md`. The vertical-slice Quest Log Section 10.1 is authoritative for the exact check IDs, relevant attributes, difficulty assignments, context modifiers, and success/failure outcomes.
 
-Until the final progression and proficiency specification is approved:
-- Isolate all provisional pass/fail values in configuration or content data.
-- Do not bake temporary thresholds into dialogue strings or map scripts.
-- Use a simple capability tag, test proficiency value, or deterministic temporary gate as needed.
-- Preserve the exact authored success response.
-- Where the Quest Log provides a failure response, implement it exactly.
-- Where it does not provide a failure response, use the safest non-blocking fallback: acknowledge the attempt, provide partial or ordinary information, and keep the quest completable. Do not invent a major reveal.
+For every authored check:
+- Treat bracketed proficiency labels as authoring metadata, not player-facing text or a completed mechanic.
+- Resolve the check through the shared progression/check service using its stable check ID, relevant attribute, proficiency, difficulty tier, and explicitly authored context modifiers.
+- Use the active acting character. Do not silently substitute the highest-skilled party member. Apply companion assistance only when the Quest Log explicitly identifies it.
+- Do not place formulas, thresholds, or modifiers in dialogue strings, map scripts, or scene-specific code.
+- Preserve the exact authored success response and failure/recovery response.
+- If a failure response is missing, acknowledge the attempt, provide partial or ordinary information, and keep the quest completable. Do not invent a major reveal.
+- A critical-path fact or access gate must not depend on passing an optional proficiency check.
 
-A critical-path fact or access gate must not depend on passing an optional skill check. Checks should reward specialization, preparation, or prior discovery rather than punish a player for not building the intended character.
+The check service must use the approved formula and difficulty table from the framework. Unknown check IDs, missing difficulty assignments, or invalid proficiency/attribute references must fail content validation rather than silently pass.
 
 ### 7.6 Branch consequences
 
@@ -328,6 +329,8 @@ Choices may affect:
 - Optional scene playback flags.
 
 Rapport is not a hidden approval meter and must not gate the main story or party recruitment. The three protagonists remain able to cooperate in the main path even if the player selects blunt, skeptical, or competitive dialogue.
+
+For Ilyra's relationships with Tamsin and Corren, implement the bounded 0–100 values and authored, idempotent relationship events in Quest Log Section 10.2. Shared-experience awards and dialogue-choice awards are separate event types. Persist the applied event-ID ledger; never infer an increase from a generic conversation, quest completion, joke, or check success. Do not display raw rapport values. Express changes through authored dialogue nuance and optional interactions. The enum-based Sive relationship and local NPC states remain separate.
 
 Do not create a karma/alignment system. Do not make humorous responses automatically produce better outcomes.
 
@@ -401,31 +404,30 @@ Keep party banter short and contextual. It must be interruptible or trigger-safe
 
 ## 9. Progression implementation for the demo
 
-### 9.1 Design intent
+### 9.1 Established non-combat rules
 
-The established design direction is:
-- Level is a measurable metaphysical property and a measure of developmental potential.
-- A level advancement involuntarily increases underlying capability and raises the ceiling for trained proficiency.
-- Training and application develop learned proficiencies.
-- Feats provide qualitative/specialized capabilities and require relevant prerequisites.
-- Advancement becomes progressively more difficult.
-- Characters at the same level can have very different knowledge, training, and practical expertise.
-- NPCs follow the same underlying rules as protagonists.
+`docs/15_Proficiency_Framework.md` is authoritative for shared attributes, proficiencies, general check calculations, difficulty targets, proficiency ceilings, growth awards, and feat principles. Implement that model rather than creating a parallel scene-specific system.
 
-### 9.2 Demo constraint
+The established rules are:
+- Attributes and proficiencies use a 0–100 base scale.
+- Effective attributes use the shared level scaling rule defined in the framework.
+- General proficiency checks use the 50/50 effective-attribute/proficiency rating, plus only explicitly authored context modifiers.
+- Difficulty tiers are Routine 25, Standard 40, Demanding 55, and Exceptional 70.
+- Proficiency ceilings are 30 / 45 / 60 / 75 / 90 / 100 across the established level bands. Level raises the ceiling but does not automatically raise a proficiency.
+- Proficiency growth is awarded only by explicit, one-time learning events (+1, +2, or +3 according to their authored significance). Repeated use and check success alone do not award growth.
+- Feats are discrete authored capabilities with explicit prerequisites and acquisition events; no general feat tree is part of the demo.
+- NPCs follow the same underlying rules when their capabilities matter to play.
 
-The full formulas for level thresholds, attribute scaling, proficiency ceilings, aptitude, feat prerequisites, and advancement probability are not approved. Do not invent and lock these formulas in this vertical slice.
+### 9.2 Deliberately excluded from the demo
 
-For the demo:
-- Show each protagonist's established starting identity and specialization through authored content and available actions.
-- Use qualitative capability gates or temporary isolated numeric test values where needed.
-- Support a small number of proficiency/feat opportunities if they are specified in the Quest Log.
-- No level-up is guaranteed by completing the demo.
+- Do not implement a separate numeric aptitude modifier. Starting specialization and authored learning opportunities are sufficient for this slice.
+- Do not implement a level-up formula, random advancement probability, or guaranteed level advancement. The metaphysical nature of level remains canon; the global mathematical advancement model is deferred and is not required by this demo.
+- Do not grant levels for quest completion, check success, proficiency growth, or reaching The Sorn Vault's First Nave.
 - Do not add repeatable actions that can be spammed for proficiency or experience.
-- Do not make the The Sorn Vault or an optional quest automatically grant a level.
-- If a placeholder level display is needed, label it as prototype data and keep it replaceable.
+- Do not invent feats or a broad feat tree. Implement only a feat whose acquisition and prerequisites have been explicitly authored and approved.
+- Do not use qualitative tags or temporary check thresholds as substitutes for the established check model. All current checks must use their stable IDs and difficulty assignments in the Quest Log.
 
-The demo should demonstrate how the progression model could fit the world, not prematurely settle its mathematics.
+The demo should implement the established non-combat check and proficiency-growth rules while leaving global level advancement and combat-specific progression unimplemented.
 
 ## 10. Exploration, maps, transitions, and interactions
 
@@ -740,10 +742,10 @@ The following are intentionally deferred. Implementers must not mistake their ab
 |---|---|---|
 | Engine and repository architecture | Use existing approved project architecture | Audit before implementation; do not replace core architecture without approval |
 | Combat direction and party command model | Defined in `docs/11_Combat_System_Specification.md`; numerical tuning provisional | Implement the documented real-time model; isolate tunable values in data and report any engine conflict |
-| Level advancement formulas | Open | No level-up required; placeholder values isolated |
-| Attribute scaling | Open | Do not finalize numerical multipliers |
-| Proficiency caps and growth formulas | Open | Capability tags or test values isolated in data |
-| Feat tree and prerequisites | Open | Implement only authored demo feats/availability |
+| Global level advancement formula/probability | Deferred; not required for the demo | Do not implement or invent a level-up trigger |
+| Effective attribute scaling for checks | Defined in `docs/15_Proficiency_Framework.md` | Use the shared formula; do not add a second scaling pass |
+| Proficiency ceilings, check formula, and growth awards | Defined in `docs/15_Proficiency_Framework.md` | Implement the central model and authored learning events |
+| General feat tree | Out of demo scope; individual feat rules remain content-authored | Implement only explicitly authored and approved feats |
 | Final map dimensions and movement speed | Open | Use compact, readable layouts and report values |
 | Final art bible and sprite specification | Open | Use consistent placeholders |
 | Final audio direction | Open | Use restrained placeholder ambience and feedback |
@@ -902,7 +904,7 @@ Use stable uppercase identifiers for content references. Human-readable display 
 | Puzzle | `PUZ_<AREA>_<NAME>` | `PUZ_SHV_THREE_PART_PANEL` |
 | One-shot scene | `SCN_<AREA>_<NAME>` | `SCN_CV_MARKET_TREMOR` |
 | Item | `ITEM_<CATEGORY>_<NAME>` | `ITEM_QUEST_PATTERN_COPY` |
-| Narrative flag | Existing uppercase snake case | `WAYFINDER_HAS_PATTERN` |
+| Narrative flag | Existing uppercase snake case | `WAYFINDER_HAS_PATTERN` |\n| Relationship event | `REL-<SCOPE>-<QUEST_OR_SCENE>-<EVENT>` | `REL-SHARED-HC01-FIRST-NAVE` |
 | Technical flag | `SYS_<SUBSYSTEM>_<NAME>` | `SYS_SAVE_RECOVERY_PENDING` |
 
 Once an ID is used in a save file or released build, do not rename it casually. If a rename is necessary, provide a migration mapping and update all references.
@@ -1003,7 +1005,7 @@ Effects must be explicit, typed, logged, and idempotent where applicable.
 | `complete_objective` | Complete a specific objective |
 | `grant_item` / `remove_item` | Modify inventory when explicitly authored |
 | `grant_access` | Open a defined route, location, or service |
-| `set_rapport` | Set a defined relationship response value |
+| `set_rapport` | Set a defined enum/local relationship response value when explicitly authored |\n| `increase_rapport` | Apply a positive, bounded, idempotent companion relationship event using its event ID, character ID, and amount |
 | `add_journal_entry` | Reveal a player-facing authored journal entry |
 | `recruit_companion` | Add an approved protagonist to the party |
 | `play_scene` | Queue an authored scene by stable ID |
@@ -1109,12 +1111,12 @@ The Vertical Slice Quest Log Section 3 is authoritative. The full list is reprod
 | Flag | Type | Initial value | Persistence / purpose |
 |---|---|---|---|
 | `PROLOGUE_TONE` | enum | `UNSET` | Ilyra's approach in Shale Vault |
-| `VAULT_PANEL_STATE` | enum | `UNSET` | `PRESERVED`, `SCARRED`, or `UNSTABLE` panel condition |
+| `VAULT_PANEL_STATE` | enum | `UNSET` | `PRESERVED` or `SCARRED` panel condition |
 | `SIVE_RAPPORT` | enum | `UNSET` | Rival-scholar relationship response |
 | `WAYFINDER_HAS_PATTERN` | bool | `FALSE` | Ilyra carries the pattern copy |
 | `TOWN_STATE` | enum | `ARRIVAL` | `ARRIVAL`, `ALERT`, or `INVESTIGATING` |
-| `TAMSIN_RAPPORT` | int/enum | `0` | Relationship nuance; not a recruitment gate |
-| `CORREN_RAPPORT` | int/enum | `0` | Relationship nuance; not a recruitment gate |
+| `TAMSIN_RAPPORT` | int 0–100 | `0` | Ilyra–Tamsin relationship value; authored events only; not a recruitment gate |
+| `CORREN_RAPPORT` | int 0–100 | `0` | Ilyra–Corren relationship value; authored events only; not a recruitment gate |
 | `PARTY_TAMSIN_JOINED` | bool | `FALSE` | Tamsin companion availability |
 | `PARTY_CORREN_JOINED` | bool | `FALSE` | Corren companion availability |
 | `CHOIR_ACCESS_GRANTED` | bool | `FALSE` | Opens first The Sorn Vault layer |
