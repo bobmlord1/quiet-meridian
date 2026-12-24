@@ -79,12 +79,9 @@ specialization without being mandatory for critical progress.
  TOWN_STATE                enum                       ARRIVAL
                                                                                 INVESTIGATING
 
-                                                                                Relationship response
  TAMSIN_RAPPORT            int                        0                         Ilyra–Tamsin relationship value (0–100)
-                                                                                tracking
 
  CORREN_RAPPORT            int                        0                         Ilyra–Corren relationship value (0–100)
-                                                                                tracking
 
  CORREN_JOINT_PROPOSAL_PREPARED bool                   false                     Prior Diplomacy check support for CV-03
 
@@ -1086,7 +1083,7 @@ constitutes sufficient practice. Repeating the same trivial action must not gran
 
 ### 10.1 Proficiency integration audit
 
-This section maps the existing vertical-slice content to the nine-proficiency framework. It does not add new quests, mandatory progression gates, or numerical progression rules.
+This section maps the existing vertical-slice content to the nine-proficiency framework. It does not add new quests or mandatory progression gates, and it does not redefine the global numerical rules in `docs/15_Proficiency_Framework.md`.
 
 #### Check implementation contract
 
