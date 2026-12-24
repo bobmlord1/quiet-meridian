@@ -1070,10 +1070,10 @@ constitutes sufficient practice. Repeating the same trivial action must not gran
 
                              Comparing conflicting         Historical Knowledge /
     CV-04                                                                               Archive clue
-                             historical documents          Historical Knowledge (research activity, not a separate proficiency)
+                             historical documents          Historical Knowledge / Observation (research activity, not a separate proficiency)
 
                              Applying pattern
-                                                           Learned Arts /               First-layer record and
+                                                           Observation (Learned Arts only if distinct magical-principle interaction is authored)   First-layer record and
     HC-01                    knowledge under
                                                            Observation; Learned Arts only for a distinct magical-principle interaction        possible feat eligibility
                              pressure
@@ -1299,7 +1299,7 @@ Lysa: "It dislikes being told what to do. We have that much in common."
 Player choices:
 98. [Playful] "Have you tried asking politely?"
 Lysa: "Every morning. Still waiting for an apology."
-99. [Observation Check] "It steps over the same loose board each time. The board may be easier than
+99. "It steps over the same loose board each time. The board may be easier than
     the gate latch."
 Lysa: "I fixed that board twice. I am starting to think the goat is doing it on purpose."
 100.    [Practical] "I can mend the latch while I'm here."
