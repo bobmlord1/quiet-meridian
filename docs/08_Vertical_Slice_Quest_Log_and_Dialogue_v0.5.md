@@ -151,6 +151,8 @@ INTERIM_PLAN            enum                 unset                   SECURE, CHA
 
 CHOIR_FIRST_NAVE_SEEN   bool                 false                   Demo ending condition
 
+HC_MISALIGNED_WALL_SEEN  bool                 false                   Prevents repeating the optional Misaligned Room interpretation
+
                                                                      Marks vertical-slice
 DEMO_COMPLETE           bool                 false
                                                                      completion
@@ -1539,7 +1541,22 @@ hand." / "Tamsin, you volunteered for the rope; take the notebook too."
 Each option produces a short companion response only. No inventory penalty or hidden relationship
 gate.
 
-13.14 Tonal safety and implementation rules
+13.14 HC-01 — Misaligned Room: The wall that retreats
+Trigger: Optional inspection of the far wall in the Misaligned Room before reaching the First Nave. Set
+HC_MISALIGNED_WALL_SEEN = TRUE after any response, including choosing to move on.
+Participants: Ilyra and Tamsin.
+The far wall appears to move farther away as the party approaches. The effect is visual; the room remains
+navigable and no impossible geometry is required.
+Player choices:
+- "The ribs seem farther apart as we approach."
+  Tamsin: "Then the wall has not moved. It only looks that way."
+- "The spacing repeats the three-part interval from the pattern copy."
+  Ilyra: "Three, a pause, then three again. I'll note it."
+- "Move on."
+These are ordinary interpretive choices, not proficiency checks. They grant no proficiency growth,
+relationship change, item, or required clue. The player may leave without inspecting the wall.
+
+13.15 Tonal safety and implementation rules
    The inserts are optional except where explicitly listed as a required quest step.
    No insert adds a named character; the chalk-mite, bell-goat, and bellfinch are generic
     creatures/species and do not have quest identity.
