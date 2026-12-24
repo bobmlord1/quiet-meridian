@@ -368,7 +368,7 @@ Kael: "Slowly, please. I would like you to come back with the same number of fin
 Outcome: a minor surface scar; VAULT_PANEL_STATE = SCARRED. No critical content is lost.
 14. [Learned Arts Check | CHK-PRO02-PANEL-ARTS] "The intervals are resonating against the wall, not the panel. I can dampen
     the response."
-Sive: "That might work. It might also ruin the instrument. Well, we will not learn by standing here. Try
+Sive: "That might work. It might also damage the panel. But we will not learn by standing here. Try
 it."
 Outcome: VAULT_PANEL_STATE = PRESERVED; optional research note.
 After the pattern appears:
