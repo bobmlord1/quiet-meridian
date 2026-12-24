@@ -44,7 +44,7 @@ This section is the single authority for shared attribute/proficiency checks and
 
 ### Vertical-slice starting proficiency profiles
 
-The following are the starting values for the three protagonists at Level 1. They are deliberately modest specializations, not class restrictions. All values are within the Level 1–4 proficiency ceiling of 30. These profiles initialize when the character enters the playable roster (Ilyra at new game; Tamsin and Corren when recruited). The five non-combat proficiencies are the only values established here.
+The following are the starting values for the three protagonists at the beginning of the vertical slice. They are deliberately modest specializations, not class restrictions. Every value is at or below 30, so the profiles fit within the lowest established proficiency-ceiling band (Levels 1–4). This table does not set or imply a character's starting level. These profiles initialize when the character enters the playable roster (Ilyra at new game; Tamsin and Corren when recruited). The five non-combat proficiencies are the only values established here.
 
 | Character | Observation | Fieldcraft | Learned Arts | Historical Knowledge | Diplomacy |
 |---|---:|---:|---:|---:|---:|
