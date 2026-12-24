@@ -514,6 +514,7 @@ Maelin: "It may look the same to anyone who sees a Crown guard at the gate."
 Oren: "Then we should be precise about what the guard is there to do."
 Edrin: "Keep people out of danger. That is the part I can answer for."
 Sera: "And someone still has to examine the pattern. We cannot secure our way to an explanation."
+Maelin: "Then what do you propose?"
 Player choices:
 33. [Warden-aligned] "Secure the approach first. No more visitors until we know the danger."
 Tamsin: "Good. Put a guard on the road and keep people away from the ridge. That gives us one less
