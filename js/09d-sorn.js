@@ -96,7 +96,7 @@ const farWall=()=>pick2('Misaligned Room','The far wall seems to move away as yo
   ['Move on.',[],{}]]);
 function naveScene(){
   navePlaying=true;S.reachNave=1;save();tones();reflect.visible=true;setTimeout(()=>reflect.visible=false,8000);
-  seq([['First Nave','Three low notes sound. The shallow depression in the floor shows a settlement beneath a different sky: a road, a mill wheel, and a lit window.'],['Ilyra','That is not this room reflected back at us. It is somewhere else.'],['Tamsin','Can we get there?']],
+  seq([['First Nave','Three low notes sound. The shallow depression in the floor shows a settlement beneath a different sky: a road, a mill wheel, and a lit window.'],['Ilyra','That is not a reflection. There is a road, a mill, and a light in one of the windows.'],['Tamsin','Can we get there?']],
   ()=>pick2('Corren','And if we tell the wrong people, someone will try to claim it before we know what it is.',[
     ...(S.bf01?[['It matches the boundary pattern from the field.',[['Ilyra','Yes. The marks line up the same way. Whatever we are seeing, it is connected to this region.']],{}]]:[]),
     ['It could be a memory.',[['Tamsin','Whose?']],{}],
