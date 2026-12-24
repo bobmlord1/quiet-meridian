@@ -80,10 +80,10 @@ specialization without being mandatory for critical progress.
                                                                                 INVESTIGATING
 
                                                                                 Relationship response
- TAMSIN_RAPPORT            int/enum                   0
+ TAMSIN_RAPPORT            int                        0                         Ilyra–Tamsin relationship value (0–100)
                                                                                 tracking
 
- CORREN_RAPPORT            int/enum                   0                         Relationship response
+ CORREN_RAPPORT            int                        0                         Ilyra–Corren relationship value (0–100)
                                                                                 tracking
 
  CORREN_JOINT_PROPOSAL_PREPARED bool                   false                     Prior Diplomacy check support for CV-03
@@ -433,7 +433,7 @@ Type: Main
 Start: Triggered after CV-01 when the player enters the Market Ward square
 Objectives: Investigate the empty fountain; speak with the nearby authorities; meet Tamsin and Corren; report the
 Shale Vault pattern to Sera.
-Reward: TOWN_STATE = ALERT; initialize TAMSIN_RAPPORT and CORREN_RAPPORT to 0. The introductory CV-02 conversations establish first impressions but do not modify either value.
+ TAMSIN_RAPPORT            int                        0                         Ilyra–Tamsin relationship value (0–100)
 The fountain emits the sound of flowing water while remaining dry. Nearby citizens remember it as
 having worked in their childhood, although Edda's maintenance records show it was never connected to
 a water source.
@@ -1179,7 +1179,7 @@ separate metaphysical progression system.
 
 ### 10.2 Relationship development and event registry
 
-This section defines the vertical-slice relationship system for Ilyra's relationships with Tamsin and Corren. `TAMSIN_RAPPORT` and `CORREN_RAPPORT` are separate integer values, each initialized to 0 and bounded from 0 to 100. They represent an evolving relationship, not a measure of obedience, approval, romance, or party loyalty.
+ TAMSIN_RAPPORT            int                        0                         Ilyra–Tamsin relationship value (0–100)
 
 Relationship values increase through two kinds of authored event:
 
