@@ -146,17 +146,60 @@ Greater Learned Arts may enable more sophisticated interpretations of magical ph
 
 Improvement should broaden what a character can understand and accomplish without turning Learned Arts into a universal key for every strange occurrence. A high proficiency does not mean the character automatically knows every magical tradition or can solve every magical problem. Mystery must remain possible even for knowledgeable characters.
 
+
+### Historical Knowledge
+
+**Definition**
+
+Historical Knowledge is the learned understanding of past events, peoples, institutions, cultures, and the records they leave behind. It represents a character's accumulated knowledge of history and their ability to place unfamiliar information within an established historical context.
+
+It includes knowledge of significant historical events and periods; past civilizations, peoples, institutions, and political arrangements; historical customs, traditions, and social structures; artifacts, architecture, symbols, and written records; chronology and the development of ideas or institutions; and the limitations of surviving historical accounts.
+
+Historical Knowledge is more than memorizing dates and names. It is the ability to understand how the past informs the present.
+
+**Attribute relationship**
+
+- **Intelligence** supports recalling, comparing, and contextualizing historical information, including chronology and historical relationships.
+- **Perception** supports recognizing physical features, inscriptions, symbols, or construction details that may identify historical material.
+
+Intelligence will usually be the primary attribute, but the task determines the relevant contribution. Recognizing a physical feature and knowing what period it belongs to are distinct capabilities.
+
+**Boundaries**
+
+Observation identifies patterns, inconsistencies, and relationships in available evidence; Historical Knowledge supplies the historical context that gives those findings meaning. Learned Arts concerns understanding and applying magical practices; Historical Knowledge concerns their past development, use, and cultural context. Diplomacy concerns interacting effectively with people; knowing about a historical custom does not automatically mean knowing how to navigate a living social situation. Fieldcraft concerns practical environmental knowledge, not the historical interpretation of a landscape or structure.
+
+Historical Knowledge must not function as an automatic database of every fact in the world. A character's knowledge should remain plausible given their education, experiences, and access to information. It must not automatically establish that a historical account is true. Records may be incomplete, biased, contradictory, or deliberately misleading.
+
+**Checks**
+
+A Historical Knowledge check should answer a contextual question: whether the character recognizes a historical period or tradition; understands the purpose of an institution, custom, or artifact; knows of a relevant historical event, figure, or place; can place a reference or record within its broader context; or understands what is known, disputed, or uncertain about a subject.
+
+A check must not manufacture knowledge that the character could not reasonably possess, nor automatically resolve an investigation simply because the subject has historical significance.
+
+Failure may leave the character without the relevant context, provide only general information, or require research, consultation, or another source. Critical information must remain accessible through other means where it is necessary for progression.
+
+**Growth**
+
+Historical Knowledge develops through meaningful acquisition and synthesis of information: studying historical records or accounts, learning from a knowledgeable teacher or source, examining artifacts and understanding their historical context, connecting previously learned information to new discoveries, comparing different accounts of the same event, or researching an unfamiliar period, people, or institution.
+
+Simply picking up every readable object or repeatedly asking about familiar subjects must not automatically award progress. Growth should represent a meaningful expansion of historical understanding, not the accumulation of arbitrary collectible facts.
+
+**Potential benefits of improvement**
+
+Greater Historical Knowledge may enable recognition of more obscure historical references and traditions, better understanding of the origins and purposes of institutions and customs, more complete contextual interpretations of historical records, greater ability to connect events across different periods, recognition of disputed or incomplete accounts, and eligibility for specialized research techniques or feats when separately justified.
+
+Improvement should expand historical understanding without turning the proficiency into a universal lore unlock. A knowledgeable character should still encounter unfamiliar history, conflicting accounts, and information that requires actual investigation.
+
 ---
 
 ## Remaining proficiencies
 
 The following entries are pending design:
 
-1. Historical Knowledge
-2. Diplomacy
-3. Martial
-4. Guard
-5. Evasion
-6. Rebuff
+1. Diplomacy
+2. Martial
+3. Guard
+4. Evasion
+5. Rebuff
 
 Do not treat pending entries as fully specified merely because their names or provisional descriptions appear in other project documents.
