@@ -83,10 +83,10 @@ specialization without being mandatory for critical progress.
                                                                                 tracking
 
                                                                                 Relationship response
- CORREN_RAPPORT            int/enum                   0
+ CORREN_RAPPORT            int/enum                   0                         Relationship response
+                                                                                tracking
 
  CORREN_JOINT_PROPOSAL_PREPARED bool                   false                     Prior Diplomacy check support for CV-03
-                                                                                tracking
 
  PARTY_TAMSIN_JOINED       bool                       false                     Companion availability
 
@@ -1070,7 +1070,7 @@ constitutes sufficient practice. Repeating the same trivial action must not gran
 
                              Comparing conflicting         Historical Knowledge /
     CV-04                                                                               Archive clue
-                             historical documents          Historical Knowledge / Observation (research activity, not a separate proficiency)
+                             historical documents          Observation (research activity, not a separate proficiency)
 
                              Applying pattern
                                                            Observation                   First-layer record and
