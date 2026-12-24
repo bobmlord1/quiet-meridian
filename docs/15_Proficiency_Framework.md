@@ -1,12 +1,12 @@
 # Proficiency Framework
 
-**Status:** All nine proficiency definitions complete; authoritative source of truth for proficiency meaning and boundaries.
+**Status:** All nine proficiency definitions complete; shared non-combat check and proficiency-growth rules established; authoritative source of truth for proficiency meaning and boundaries.
 
 ## Purpose and authority
 
 This document defines what each proficiency represents, what it does and does not cover, its relationship to attributes, and its general principles for checks and growth.
 
-It is the authoritative reference for proficiency meaning and system boundaries. The vertical-slice Quest Log remains authoritative for the specific places, dialogue, checks, branches, learning opportunities, and rewards through which proficiencies are used. Its Section 10.1 now records the vertical-slice integration audit, including the existing check registry, contextual applications, success/failure outcomes, and non-blocking recovery. Numerical progression and final implementation rules remain to be reconciled in the unified progression phase.
+It is the authoritative reference for proficiency meaning and system boundaries. The vertical-slice Quest Log remains authoritative for the specific places, dialogue, checks, branches, learning opportunities, and rewards through which proficiencies are used. Its Section 10.1 now records the vertical-slice integration audit, including the existing check registry, contextual applications, success/failure outcomes, and non-blocking recovery. The unified non-combat check and proficiency-growth rules are defined below. Combat-specific implementation remains separate and is not finalized here.
 
 Do not create additional proficiencies, change these definitions, or infer specific content integrations without Project Owner approval.
 
@@ -22,6 +22,77 @@ Do not create additional proficiencies, change these definitions, or infer speci
 - Growth should come from meaningful learning and application, not repeated or trivial actions. Using a proficiency does not automatically award progress.
 - Improved proficiency should expand the quality or range of what a character can understand or accomplish, not merely add arbitrary dialogue options.
 - Numerical formulas, thresholds, growth rates, and advancement rules are defined by the unified progression specification, not independently by individual quest content.
+
+## Unified numerical progression rules
+
+This section is the single authority for shared attribute/proficiency checks and non-combat proficiency progression. The Quest Log specifies each authored check and its outcome. Combat-specific action rules remain in the Combat System Specification and are not finalized by this section.
+
+### Character values and ceilings
+
+- Attributes and proficiencies use a 0–100 base scale.
+- Proficiency values are learned competence; they do not rise automatically when a character gains a level.
+- Use the existing level-based proficiency ceiling schedule as the shared ceiling:
+  - Levels 1–4: 30
+  - Levels 5–9: 45
+  - Levels 10–14: 60
+  - Levels 15–19: 75
+  - Levels 20–24: 90
+  - Level 25 and above: 100
+- A proficiency value cannot exceed the character's current ceiling. Raising the ceiling does not raise the proficiency value.
+- Use the existing effective-attribute scaling rule consistently: `effectiveAttribute = baseAttribute * (1 + 0.01 * (level - 1))`. Do not apply a second level multiplier elsewhere in a general check.
+- Starting attributes and proficiencies express a character's established capabilities. They are not class locks; any character may develop any proficiency through appropriate learning.
+
+### General proficiency checks
+
+Resolve a general check using the attribute appropriate to the task and the relevant proficiency:
+
+`checkRating = floor((effectiveAttribute + proficiency) / 2) + contextModifier`
+
+Compare the result against the authored difficulty:
+
+| Difficulty | Target rating |
+|---|---:|
+| Routine | 25 |
+| Standard | 40 |
+| Demanding | 55 |
+| Exceptional | 70 |
+
+A result equal to or greater than the target succeeds. Otherwise, the check fails. The authored content defines what success and failure mean; the formula does not invent consequences.
+
+Context modifiers are applied once, after the attribute/proficiency average:
+- Minor favorable circumstance: +5.
+- Major favorable circumstance: +10.
+- Minor adverse circumstance: -5.
+- Major adverse circumstance: -10.
+- Combined context modifiers are capped at -15 to +15.
+- Only authored, relevant circumstances may modify a check. Do not award a bonus merely because the player repeats an action, selects a particular tone, or possesses unrelated equipment.
+- A prerequisite clue, preparation step, or companion contribution may provide a modifier only when the check's content record explicitly identifies it. The same evidence must not be counted twice.
+
+A proficiency of 0 means the character has no developed training in that discipline; it does not mean they are incapable of attempting ordinary tasks. The attribute still contributes. Specialized actions may require a minimum proficiency or a feat, but that requirement must be explicitly authored rather than inferred from a low score.
+
+The acting character performs the check. Do not silently substitute the highest-skilled party member. A companion may assist only when the authored scene identifies that companion, they are present and available, and the assistance is represented by an explicit context modifier or authored alternative. This preserves the distinction between the protagonist's capability and genuine party cooperation.
+
+### Proficiency growth
+
+Proficiency values increase through explicit, one-time learning events, not through passive use counters or repeated checks.
+
+Use these standard awards:
+- +1: a meaningful but limited application or discovery that develops an existing understanding.
+- +2: a substantial new application, correction, or practical lesson.
+- +3: a major instruction, breakthrough, or demonstrated mastery of a new technique.
+
+The content author must identify the proficiency, event ID, amount, and reason the event constitutes learning. A check success, quest completion, journal entry, item reward, or dialogue choice does not automatically award growth. It awards growth only when a separate authored learning event says so.
+
+Each learning event can award its proficiency increase only once, including across save/load and scene re-entry. Repeating the same action, inspecting the same object, retrying a failed check, or defeating the same trivial opponent cannot produce repeated growth. Values are clamped to the character's current proficiency ceiling.
+
+No automatic level advancement is granted by proficiency growth, check success, quest completion, or completion of The Sorn Vault. Level advancement remains a separate metaphysical process and is not required or triggered by the vertical slice.
+
+### Aptitude, feats, and NPC consistency
+
+- Do not implement a separate numeric aptitude modifier in the vertical slice. Character specialization is expressed through starting attributes/proficiencies, authored instruction, and available learning opportunities. This avoids adding a second hidden growth modifier before the system demonstrates a need for one.
+- Feats are discrete, authored capabilities. Each feat must define what it enables, its prerequisites, and how it is acquired. A proficiency value may be one prerequisite, but reaching that value does not automatically grant the feat. Do not implement a general feat tree or invent unlisted demo feats.
+- NPCs use the same underlying attribute, proficiency, ceiling, and check rules when their capabilities matter to play. Do not build full stat sheets for incidental NPCs unless gameplay requires them.
+- Do not introduce combat encounters, combat checks, combat growth awards, or new combat formulas as part of this progression pass. Martial, Guard, Evasion, and Rebuff retain their defined meanings; their practical implementation is deferred to a separately approved combat phase.
 
 ## Proficiency definitions
 
@@ -457,4 +528,4 @@ Rebuff should create opportunities by disrupting an opponent's action, not repla
 
 ## Remaining proficiencies
 
-All nine proficiencies have working definitions. The vertical-slice integration audit is recorded in Section 10.1 of `docs/08_Vertical_Slice_Quest_Log_and_Dialogue_v0.5.md`. The next design phase is the unified numerical progression model, reconciled with the combat specification and implementation handoff.
+All nine proficiencies have working definitions. The vertical-slice integration audit is recorded in Section 10.1 of `docs/08_Vertical_Slice_Quest_Log_and_Dialogue_v0.5.md`. The next phase is implementation planning for the approved non-combat checks, proficiency growth, and relationship events. Combat-specific integration remains deferred.
