@@ -16,8 +16,8 @@ const meal=()=>seq([['Kael','Four portions. I gave myself the larger one because
  ['[Practical] We should eat before the weather changes.',[['Kael','At last, someone who understands that food gets cold while we argue.']],{meal:1}],
  ['[Curious] What did the previous expedition eat?',[['Vessa','Hard bread, cold beans, and a cook who believed pepper could fix anything.']],{meal:1}]]));
 
-const chalk=()=>seq([['Ilyra','Is that a little animal? It has just stolen my chalk.'],['Kael','It has your chalk.'],['Sive','It may feed on the pale deposits in the stone. Do not scare it; I want to see where it goes.']],()=>choose('Kael','I was not going to. We are the ones trespassing in its home.',[
- ['[Gentle] Leave a little chalk near the crack. It can have that instead.',[['The creature','It drops the stolen chalk, takes the piece left for it, and slips back into the crack.'],['Ilyra','It traded. I am putting that in the report.']],{mite:1}],
+const chalk=()=>seq([['Ilyra','Is that a little animal? It has just run off with my chalk.'],['Kael','It seems more interested in the pale seam than in us.'],['Sive','It may feed on the mineral residue. Do not scare it; I want to see where it goes.']],()=>choose('Kael','I can manage that. We are the ones trespassing in its home.',[
+ ['[Gentle] Leave a little chalk near the crack. It can have that instead.',[['The creature','It drops the stolen chalk, takes the piece left for it, and slips back into the crack.'],['Ilyra','A fair trade. I am putting that in the report.']],{mite:1}],
  ['[Observation] It is following the pale mineral seam. It may be feeding on the residue.',[['Sive','That is plausible. Annoyingly plausible.']],{mite:1,miteNote:1}],
  ['[Playful] I think it has already claimed the site.',[['Kael','Then we should ask its permission before we leave.']],{mite:1}]]));
 
