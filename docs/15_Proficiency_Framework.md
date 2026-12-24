@@ -190,16 +190,67 @@ Greater Historical Knowledge may enable recognition of more obscure historical r
 
 Improvement should expand historical understanding without turning the proficiency into a universal lore unlock. A knowledgeable character should still encounter unfamiliar history, conflicting accounts, and information that requires actual investigation.
 
+
+### Diplomacy
+
+**Definition**
+
+Diplomacy is the learned ability to communicate effectively in situations where trust, disagreement, competing interests, or social expectations matter. It represents the ability to navigate interpersonal and institutional relationships through communication, tact, negotiation, and an understanding of other people's perspectives.
+
+It includes negotiating and finding compromise; communicating across differences in status, background, or interests; recognizing and responding appropriately to social expectations; presenting arguments in ways others can understand; de-escalating tension; building trust through consistency and respect; and recognizing when cooperation, compromise, or disengagement is the most constructive course.
+
+Diplomacy is not simply friendliness, charm, or telling people what they want to hear. It is the learned ability to handle social situations thoughtfully and effectively, including when interests conflict.
+
+**Attribute relationship**
+
+- **Intelligence** supports understanding competing interests, planning a negotiation, constructing an argument, and anticipating the likely consequences of different approaches.
+- **Perception** supports recognizing conversational cues, emotional reactions, shifts in manner, and signs that a particular approach is or is not working.
+
+These attributes contribute to different parts of a social interaction. Recognizing that someone is uncomfortable and knowing how to address that discomfort constructively are related but distinct capabilities.
+
+**Boundaries**
+
+Observation helps a character interpret evidence and patterns, including what they notice about another person's behavior. Diplomacy concerns how they communicate and respond to that person. Historical Knowledge may provide an understanding of a custom or institution, but does not automatically confer the ability to navigate a live social situation. Intelligence supports reasoning and planning, but does not by itself represent interpersonal skill.
+
+Diplomacy does not grant automatic access to another person's motives, secrets, or true feelings. It does not guarantee agreement, forgiveness, cooperation, or trust. It is not a universal persuasion ability: other characters retain their own interests, beliefs, loyalties, boundaries, and agency. Someone may understand a proposal perfectly and still have a legitimate reason to refuse it.
+
+**Checks**
+
+A Diplomacy check must address a specific interpersonal challenge: presenting a proposal in a way that addresses another person's concerns; finding a workable compromise between competing interests; communicating a sensitive point without unnecessarily escalating tension; choosing an appropriate approach in an unfamiliar social situation; establishing enough trust to continue a difficult conversation; or navigating a formal exchange where social expectations matter.
+
+A check should not replace the player's choice of what to say or what position to take. Not every conversation requires a Diplomacy check, and not every dialogue option marked as diplomatic should automatically be treated as one. The player's chosen approach should remain meaningful regardless of proficiency; a check may affect how effectively that approach is delivered or received, but should not routinely lock the most constructive or interesting option behind a score.
+
+Failure may produce a less favorable response, leave a disagreement unresolved, or require the player to try another approach. It should not automatically create hostility or permanently close a relationship unless that consequence is specifically justified by the situation and authored choice.
+
+**Growth**
+
+Diplomacy develops through meaningful social experience: navigating a negotiation with competing interests, learning from a disagreement or failed approach, finding a workable resolution to a difficult interpersonal problem, receiving relevant instruction, applying a learned approach in a substantially different social context, or recognizing and correcting a communication mistake.
+
+Ordinary conversation, speaking to every available character, selecting every friendly response, or repeatedly attempting the same check must not automatically award progress. Growth should represent improved social judgment and communication, not conversation volume.
+
+**Potential benefits of improvement**
+
+Greater Diplomacy may enable more effective negotiation, recognition of nuanced social approaches, better handling of unfamiliar expectations, more constructive de-escalation, and access to specialized social techniques or feats when separately justified.
+
+Improvement must not make every character easier to persuade or guarantee favorable outcomes. Relationships should remain grounded in what characters do, what they value, and what has happened between them—not in a hidden approval meter that can be raised by selecting agreeable dialogue.
+
+**Distinction from Observation**
+
+Observation helps a character understand what they have noticed about another person; Diplomacy helps them decide how to communicate and respond constructively. A character might use Observation to recognize that a witness is withholding something, then use Diplomacy to approach the subject without making the witness defensive. Neither proficiency reveals the truth automatically or guarantees cooperation.
+
+**Design safeguard**
+
+Diplomacy should improve the quality and range of social interaction, not make successful diplomacy a requirement for the best story outcomes. Blunt, unconventional, or unsuccessful conversations can still produce interesting and meaningful narrative consequences.
+
 ---
 
 ## Remaining proficiencies
 
 The following entries are pending design:
 
-1. Diplomacy
-2. Martial
-3. Guard
-4. Evasion
-5. Rebuff
+1. Martial
+2. Guard
+3. Evasion
+4. Rebuff
 
 Do not treat pending entries as fully specified merely because their names or provisional descriptions appear in other project documents.
