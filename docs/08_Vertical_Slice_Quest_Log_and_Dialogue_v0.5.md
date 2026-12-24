@@ -433,7 +433,7 @@ Type: Main
 Start: Triggered after CV-01 when the player enters the Market Ward square
 Objectives: Investigate the empty fountain; speak with the nearby authorities; meet Tamsin and Corren; report the
 Shale Vault pattern to Sera.
-Reward: TOWN_STATE = ALERT; TAMSIN_RAPPORT and CORREN_RAPPORT initialized to 0. CV-02 introductory dialogue does not modify either rapport value.
+Reward: TOWN_STATE = ALERT; initialize TAMSIN_RAPPORT and CORREN_RAPPORT to 0. The introductory CV-02 conversations establish first impressions but do not modify either value.
 The fountain emits the sound of flowing water while remaining dry. Nearby citizens remember it as
 having worked in their childhood, although Edda's maintenance records show it was never connected to
 a water source.
@@ -1157,6 +1157,60 @@ The following terms in the earlier progression table are activities or contextua
 No quest awards a character level by itself. Any actual level advancement remains governed by the
 separate metaphysical progression system.
 
+### 10.2 Relationship development and event registry
+
+This section defines the vertical-slice relationship system for Ilyra's relationships with Tamsin and Corren. `TAMSIN_RAPPORT` and `CORREN_RAPPORT` are separate integer values, each initialized to 0 and bounded from 0 to 100. They represent an evolving relationship, not a measure of obedience, approval, romance, or party loyalty.
+
+Relationship values increase through two kinds of authored event:
+
+- **Shared experience:** a meaningful story or side-quest event experienced together. These awards do not depend on choosing a flattering dialogue response.
+- **Dialogue choice:** a specific response that demonstrates recognition, trust, respect, or a meaningful moment of mutual understanding.
+
+Use only the event awards listed below. Do not increase rapport for every conversation, quest completion, joke, check success, or companion bark. A character may disagree with Ilyra and still grow closer through working together. No negative rapport awards are defined for this slice.
+
+#### Relationship event contract
+
+1. Each relationship event has a stable event ID and an authored recipient/value amount.
+2. Apply the increase once only. Persist the applied event ID so scene re-entry, quest replay, save/load, or duplicate event delivery cannot award it again.
+3. Clamp each value to 100. Do not allow values below 0.
+4. A shared-experience event awards only the characters who are explicitly present and participating at that event. A companion who is absent receives no award and no later catch-up award.
+5. A dialogue-choice event awards only the named recipient(s), and only when that exact choice is selected.
+6. Do not display raw rapport values to the player. Express relationship development through authored changes in tone, familiarity, optional follow-up dialogue, and party interactions.
+7. Rapport may support optional dialogue nuance or availability, but it must never gate recruitment, required quest progress, critical information, or the demo endpoint. Do not use a single rapport threshold as a hidden pass/fail approval test.
+8. Keep relationship values distinct from local states such as `ORIN_GUARD`, `LYSA_TRUST`, and the enum-based `SIVE_RAPPORT`. Do not convert those local or rival relationships into this companion-value system without a separate content decision.
+9. Use an explicit `increase_rapport` effect with `event_id`, `character_id`, and positive `amount`. It must be idempotent. Do not implement increases by setting a hard-coded replacement value.
+
+#### Authored event registry
+
+| Event ID | Trigger | Recipient | Increase |
+|---|---|---|---:|
+| REL-SHARED-CV03-JOINT-PLAN | CV-03 resolves to `INTERIM_PLAN = JOINT`; both companions take part in the agreed division of responsibilities. | Tamsin and Corren | +1 each |
+| REL-DIALOGUE-CV03-TAMSIN-REASSURE | After Tamsin joins, select choice 37: “I would have asked you anyway.” | Tamsin | +1 |
+| REL-DIALOGUE-CV03-CORREN-ACKNOWLEDGE | After Corren joins, select choice 40: “A witness would be useful.” | Corren | +1 |
+| REL-SHARED-CV03-PARTY-WALK | The optional three-person companion walk in scene 13.5 plays to completion. | Tamsin and Corren | +1 each |
+| REL-SHARED-BF01-FIELDWORK | Complete BF-01 with Tamsin and Corren both present as active companions during the field investigation and resolution. | Tamsin and Corren | +1 each |
+| REL-SHARED-GO01-GREY-MARKS | Complete GO-01 with Tamsin and Corren both present as active companions during the investigation and resolution. | Tamsin and Corren | +1 each |
+| REL-SHARED-GO02-WATCHTOWER | Complete GO-02 with Tamsin and Corren both present as active companions during the investigation and resolution. | Tamsin and Corren | +1 each |
+| REL-SHARED-SM01-FERRY | Complete SM-01 with Tamsin and Corren both present as active companions during the investigation and resolution. | Tamsin and Corren | +1 each |
+| REL-SHARED-SU01-PILGRIM-MEASURE | Complete SU-01 with Tamsin and Corren both present as active companions during the investigation and resolution. | Tamsin and Corren | +1 each |
+| REL-SHARED-CV04-MISSING-REGISTER | Complete CV-04 with Tamsin and Corren both present as active companions during the archive investigation and resolution. | Tamsin and Corren | +1 each |
+| REL-SHARED-HC01-FIRST-NAVE | The party reaches the First Nave and completes the shared first expedition sequence. | Tamsin and Corren | +2 each |
+| REL-DIALOGUE-HC02-JOINT-REPORT | At the demo endpoint, select choice 86: “The three of us saw the same thing. Put our accounts together.” | Tamsin and Corren | +1 each |
+
+The following exclusions are deliberate:
+
+- CV-02 introductions do not award rapport. They establish first impressions before the companions join.
+- The other CV-03 joining dialogue options do not award rapport automatically. In particular, teasing or challenging a character is not inherently a positive or negative relationship action.
+- BF-02's domestic yard scene explicitly has Ilyra enter alone while the companions remain at the lane entrance without dialogue or reactions. It awards no shared-experience rapport.
+- The optional HC-01 notebook banter is comic logistics, not by itself a relationship milestone. Do not award rapport for choosing who carries the notebook.
+- Proficiency-check success, quest rewards, and local NPC trust outcomes do not independently award companion rapport unless a relationship event above explicitly says so.
+
+The side-quest awards represent the companions sharing meaningful fieldwork and decisions, not simply receiving credit for a quest flag. The active-party/presence condition is mandatory. If a future scene is staged with Ilyra alone, it must not use one of these shared-experience awards.
+
+#### Save and implementation requirements
+
+Persist both rapport values and the set of applied relationship event IDs. Apply the value increase and record its event ID as one atomic state change. If an event is received twice, the second delivery must have no effect. Save/reload must preserve both the value and the event ledger.
+
 11. Quest recovery and failure behavior
      If the player refuses an optional quest, it remains available until the end of the demo.
      If the player fails a skill check, provide partial information or a second investigative route.
@@ -1182,6 +1236,7 @@ The demo ends after HC-02. Save the following:
    Current map and position.
    Inventory and quest items.
    Any optional clue records.
+   Tamsin and Corren relationship values and the applied relationship-event ID ledger.
    The selected final report approach.
 The closing scene should communicate that the The Sorn Vault is connected to a place that the March's
 accepted history says should not exist. It must not reveal the final sacrifice, the full nature of the Hush,
