@@ -7,7 +7,7 @@
 Region Document — Slate Uplands and
 Old Pilgrim Road
 Document ID: VM-REG-06
-Version: 0.2
+Version: 0.3
 Status: Proposed vertical-slice content
 
 1. Area purpose
