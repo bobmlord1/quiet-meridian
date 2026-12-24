@@ -1205,17 +1205,17 @@ Use only the event awards listed below. Do not increase rapport for every conver
 | Event ID | Trigger | Recipient | Increase |
 |---|---|---|---:|
 | REL-SHARED-CV03-JOINT-PLAN | CV-03 resolves to `INTERIM_PLAN = JOINT`; both companions take part in the agreed division of responsibilities. | Tamsin and Corren | +1 each |
-| REL-DIALOGUE-CV03-TAMSIN-REASSURE | After Tamsin joins, select choice 37: “I would have asked you anyway.” | Tamsin | +1 |
-| REL-DIALOGUE-CV03-CORREN-ACKNOWLEDGE | After Corren joins, select choice 40: “A witness would be useful.” | Corren | +1 |
-| REL-SHARED-CV03-PARTY-WALK | The optional three-person companion walk in scene 13.5 plays to completion. | Tamsin and Corren | +1 each |
+| REL-DIALOGUE-CV03-TAMSIN-REASSURE | After Tamsin joins, select stable choice ID `CV03_TAMSIN_JOIN_CHOICE_37_REASSURE` (numbered choice 37): “I would have asked you anyway.” | Tamsin | +1 |
+| REL-DIALOGUE-CV03-CORREN-ACKNOWLEDGE | After Corren joins, select stable choice ID `CV03_CORREN_JOIN_CHOICE_40_WITNESS` (numbered choice 40): “A witness would be useful.” | Corren | +1 |
+| REL-SHARED-CV03-PARTY-WALK | The optional three-person companion walk `SCN_CV03_PARTY_WALK` (scene 13.5) plays to completion. | Tamsin and Corren | +1 each |
 | REL-SHARED-BF01-FIELDWORK | Complete BF-01 with Tamsin and Corren both present as active companions during the field investigation and resolution. | Tamsin and Corren | +1 each |
 | REL-SHARED-GO01-GREY-MARKS | Complete GO-01 with Tamsin and Corren both present as active companions during the investigation and resolution. | Tamsin and Corren | +1 each |
 | REL-SHARED-GO02-WATCHTOWER | Complete GO-02 with Tamsin and Corren both present as active companions during the investigation and resolution. | Tamsin and Corren | +1 each |
 | REL-SHARED-SM01-FERRY | Complete SM-01 with Tamsin and Corren both present as active companions during the investigation and resolution. | Tamsin and Corren | +1 each |
 | REL-SHARED-SU01-PILGRIM-MEASURE | Complete SU-01 with Tamsin and Corren both present as active companions during the investigation and resolution. | Tamsin and Corren | +1 each |
 | REL-SHARED-CV04-MISSING-REGISTER | Complete CV-04 with Tamsin and Corren both present as active companions during the archive investigation and resolution. | Tamsin and Corren | +1 each |
-| REL-SHARED-HC01-FIRST-NAVE | The party reaches the First Nave and completes the shared first expedition sequence. | Tamsin and Corren | +2 each |
-| REL-DIALOGUE-HC02-JOINT-REPORT | At the demo endpoint, select choice 86: “The three of us saw the same thing. Put our accounts together.” | Tamsin and Corren | +1 each |
+| REL-SHARED-HC01-FIRST-NAVE | The party reaches the First Nave and completes the shared first expedition sequence (`HC01_FIRST_NAVE_REACHED`). | Tamsin and Corren | +2 each |
+| REL-DIALOGUE-HC02-JOINT-REPORT | At the demo endpoint, select stable choice ID `HC02_FINAL_REPORT_CHOICE_86_JOINT` (numbered choice 86): “The three of us saw the same thing. Put our accounts together.” | Tamsin and Corren | +1 each |
 
 The following exclusions are deliberate:
 
