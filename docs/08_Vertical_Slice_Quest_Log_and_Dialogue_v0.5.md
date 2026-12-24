@@ -82,7 +82,6 @@ specialization without being mandatory for critical progress.
  TAMSIN_RAPPORT            int/enum                   0
                                                                                 tracking
 
-                                                                                Relationship response
  CORREN_RAPPORT            int/enum                   0                         Relationship response
                                                                                 tracking
 
