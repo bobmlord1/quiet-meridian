@@ -42,6 +42,24 @@ This section is the single authority for shared attribute/proficiency checks and
 - Use the existing effective-attribute scaling rule consistently: `effectiveAttribute = baseAttribute * (1 + 0.01 * (level - 1))`. Do not apply a second level multiplier elsewhere in a general check.
 - Starting attributes and proficiencies express a character's established capabilities. They are not class locks; any character may develop any proficiency through appropriate learning.
 
+### Vertical-slice starting proficiency profiles
+
+The following are the starting values for the three protagonists at Level 1. They are deliberately modest specializations, not class restrictions. All values are within the Level 1–4 proficiency ceiling of 30. These profiles initialize when the character enters the playable roster (Ilyra at new game; Tamsin and Corren when recruited). The five non-combat proficiencies are the only values established here.
+
+| Character | Observation | Fieldcraft | Learned Arts | Historical Knowledge | Diplomacy |
+|---|---:|---:|---:|---:|---:|
+| Ilyra Dairn | 18 | 16 | 8 | 10 | 8 |
+| Tamsin Keldran | 10 | 16 | 0 | 4 | 8 |
+| Corren Aird | 12 | 4 | 6 | 16 | 18 |
+
+**Profile rationale and boundaries**
+- **Ilyra:** strongest in Observation and Fieldcraft, reflecting practiced investigation and practical Wayfinder work. Her Learned Arts and Historical Knowledge values reflect exposure and study, not mastery.
+- **Tamsin:** strongest in Fieldcraft, with useful Observation and practical social competence. Her Warden experience does not establish combat proficiency values in this non-combat pass.
+- **Corren:** strongest in Diplomacy and Historical Knowledge, supported by Observation. His Envoy training is not treated as universal expertise or automatic success in negotiation.
+- A value of 0 means no developed training in that discipline, not inability to attempt ordinary actions. No protagonist receives a free proficiency increase merely for being recruited.
+- Do not derive or initialize Martial, Guard, Evasion, or Rebuff values from these profiles. Their starting values and combat progression remain deferred with the combat phase; this document does not establish combat implementation.
+- These are the complete approved starting non-combat profiles for the vertical slice. Do not infer additional starting values, hidden aptitude modifiers, or class locks.
+
 ### General proficiency checks
 
 Resolve a general check using the attribute appropriate to the task and the relevant proficiency:
