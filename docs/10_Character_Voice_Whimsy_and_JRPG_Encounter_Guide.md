@@ -7,7 +7,7 @@
 Character Voice, Whimsy, and JRPG
 Encounter Guide
 Document ID: VM-TONE-10
-Version: 0.3
+Version: 0.4
 Status: Approved production guidance, aligned with approved creative direction
 
 
