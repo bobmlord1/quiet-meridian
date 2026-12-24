@@ -43,7 +43,7 @@ and open http://localhost:8000. Internet is only used for the Google fonts, whic
 - Hatching, outlines, canvas texture: the `post` shader in `08-look.js` and `sketch()` in `01-engine.js`.
 - Camera: sliders in the game, or the starting values in `index.html`.
 - Walk speed: search `4.2` in `10-main.js`.
-- Dialogue text: search for a line in `05-story.js`, `06-vault.js` or `09-town.js`.
+- Dialogue text: `docs/08_Vertical_Slice_Quest_Log_and_Dialogue_v0.5.md` is the canonical source. Revise dialogue there first, then synchronize runtime copies in `js/05-story.js`, `js/06-vault.js`, `js/09-town.js`, `js/09b-districts.js` and `js/09d-sorn.js` as needed. Follow `docs/14_Dialogue_Craft_and_Refinement_Protocol.md` for every new or revised passage; do not treat runtime strings as an independent writing source.
 - Building positions: the `house(...)`, `stall(...)` and `arch(...)` calls in `09-town.js`. Coordinates are x and z in metres; the Market Ward uses `Z0` (300) as its centre z.
 
 ## Map editor
