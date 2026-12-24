@@ -1555,28 +1555,6 @@ gate.
 
 
 
-14.1 Repository-wide multi-pass dialogue audit — 2026-12-24
-
-The audit covered the complete authored dialogue inventory in this Quest Log, all thirteen optional/tonal inserts in Section 13, the Regional Master voice cards, the Character Voice and Encounter Guide, the Dialogue Craft and Iterative Refinement Protocol, and runtime dialogue-bearing JavaScript files. The regional area documents were also checked for dialogue or voice guidance that could conflict with the Quest Log.
-
-**Material revisions made in this pass**
-- CV-03 meeting: converted the opening institutional position statements into a responsive exchange. Maelin's civic concern now prompts Edrin's immediate safety proposal, Sera's concern about merely displacing the disturbance, Oren's jurisdiction distinction, and a practical clarification between them. The four positions and all four player approaches remain intact.
-- BF-02 scene conclusion: replaced repeated declarations that the inhabitants are people with specific details the party has just witnessed. Ilyra notices domestic familiarity, Tamsin notices Orin's protective action and the residents' vulnerability, and Corren turns that recognition into a careful reporting decision. The scene's ethical conclusion and report branches remain unchanged.
-- HC-02 First Nave: made Ilyra's first response identify the visible details rather than explain the image abstractly. The discovery remains unresolved and the settlement is not given a confirmed explanation.
-- Chalk-mite optional scene: standardized the gentle-branch response to “A fair trade” in both the Quest Log and runtime script; the scene continues to resolve with Ilyra recovering her chalk.
-
-**Dialogue retained after review**
-The prologue exchanges, Bram and the service conversations, Tamsin/Corren introductions, the rural witness conversations, Harl/Edric/Jory/Nessa/Edda exchanges, camp meal, house special, market rumor, party walk, bell-goat, Muirneth domestic scene, bellfinch, maintenance ritual, river banter, pocket-sized promise, Sorn echo, notebook banter, and the three HC-02 report approaches were reviewed. They were retained because their voices, scene functions, clarity, and tonal scale already meet the project's standard; no synonym-only changes were made.
-
-**Repository synchronization and outstanding implementation checks**
-- This Quest Log remains the exact dialogue and branch authority. Runtime dialogue must be synchronized to it; do not let copied JavaScript strings become a second authoring source.
-- The runtime CV-03 meeting currently omits the authored Diplomacy-check option 36 and its registered CHK-CV03-INTERIM-DIP outcome. This is an implementation/content-parity defect, not permission to remove the authored branch or make it an unconditional option. Implement it through the shared check service before treating CV-03 dialogue as complete.
-- Several optional regional quest conversations are authored here but are not all present in the current playable JavaScript. Their absence is an implementation scope/completion issue; do not invent substitute dialogue or mark them complete based only on this editorial audit.
-- Existing code-only scenes were checked against their authored counterparts. Where the Quest Log already contains the scene, its wording is authoritative. Any genuinely new runtime exchange must first be added here and reviewed under docs/14.
-
-This is an editorial and source-alignment pass. It does not add quests, named characters, new flags, new mechanics, or a new explanation for the Hush, Muirneth, or the Sorn Vault.
-
-
 14. Dialogue pass notes and remaining continuity checks
    Primary dialogue edits: Vessa, Kael, Sive, Bram, Tamsin, Corren, Sera, Maelin, Edrin, Oren, Hesta,
     Pellia, Lysa, Mira, Orin, Dalen, Harl, Jory, Ansel, Nessa, and the party exchanges in the The Sorn Vault.
@@ -1619,6 +1597,28 @@ This is an editorial and source-alignment pass. It does not add quests, named ch
 <PARSED TEXT FOR PAGE: 29 / 31>
                                                                THE VEYR MARCH | REGIONAL DESIGN PACKAGE
 
+
+
+14.1 Repository-wide multi-pass dialogue audit — 2026-12-24
+
+The audit covered the complete authored dialogue inventory in this Quest Log, all thirteen optional/tonal inserts in Section 13, the Regional Master voice cards, the Character Voice and Encounter Guide, the Dialogue Craft and Iterative Refinement Protocol, and runtime dialogue-bearing JavaScript files. The regional area documents were also checked for dialogue or voice guidance that could conflict with the Quest Log.
+
+**Material revisions made in this pass**
+- CV-03 meeting: converted the opening institutional position statements into a responsive exchange. Maelin's civic concern now prompts Edrin's immediate safety proposal, Sera's concern about merely displacing the disturbance, Oren's jurisdiction distinction, and a practical clarification between them. The four positions and all four player approaches remain intact.
+- BF-02 scene conclusion: replaced repeated declarations that the inhabitants are people with specific details the party has just witnessed. Ilyra notices domestic familiarity, Tamsin notices Orin's protective action and the residents' vulnerability, and Corren turns that recognition into a careful reporting decision. The scene's ethical conclusion and report branches remain unchanged.
+- HC-02 First Nave: made Ilyra's first response identify the visible details rather than explain the image abstractly. The discovery remains unresolved and the settlement is not given a confirmed explanation.
+- Runtime copies were synchronized for the audited CV-03 meeting exchange (js/09b-districts.js), the HC-02 First Nave reaction (js/09d-sorn.js), and the chalk-mite exchange (js/06-vault.js). The chalk-mite gentle branch now reads “A fair trade” in both sources.
+
+**Dialogue retained after review**
+The prologue exchanges, Bram and the service conversations, Tamsin/Corren introductions, the rural witness conversations, Harl/Edric/Jory/Nessa/Edda exchanges, camp meal, house special, market rumor, party walk, bell-goat, Muirneth domestic scene, bellfinch, maintenance ritual, river banter, pocket-sized promise, Sorn echo, notebook banter, and the three HC-02 report approaches were reviewed. They were retained because their voices, scene functions, clarity, and tonal scale already meet the project's standard; no synonym-only changes were made.
+
+**Repository synchronization and outstanding implementation checks**
+- This Quest Log remains the exact dialogue and branch authority. Runtime dialogue must be synchronized to it; do not let copied JavaScript strings become a second authoring source.
+- The runtime CV-03 meeting currently omits the authored Diplomacy-check option 36 and its registered CHK-CV03-INTERIM-DIP outcome. This is an implementation/content-parity defect, not permission to remove the authored branch or make it an unconditional option. Implement it through the shared check service before treating CV-03 dialogue as complete.
+- Several optional regional quest conversations are authored here but are not all present in the current playable JavaScript. Their absence is an implementation scope/completion issue; do not invent substitute dialogue or mark them complete based only on this editorial audit.
+- Existing code-only scenes were checked against their authored counterparts. Where the Quest Log already contains the scene, its wording is authoritative. Any genuinely new runtime exchange must first be added here and reviewed under docs/14.
+
+This is an editorial and source-alignment pass. It does not add quests, named characters, new flags, new mechanics, or a new explanation for the Hush, Muirneth, or the Sorn Vault.
 
 
 15. Dialogue QA — v0.5 editorial standard and corrections
