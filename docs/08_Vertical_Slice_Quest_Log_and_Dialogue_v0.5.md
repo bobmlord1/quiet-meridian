@@ -720,7 +720,7 @@ Outcome: ALDERMERE_DALEN_MET = TRUE; reveals ordinary civilian stakes.
 #### Scene conclusion
 The three-note resonance begins again. Orin asks Mira to come inside. Dalen looks toward the unseen
 mill road. The light in the window remains for a moment after the house becomes indistinct.
-Ilyra: "Mira knew the stove was drawing badly. Orin knew exactly how long Dalen had been putting off
+Ilyra: "Mira was waiting for the bread to cool. Orin knew exactly how long Dalen had been putting off
 that axle. They were not repeating anything for us. They were just... at home."
 Tamsin: "Orin kept Mira behind him. They are frightened. Whatever brought them here, they can still
 be hurt."
@@ -999,7 +999,7 @@ Ilyra: "That is not a reflection. There is a road, a mill, and a light in one of
 Tamsin: "Can we get there?"
 Corren: "And if we tell the wrong people, someone will try to claim it before we know what it is."
 Player choices:
-82. "It matches the boundary pattern from the field."
+82. [Available only if BF-01 has been completed] "It matches the boundary pattern from the field."
 Ilyra: "Yes. The marks line up the same way. Whatever we are seeing, it is connected to this region."
 83. "It could be a memory."
 Tamsin: "Whose?"
