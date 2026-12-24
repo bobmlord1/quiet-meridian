@@ -327,7 +327,7 @@ Outcome: SIVE_RAPPORT = NEUTRAL.
 10. "I intend to inspect the evidence myself."
 Sive: "Good. I was worried this expedition might be dull."
 Outcome: SIVE_RAPPORT = RIVALRY.
-11. [Historical Knowledge Check] "Your last paper uses the same three-part interval as the local
+11. [Historical Knowledge Check | CHK-PRO01-SIVE-HIST] "Your last paper uses the same three-part interval as the local
     boundary marks."
 Sive: "You read my paper? Most people do not get past the title. All right. At least I know I will have
 someone to argue with."
@@ -366,7 +366,7 @@ Outcome: VAULT_PANEL_STATE = PRESERVED.
 13. [Direct] "The third recess is still holding. I'll release it."
 Kael: "Slowly, please. I would like you to come back with the same number of fingers you went in with."
 Outcome: a minor surface scar; VAULT_PANEL_STATE = SCARRED. No critical content is lost.
-14. [Learned Arts Check] "The intervals are resonating against the wall, not the panel. I can dampen
+14. [Learned Arts Check | CHK-PRO02-PANEL-ARTS] "The intervals are resonating against the wall, not the panel. I can dampen
     the response."
 Sive: "That might work. It might also ruin the instrument. Well, we will not learn by standing here. Try
 it."
@@ -456,7 +456,7 @@ means later."
                                                                       THE VEYR MARCH | REGIONAL DESIGN PACKAGE
 
 
-25. [Observation Check] "The sound began after the shadow crossed the lower rim, not when the
+25. [Observation Check | CHK-CV02-FOUNTAIN-OBS] "The sound began after the shadow crossed the lower rim, not when the
     crowd moved."
 Tamsin: "Good. That gives us something to check. Show me where you saw the shadow cross the stone."
 #### Dialogue: Corren Aird
@@ -471,7 +471,7 @@ Corren: "If it has a representative, I would be delighted to hear their explanat
 28. "I have a pattern from an ancient structure."
 Corren: "Then let us agree who keeps the original and who gets a copy. I would rather not spend our first
 meeting arguing over paperwork."
-29. [Diplomacy Check] "The town needs a joint investigation, not three competing offices."
+29. [Diplomacy Check | CHK-CV02-CORREN-DIP] "The town needs a joint investigation, not three competing offices."
 Corren: "That makes sense. I can put forward a joint proposal. It may be easier for the offices to agree if
 no one has to surrender authority."
 After both conversations, the player can speak with Sera.
@@ -528,7 +528,7 @@ Outcome: INTERIM_PLAN = CHARTER.
 Sera: "I can lend you the instruments you need and arrange for your findings to be recorded."
 Edrin: "And I can send an escort. I would prefer to see you come back with the instruments."
 Outcome: INTERIM_PLAN = EXPEDITION.
-36. [Diplomacy Check] "All three are necessary. One party investigates, one secures, and one records
+36. [Diplomacy Check | CHK-CV03-INTERIM-DIP] "All three are necessary. One party investigates, one secures, and one records
     the result."
 Maelin: "Good. Each office has a clear job, and I know who to answer to if something goes wrong. We
 will proceed on those terms."
@@ -670,7 +670,7 @@ Outcome: ALDERMERE_MIRA_MET = TRUE.
 Mira: "There are only a few houses, but the mill is just down the lane. Well, it should be. The river has
 made a mess of the road lately."
 Outcome: ALDERMERE_MIRA_MET = TRUE.
-57. [Historical Knowledge Check] "The records say Muirneth was abandoned generations ago."
+57. [Historical Knowledge Check | CHK-BF02-MIRA-HIST] "The records say Muirneth was abandoned generations ago."
 Mira: "Then the records are wrong. We are standing in our own home. We have not abandoned
 anything."
 Outcome: ALDERMERE_MIRA_MET = TRUE; reveals that Mira knows the name Muirneth but does not
@@ -685,7 +685,7 @@ Outcome: ALDERMERE_ORIN_MET = TRUE; Orin remains guarded.
 Orin: "Roads do not appear overnight. Someone built this one. Are you saying you found it, or that you
 watched it appear?"
 Outcome: ALDERMERE_ORIN_MET = TRUE; opens a follow-up question about the old boundary stones.
-60. [Diplomacy Check] "You have every reason to be cautious. Let us speak from the path, and you can
+60. [Diplomacy Check | CHK-BF02-ORIN-DIP] "You have every reason to be cautious. Let us speak from the path, and you can
     decide when we've said enough."
 Orin: "All right. Stay where you are and tell us why you came. We will decide what to do after that."
 
@@ -764,7 +764,7 @@ Harl: "Maybe. But whatever made these marks climbed higher than I can reach, and
 the same angle."
 65. "Why not erase them?"
 Harl: "Because then I would not know if they came back. I would rather watch them for a while."
-66. [Observation Check] "The cuts face the ridge, not the path."
+66. [Observation Check | CHK-GO01-MARKS-OBS] "The cuts face the ridge, not the path."
 Harl: "You are right. They point toward the ridge. Follow them if you want, but stay on the firm ground."
 Resolution choices:
    Document the marks: "I'll record the direction and spacing."
@@ -912,7 +912,7 @@ other says it came later. Both copies are in the same handwriting."
 77. "Could someone have altered it?"
 Edda: "It is possible. But the ink and paper match the rest of the register. Whoever altered it went to a
 great deal of trouble."
-78. [Historical Knowledge Check] "The boundary marks use a counting system older than the town
+78. [Historical Knowledge Check | CHK-CV04-REGISTER-HIST] "The boundary marks use a counting system older than the town
     charter."
 Edda: "Then perhaps it is not a mistake. It may be describing the land as it was before the town records
 were written."
@@ -962,7 +962,7 @@ Tamsin: "I can manage both."
 #### Puzzle sequence
 The player identifies three shallow recesses. The correct sequence is visible in the pattern copy from
 PRO-02. If the player did not preserve the panel, the pattern remains readable but one interval is less
-distinct; an Observation check or companion hint can recover it.
+distinct; an Observation check (CHK-HC01-RECESS-OBS) or companion hint can recover it.
 Wrong input causes a low tone and resets the sequence. It never triggers a permanent hazard.
 Companion responses:
    Tamsin: "The sound came from behind that wall. I checked. There is no space back there."
@@ -1232,7 +1232,7 @@ Kael: "I can manage that. We are the ones trespassing in its home."
 Player choices:
 92. [Gentle] "Leave a little chalk near the crack. It can have that instead."
 The creature drops the stolen chalk, takes the offered piece, and slips back into the crack. Ilyra: "A fair trade. I am putting that in the report."
-93. [Observation Check] "It is following the pale mineral seam. It may be feeding on the residue."
+93. [Observation Check | CHK-PRO02-CHALKMITE-OBS] "It is following the pale mineral seam. It may be feeding on the residue."
 Sive: "That is plausible. Annoyingly plausible." Gain optional field note.
 94. [Playful] "I think it has already claimed the site."
 Kael: "Then we should ask its permission before we leave."
