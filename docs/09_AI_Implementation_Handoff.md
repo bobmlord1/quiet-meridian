@@ -664,6 +664,8 @@ The slice is not accepted because every scene exists in the editor. It is accept
 - [ ] Tamsin's and Corren's introductory dialogue and choice branches are present.
 - [ ] The player can complete CV-03 without maximizing any rapport value.
 - [ ] Both companions become available after the authored convergence.
+- [ ] The authored CV-03 dialogue choices apply only their specified rapport events; other introductory or teasing choices do not change rapport.
+- [ ] The joint-plan rapport event applies only when `INTERIM_PLAN = JOINT`.
 - [ ] Town state changes to the appropriate state and persists after leaving/re-entering.
 - [ ] Ambient citizens do not have unique quest state, named identity, or persistent schedules.
 
@@ -679,6 +681,8 @@ The slice is not accepted because every scene exists in the editor. It is accept
 - [ ] SU-01 supports the authored offering/custom responses.
 - [ ] CV-04 supports its archive access outcomes.
 - [ ] Every optional quest can be skipped without blocking HC-01.
+- [ ] Each listed shared-experience side-quest event awards rapport only when both companions are present and participating.
+- [ ] BF-02's solo domestic-yard scene awards no companion rapport.
 
 ### 15.4 The Sorn Vault
 
@@ -690,6 +694,7 @@ The slice is not accepted because every scene exists in the editor. It is accept
 - [ ] Misaligned Room and First Nave transitions work and preserve state.
 - [ ] HC-02 reveals only the content authored for the demo endpoint.
 - [ ] `CHOIR_FIRST_NAVE_SEEN = TRUE` and `DEMO_COMPLETE = TRUE` are set at the correct points.
+- [ ] Reaching the First Nave applies the one-time shared-experience rapport event to both present companions.
 - [ ] The completion save can be loaded without restarting the demo.
 
 ### 15.5 Scope, tone, and data integrity
@@ -703,6 +708,10 @@ The slice is not accepted because every scene exists in the editor. It is accept
 - [ ] The The Sorn Vault remains strange and ancient, not explicit conventional sci-fi.
 - [ ] The Hush remains unexplained beyond what the source documents allow.
 - [ ] No level-up is mandatory or guaranteed.
+- [ ] All eleven authored proficiency checks resolve through the shared check service using their registered difficulty and outcomes.
+- [ ] The CV-03 prior-proposal modifier is applied once and never guarantees the joint plan.
+- [ ] Rapport values remain within 0–100, raw values are not shown to the player, and no rapport value gates recruitment or critical progress.
+- [ ] Repeating a dialogue choice, scene, quest completion event, or event delivery cannot award the same rapport increase twice.
 - [ ] The demo contains no repeatable XP/proficiency farming loop.
 
 ### 15.6 Technical reliability
@@ -713,6 +722,7 @@ The slice is not accepted because every scene exists in the editor. It is accept
 - [ ] No optional quest is silently required by the main path.
 - [ ] No one-shot scene is permanently consumed if interrupted before playback.
 - [ ] Save/load preserves quest flags, companions, puzzle states, and current location.
+- [ ] Save/load preserves both rapport values and the applied relationship-event ID ledger; interrupted or replayed scenes do not duplicate awards.
 - [ ] Re-entering an area restores the correct NPC and environmental state.
 - [ ] The game can be completed from a fresh save using a documented playthrough route.
 
@@ -1028,6 +1038,7 @@ Before a build is considered content-complete, validate:
 - Every quest objective has a completion condition.
 - No required objective depends exclusively on an optional quest or optional skill check.
 - Every one-shot scene has a persistent completion marker.
+- Every relationship event ID is unique, has a valid recipient and positive amount, and is applied idempotently through `increase_rapport`.
 - No dialogue node is unreachable unless explicitly marked as archival/unused.
 - No authored dialogue is duplicated under conflicting IDs.
 
