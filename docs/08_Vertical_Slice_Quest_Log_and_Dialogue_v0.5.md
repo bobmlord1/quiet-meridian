@@ -503,14 +503,17 @@ Reward: TOWN_STATE = INVESTIGATING; CHOIR_ACCESS_GRANTED = TRUE after the party 
 
 
 #### Meeting scene
-Maelin: "Three offices have asked to lead the investigation. I have one town to protect. I will not have
-three separate parties rushing up the ridge and putting my people in danger."
-Edrin: "Close the road and keep people out until we know what is happening. We can settle who is in
-charge after nobody is at risk."
-Oren: "The Crown is not claiming the site. It is responsible for what happens in its territory. That
-distinction matters, even if it complicates the meeting."
-Sera: "If we seal the entrance without understanding the disturbance, it may simply appear somewhere
-else. We need to learn what is causing it before we decide what to do."
+Maelin: "Three offices have asked to lead this investigation. I have one town to protect. I will not send
+three parties up the ridge."
+Edrin: "Then close the road. No one goes near it until we know what we are dealing with."
+Sera: "If we seal the entrance without understanding the disturbance, we may only move the problem
+somewhere else."
+Oren: "The Crown is responsible for what happens in its territory. That is not the same as claiming the
+site."
+Maelin: "It may look the same to anyone who sees a Crown guard at the gate."
+Oren: "Then we should be precise about what the guard is there to do."
+Edrin: "Keep people out of danger. That is the part I can answer for."
+Sera: "And someone still has to examine the pattern. We cannot secure our way to an explanation."
 Player choices:
 33. [Warden-aligned] "Secure the approach first. No more visitors until we know the danger."
 Tamsin: "Good. Put a guard on the road and keep people away from the ridge. That gives us one less
@@ -714,12 +717,12 @@ Outcome: ALDERMERE_DALEN_MET = TRUE; reveals ordinary civilian stakes.
 #### Scene conclusion
 The three-note resonance begins again. Orin asks Mira to come inside. Dalen looks toward the unseen
 mill road. The light in the window remains for a moment after the house becomes indistinct.
-Ilyra: "They were not images. They spoke to us, and to each other. Whatever brought them here, they are
-people."
-Tamsin: "We do not know how they got here. But they are frightened, and they can be hurt. We treat
-them like people. That part is not in question."
-Corren: "Once word gets out, someone will try to take control of this. We should agree on what we
-actually saw before the town starts making decisions for them."
+Ilyra: "Mira knew the stove was drawing badly. Orin knew exactly how long Dalen had been putting off
+that axle. They were not repeating anything for us. They were just... at home."
+Tamsin: "Orin kept Mira behind him. They are frightened. Whatever brought them here, they can still
+be hurt."
+Corren: "Then we should agree on what we tell the town. The facts first; no one gets to fill in the rest for
+them."
 After the three conversations, the party discusses whom to inform. The player chooses one report route:
    Tell Maelin first: "There are people in the manifestation. They are not an image, and they may be
     vulnerable."
@@ -989,7 +992,7 @@ Completion: CHOIR_FIRST_NAVE_SEEN = TRUE; DEMO_COMPLETE = TRUE.
 At the First Nave, the party hears three low notes. The shallow central depression reflects a settlement
 beneath a different sky. The image includes a mill wheel, a road, and a lit window.
 #### Dialogue at the First Nave
-Ilyra: "That is not this room reflected back at us. It is somewhere else."
+Ilyra: "That is not a reflection. There is a road, a mill, and a light in one of the windows."
 Tamsin: "Can we get there?"
 Corren: "And if we tell the wrong people, someone will try to claim it before we know what it is."
 Player choices:
@@ -1548,6 +1551,29 @@ gate.
    Character affection should emerge through shared history, practical help, and teasing; do not force
     instant friendship.
    Keep scene lengths short. Most optional inserts should take 20–60 seconds to read or play.
+
+
+
+14.1 Repository-wide multi-pass dialogue audit — 2026-12-24
+
+The audit covered the complete authored dialogue inventory in this Quest Log, all thirteen optional/tonal inserts in Section 13, the Regional Master voice cards, the Character Voice and Encounter Guide, the Dialogue Craft and Iterative Refinement Protocol, and runtime dialogue-bearing JavaScript files. The regional area documents were also checked for dialogue or voice guidance that could conflict with the Quest Log.
+
+**Material revisions made in this pass**
+- CV-03 meeting: converted the opening institutional position statements into a responsive exchange. Maelin's civic concern now prompts Edrin's immediate safety proposal, Sera's concern about merely displacing the disturbance, Oren's jurisdiction distinction, and a practical clarification between them. The four positions and all four player approaches remain intact.
+- BF-02 scene conclusion: replaced repeated declarations that the inhabitants are people with specific details the party has just witnessed. Ilyra notices domestic familiarity, Tamsin notices Orin's protective action and the residents' vulnerability, and Corren turns that recognition into a careful reporting decision. The scene's ethical conclusion and report branches remain unchanged.
+- HC-02 First Nave: made Ilyra's first response identify the visible details rather than explain the image abstractly. The discovery remains unresolved and the settlement is not given a confirmed explanation.
+- Chalk-mite optional scene: standardized the gentle-branch response to “A fair trade” in both the Quest Log and runtime script; the scene continues to resolve with Ilyra recovering her chalk.
+
+**Dialogue retained after review**
+The prologue exchanges, Bram and the service conversations, Tamsin/Corren introductions, the rural witness conversations, Harl/Edric/Jory/Nessa/Edda exchanges, camp meal, house special, market rumor, party walk, bell-goat, Muirneth domestic scene, bellfinch, maintenance ritual, river banter, pocket-sized promise, Sorn echo, notebook banter, and the three HC-02 report approaches were reviewed. They were retained because their voices, scene functions, clarity, and tonal scale already meet the project's standard; no synonym-only changes were made.
+
+**Repository synchronization and outstanding implementation checks**
+- This Quest Log remains the exact dialogue and branch authority. Runtime dialogue must be synchronized to it; do not let copied JavaScript strings become a second authoring source.
+- The runtime CV-03 meeting currently omits the authored Diplomacy-check option 36 and its registered CHK-CV03-INTERIM-DIP outcome. This is an implementation/content-parity defect, not permission to remove the authored branch or make it an unconditional option. Implement it through the shared check service before treating CV-03 dialogue as complete.
+- Several optional regional quest conversations are authored here but are not all present in the current playable JavaScript. Their absence is an implementation scope/completion issue; do not invent substitute dialogue or mark them complete based only on this editorial audit.
+- Existing code-only scenes were checked against their authored counterparts. Where the Quest Log already contains the scene, its wording is authoritative. Any genuinely new runtime exchange must first be added here and reviewed under docs/14.
+
+This is an editorial and source-alignment pass. It does not add quests, named characters, new flags, new mechanics, or a new explanation for the Hush, Muirneth, or the Sorn Vault.
 
 
 14. Dialogue pass notes and remaining continuity checks
