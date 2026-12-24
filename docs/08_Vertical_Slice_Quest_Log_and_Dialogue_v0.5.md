@@ -1572,6 +1572,36 @@ relationship change, item, or required clue. The player may leave without inspec
 
 
 
+13.16 Runtime narration and environmental interaction text
+
+The following exact player-facing narration and interaction text currently appears in runtime scripts. It is included here so it remains part of the authored content source rather than code-only prose.
+
+**PRO-01 — Supply case**
+Trigger: Inspect the supply case during expedition preparation.
+Interaction text: “You pack the field supplies.”
+
+**PRO-02 — Wall marks and floor niche**
+After Ilyra studies the wall marks, the interaction feedback reads: “You count one, two and three marks.”
+When the floor plate opens the east-wall niche, the feedback reads: “The floor clicks. A niche opens in the east wall.” The niche reveals the third stone piece required for the existing puzzle objective.
+
+**HC-01 — Resonant Gallery**
+Recess interaction prompt: “Three shallow recesses are set into the wall. Touch them in order.”
+After the correct sequence is entered, the party may inspect the recesses again; Ilyra says: “The recesses are lit. The way north is open.”
+Optional record fragment in the longer gallery: “A shallow tablet records a row of marks: three gaps, a pause, then three again. It echoes the pattern copy.” This is optional corroborating evidence, not a required puzzle key.
+
+**Sorn Ridge approach**
+View narration: “The ridge rises above the plateau. A narrow cleft cuts into the stone, and the wind coming out of it carries a faint, low note.”
+If access has not been granted, follow-up narration: “The approach is closed off with a barricade.”
+
+**HC-02 — Closing report**
+After the report choice, the closing narration is the same for all routes:
+- “The accepted histories of the March say that no settlement ever stood where the stone showed one.”
+- “On the table, the pattern copy shows the same three marks in a row. Somewhere beyond the records, a mill wheel turns and a window stays lit.”
+End card: “The first expedition is complete. This is the end of the vertical slice. Thank you for playing.”
+
+These passages are presentation text, not additional dialogue choices, checks, relationship events, or quest gates. Preserve the unresolved nature of the First Nave image.
+
+
 14. Dialogue pass notes and remaining continuity checks
    Primary dialogue edits: Vessa, Kael, Sive, Bram, Tamsin, Corren, Sera, Maelin, Edrin, Oren, Hesta,
     Pellia, Lysa, Mira, Orin, Dalen, Harl, Jory, Ansel, Nessa, and the party exchanges in the The Sorn Vault.
