@@ -53,7 +53,7 @@ Gameplay: choice of risk versus discovery. Neither route is mandatory for comple
 D. Misaligned Room
 A rectangular room whose far wall appears farther away when approached. The effect is subtle and
 visual; do not implement impossible geometry that confuses navigation.
-Gameplay: observation puzzle with an optional Learned Arts interpretation.
+Gameplay: a visual observation puzzle with an optional Learned Arts-flavored interpretation. Both approaches are ordinary dialogue choices, not proficiency checks or growth events; see the exact exchange in docs/08.
 
 E. First Nave
 A large circular chamber with a shallow central depression. It produces three low tones when the party
