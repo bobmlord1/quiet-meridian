@@ -1073,9 +1073,8 @@ constitutes sufficient practice. Repeating the same trivial action must not gran
                              historical documents          Historical Knowledge / Observation (research activity, not a separate proficiency)
 
                              Applying pattern
-                                                           Observation (Learned Arts only if distinct magical-principle interaction is authored)   First-layer record and
-    HC-01                    knowledge under
-                                                           Observation; Learned Arts only for a distinct magical-principle interaction        possible feat eligibility
+                                                           Observation                   First-layer record and
+    HC-01                    knowledge under                                              possible feat eligibility
                              pressure
 
                              Coordinating expertise                                     Narrative relationship
@@ -1120,7 +1119,7 @@ The relevant attribute is determined by the task, not permanently assigned to th
 | CHK-PRO02-CHALKMITE-OBS | PRO-02 optional chalk-mite vignette — Observation | Perception | Play the authored response and award the optional field note. | Do not award the field note. The creature still retreats and Kael retrieves the chalk; CHALK_MITE_OBSERVED is set after any branch. |
 | CHK-HC01-RECESS-OBS | HC-01, reconstruct the less-distinct interval when the panel was SCARRED — Observation | Intelligence | Recover the interval and allow the player to enter the correct recess sequence. | Offer the authored companion hint or allow safe experimentation. Wrong input only resets the sequence; no permanent hazard or critical-path block. |
 
-The bell-goat response in BF-01 currently carries an [Observation Check] label, but it has no capability-dependent outcome: Lysa's reply directly undercuts the proposed inference, and the player can independently choose to repair the latch. Treat this as an ordinary observational dialogue choice, not a proficiency check. Remove the check metadata from that option; do not evaluate it or award proficiency growth for selecting it.
+The bell-goat response in BF-01 was previously marked as an Observation Check, but it has no capability-dependent outcome: Lysa's reply directly undercuts the proposed inference, and the player can independently choose to repair the latch. Treat this as an ordinary observational dialogue choice, not a proficiency check. Remove the check metadata from that option; do not evaluate it or award proficiency growth for selecting it.
 
 #### Proficiency-to-content coverage
 
