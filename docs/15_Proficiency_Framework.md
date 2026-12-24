@@ -242,15 +242,68 @@ Observation helps a character understand what they have noticed about another pe
 
 Diplomacy should improve the quality and range of social interaction, not make successful diplomacy a requirement for the best story outcomes. Blunt, unconventional, or unsuccessful conversations can still produce interesting and meaningful narrative consequences.
 
+
+### Martial
+
+**Definition**
+
+Martial is the learned proficiency in offensive combat technique: the practical ability to use weapons, unarmed techniques, and trained fighting methods effectively against an opponent. It represents combat skill developed through instruction, practice, experience, and the ability to apply technique under pressure.
+
+It includes executing attacks with control and purpose; choosing and applying appropriate offensive techniques; managing reach, timing, and striking distance; exploiting openings; maintaining offensive pressure; and adapting familiar techniques to an opponent's behavior or the immediate demands of a fight.
+
+Martial measures learned offensive competence, not raw physical power, general athleticism, aggression, or a character's willingness to fight.
+
+**Attribute relationship**
+
+- **Strength** supports attacks that depend on force, leverage, or the ability to drive through resistance.
+- **Agility** supports speed, coordination, precision, and attacks that depend on controlled movement or timing.
+- **Intelligence** may support the deliberate application of a technique when its execution depends on understanding a tactical or mechanical principle.
+- **Perception** may support attacks that depend on reading an opponent's movement or recognizing an opening.
+
+The relevant attribute depends on the technique and the situation. Martial is not permanently tied to one attribute, and a character's physical capacity does not substitute for learned technique.
+
+**Boundaries**
+
+Martial concerns offensive technique. Guard concerns defending against incoming attacks through trained defensive action; Evasion concerns avoiding or escaping attacks through movement; Rebuff concerns disrupting, turning aside, or countering an opponent's action. These proficiencies may interact during a fight, but they represent distinct combat capabilities and must not be treated as interchangeable forms of general combat skill.
+
+Strength and Agility describe underlying physical capacities, not the learned ability to fight effectively. Observation may help a character recognize an opponent's pattern or opening, but Martial represents the ability to exploit an opening through offensive technique. Tactical judgment may inform a combat decision, but Martial does not by itself represent broad command, party leadership, or knowledge of every opponent.
+
+Martial does not grant proficiency with every weapon, fighting tradition, or specialized technique automatically. A character's access to particular actions remains subject to the techniques, equipment, training, and other prerequisites established by the game. Nor does high Martial guarantee that an attack will hit, overcome an opponent's defense, or succeed regardless of circumstances.
+
+**Checks and combat application**
+
+Martial should be evaluated when the system needs to determine the effectiveness of a character's learned offensive technique. Its contribution may concern the execution, control, or effectiveness of an attack, or whether the character can apply a known offensive technique in the circumstances.
+
+A Martial check or combat calculation must have a defined relationship to the action being performed. It must not become a generic check for every action taken during combat, and it must not replace the distinct defensive roles of Guard, Evasion, or Rebuff.
+
+The proficiency represents the character's capability, not an automatic victory. Opponent defenses, positioning, equipment, physical attributes, conditions, and the specific action remain relevant according to the combat system. A character should not be granted an unfamiliar technique merely because their Martial proficiency is high.
+
+Outside combat, Martial should not be used as a catch-all for physical intimidation, athletic challenges, or practical tasks that do not involve offensive fighting technique.
+
+**Growth**
+
+Martial develops through meaningful combat learning and practice: applying offensive techniques against varied opponents, learning from a difficult encounter, receiving instruction, refining a technique, adapting a familiar method to a new fighting situation, or demonstrating improved control and judgment under pressure.
+
+Simply initiating attacks, defeating weak opponents repeatedly, or accumulating kills must not automatically award progress. Repetition without meaningful learning is not sufficient. Growth should represent increased offensive competence, not reward combat volume or encourage unnecessary encounters.
+
+**Potential benefits of improvement**
+
+Greater Martial may improve the control, consistency, and effectiveness with which a character applies known offensive techniques. It may support more demanding or specialized techniques, better exploitation of openings, and eligibility for offensive feats when their separate prerequisites are met.
+
+Improvement should not erase the importance of attributes, equipment, positioning, opponent behavior, or player decisions. It should not make every weapon or technique equally familiar to a character, and it must not collapse the distinctions between the four combat proficiencies.
+
+**Design safeguard**
+
+Martial is one part of a character's combat capability, not a complete measure of how dangerous they are. The combat system should preserve meaningful differences between characters who attack effectively, withstand attacks, avoid them, or disrupt an opponent's actions. A character can be highly capable in one of these areas without being equally capable in the others.
+
 ---
 
 ## Remaining proficiencies
 
 The following entries are pending design:
 
-1. Martial
-2. Guard
-3. Evasion
-4. Rebuff
+1. Guard
+2. Evasion
+3. Rebuff
 
 Do not treat pending entries as fully specified merely because their names or provisional descriptions appear in other project documents.
