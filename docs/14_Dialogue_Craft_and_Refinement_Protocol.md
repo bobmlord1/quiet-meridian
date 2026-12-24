@@ -1,12 +1,12 @@
 # Dialogue Craft and Iterative Refinement Protocol
 
 **Document ID:** VM-DIALOGUE-14  
-**Version:** 1.0  
-**Status:** Production guidance; supplements VM-TONE-10 and the Regional Master.
+**Version:** 1.1  
+**Status:** Mandatory production standard for all authored and implemented dialogue; supplements VM-TONE-10 and the Regional Master.
 
 ## 1. Purpose and authority
 
-This protocol turns the project's character-voice and tonal goals into a repeatable writing and quality-control process. It applies to every piece of AI-assisted or assistant-generated dialogue drafted, revised, or rewritten for The Quiet Meridian: main-story scenes, side quests, ambient exchanges, party banter, NPC conversations, dialogue choices, barks, and incidental lines.
+This protocol turns the project's character-voice and tonal goals into a repeatable writing and quality-control process. It applies to every piece of dialogue in The Quiet Meridian, whether newly drafted, inherited from an earlier version, revised in a document, copied into runtime code, or presented as player-facing text: main-story scenes, side quests, ambient exchanges, party banter, NPC conversations, dialogue choices, barks, journal narration, environmental text, and incidental lines. Existing dialogue is not grandfathered out of review. A repository-wide audit must cover both the authored source documents and every runtime copy or code-only exchange.
 
 VM-TONE-10 remains the tonal and character-voice reference. The Regional Master, quest documents, approved character histories, and system specifications remain authoritative for canon, scene context, quest logic, flags, checks, and outcomes. This protocol improves expression; it does not authorize new canon, mechanics, character traits, or plot facts.
 
@@ -171,6 +171,76 @@ Dialogue is ready to present as polished only when:
 9. The mandatory refinement loop has been repeated until no material opportunity for better alignment remains.
 
 When in doubt, prefer a specific, human, situation-responsive line over a clever, comprehensive, or conspicuously literary one.
+
+
+## 8. Repository-wide authority, synchronization, and enforcement
+
+This protocol is not optional advice for prose polish. It is the required editorial standard for all new and existing dialogue and for every runtime implementation of that dialogue.
+
+### 8.1 Source-of-truth hierarchy
+
+Use the following division of authority:
+
+1. **Project Owner approvals and the Regional Master** govern canon, character identity, approved histories, knowledge, roster, and continuity.
+2. **The Vertical Slice Quest Log and Dialogue Script (docs/08)** is the exact source of truth for authored dialogue, player choices, scene order, gates, flags, check IDs, branch outcomes, journal text, and one-shot scene triggers.
+3. **The Character Voice, Whimsy, and JRPG Encounter Guide (docs/10)** governs tonal direction, acting, encounter rhythm, and the intended balance of warmth, whimsy, mystery, and emotional sincerity.
+4. **This protocol (docs/14)** governs how dialogue is drafted, audited, revised, accepted, and synchronized.
+5. **The AI Implementation Handoff (docs/09)** governs implementation, runtime parity, and acceptance testing.
+
+A lower-level source may not silently override a higher-level source. Runtime JavaScript strings are implementation copies, not an independent writing authority. If a scene exists only in code, add its approved dialogue and trigger to the Quest Log before treating it as production content. If code and Quest Log differ, log the discrepancy; do not choose whichever wording is easier to implement.
+
+### 8.2 Repository audit scope
+
+A repository-wide dialogue audit must inventory and inspect:
+
+- Every authored dialogue passage, choice, scene insert, bark, journal narration, and environmental text in the Quest Log.
+- Shared character voice cards, approved personal histories, and tonal/encounter guidance.
+- Every area document that contains dialogue, dialogue-like text, or scene-specific voice instructions.
+- Every runtime file containing speaker labels, player-facing strings, choice labels, scene narration, or dialogue branch text.
+- Every implementation handoff rule that controls dialogue source data, branching, flags, checks, persistence, and presentation.
+
+Art assets, map geometry, rendering code, and unrelated systems are not dialogue content and should not be modified during a dialogue audit unless a specific presentation defect directly changes the meaning or delivery of a line.
+
+### 8.3 Required treatment of existing dialogue
+
+For an existing repository audit, apply all seven passes in Section 5 to every scene and exchange. Review short inserts and ambient exchanges as complete units; review long scenes in context and then as a whole. The audit must:
+
+- Identify the scene's actual objective, obstacle, stakes, relationship, and purpose.
+- Check what each speaker knows at that exact point in the story.
+- Check every player option and its response, including options that do not alter state.
+- Check how the exchange affects pacing before and after it, not just whether individual lines are attractive.
+- Check for repeated jokes, metaphors, emotional declarations, exposition, and repeated character beats across the entire slice.
+- Preserve strong dialogue. Do not rewrite a passage simply to prove that a pass occurred or to impose a uniform literary style.
+- Record material issues, changes, accepted passages, and unresolved implementation discrepancies in the owning document.
+
+### 8.4 Runtime dialogue parity
+
+- The Quest Log is the canonical wording and branch specification. Runtime dialogue must match it in meaning, speaker, choice availability, order, and outcome. Cosmetic punctuation or line-break differences are acceptable only when they do not change delivery or meaning.
+- Stable scene IDs, choice IDs, check IDs, and one-shot flags must remain stable once referenced by implementation or save data. Do not rename them as part of prose polish without a migration plan.
+- Never convert a check-tagged option into an unconditional success. A tagged option must call the registered check and resolve through the owning system specification.
+- Do not remove an option, response, or authored fallback merely because its mechanic is not yet implemented. Record the gap and keep it out of the playable build until its behavior is correctly implemented.
+- Do not create a code-only line, choice, scene, or relationship beat. Add it to the Quest Log, run the seven-pass review, then implement it.
+- When a dialogue passage is revised, update every runtime copy and relevant test/acceptance reference in the same content task. Verify the final source and runtime text after the edit.
+- If a full authored scene is not implemented yet, report it as missing content. Do not imply that an editorial audit means the scene is playable or complete.
+
+### 8.5 Choice and consequence integrity
+
+Player choices are not required to produce a major branching story, but each option must express a distinct plausible approach when the scene offers multiple approaches. Do not create fake choice variety by paraphrasing the same intent. Equally, do not force every choice to grant rapport, unlock content, or alter a flag. A plain conversational response can be valid if it changes tone, reveals the protagonist's stance, or simply lets the player ask a reasonable question.
+
+Where a choice has a mechanical or narrative effect, that effect must be explicit in the Quest Log and implemented exactly once. Relationship values, proficiency checks, local trust states, quest flags, and one-shot scene flags are separate systems; never infer an effect from tone alone. Do not add hidden approval tests or retroactively assign consequences to an existing option during a prose pass.
+
+### 8.6 Required audit record
+
+For a repository-wide audit, record:
+
+- Files and dialogue-bearing runtime systems inspected.
+- Scenes/passages materially revised and the reason for each revision.
+- Strong passages intentionally retained after review.
+- Source/runtime wording or branch discrepancies discovered.
+- Missing scenes or unimplemented branches that remain implementation defects.
+- Exact files updated and post-edit verification performed.
+
+A dialogue audit is complete only when the editorial review is complete and all known parity defects are either corrected or explicitly logged as unresolved. It must never be reported as a complete implementation merely because the prose has passed review.
 
 ## 7. Reference vocabulary
 
