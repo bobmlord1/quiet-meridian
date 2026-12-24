@@ -296,14 +296,66 @@ Improvement should not erase the importance of attributes, equipment, positionin
 
 Martial is one part of a character's combat capability, not a complete measure of how dangerous they are. The combat system should preserve meaningful differences between characters who attack effectively, withstand attacks, avoid them, or disrupt an opponent's actions. A character can be highly capable in one of these areas without being equally capable in the others.
 
+
+### Guard
+
+**Definition**
+
+Guard is the learned proficiency in active defense: the ability to protect oneself or another from an incoming attack by using trained defensive technique, sound positioning, and controlled use of a weapon, shield, or other appropriate means. It represents the skill of meeting or containing an attack rather than simply enduring its effects.
+
+It includes maintaining a defensible stance; positioning a weapon, shield, or body to protect a vulnerable area; absorbing or managing the force of an attack through technique; protecting an ally when circumstances and equipment permit; and recovering a stable defensive position after contact.
+
+Guard is not simply toughness or the ability to survive injury. It is the learned ability to defend deliberately and effectively.
+
+**Attribute relationship**
+
+- **Strength** supports holding a defensive position, managing force, and resisting an opponent's pressure through leverage.
+- **Agility** supports timely positioning, coordination, and precise defensive movement.
+- **Endurance** may support maintaining defensive effort over a prolonged exchange.
+- **Perception** may support recognizing the immediate direction or nature of an incoming attack.
+- **Intelligence** may support applying a learned defensive method when timing or technique depends on understanding an opponent's action.
+
+The relevant attribute depends on the defensive action and its demands. Guard is not permanently tied to one attribute.
+
+**Boundaries**
+
+Guard concerns actively defending against an attack. Evasion concerns avoiding or escaping an attack through movement rather than meeting it. Rebuff concerns disrupting or countering an opponent's action. Martial concerns offensive technique. These proficiencies can work together in combat, but they must retain distinct purposes.
+
+Endurance represents the capacity to sustain effort and withstand physical strain; it does not by itself represent the skill to block or manage an attack. Strength may help a character hold a shield or resist force, but raw strength does not replace defensive training. Fieldcraft concerns practical movement and hazards in the environment, not defending against hostile combat actions.
+
+Guard does not guarantee that an attack can be stopped. The character's equipment, position, timing, physical capacity, the nature of the incoming attack, and the opponent's capabilities remain relevant. A character cannot defend with equipment or techniques they do not possess or know how to use.
+
+**Checks and combat application**
+
+Guard should contribute when a character deliberately meets, blocks, braces against, or otherwise contains an incoming attack using a defensive method. Its role must be distinct from calculations for avoiding an attack or disrupting the opponent before the attack resolves.
+
+A Guard check or combat calculation must reflect the defensive action actually available to the character. It should not be applied as a generic defense value to every threat or environmental hazard. Nor should a successful Guard result imply that the character can protect an ally, block an area-wide effect, or stop an overwhelming attack unless the action, equipment, and circumstances support that outcome.
+
+The combat system should make the distinction between reducing or containing an attack and avoiding it legible to the player. Guard should not automatically negate all damage or make defensive play consequence-free.
+
+**Growth**
+
+Guard develops through meaningful defensive experience: learning to manage different kinds of attacks, improving a defensive technique through instruction, recognizing and correcting a defensive mistake, protecting an ally when circumstances demand it, or applying a familiar method against a substantially different opponent or attack.
+
+Repeatedly allowing weak attacks to be blocked, holding a defensive action without meaningful pressure, or grinding against harmless opponents must not automatically award progress. Growth should reflect improved defensive judgment and technique, not simply the number of attacks received.
+
+**Potential benefits of improvement**
+
+Greater Guard may improve the consistency and effectiveness of known defensive methods, allow more demanding attacks to be managed, improve the character's ability to maintain a defensive position, and support specialized defensive techniques or feats when separately justified.
+
+Improvement must not make a character impervious to attacks or erase the value of equipment, attributes, positioning, timing, and player decisions. A highly skilled defender can still be outmatched, surprised, poorly positioned, or forced to choose which threat to address.
+
+**Design safeguard**
+
+Guard should represent deliberate defense, not passive durability. The combat system must preserve a meaningful distinction between a character who can take a great deal of punishment and one who knows how to prevent or manage an incoming attack.
+
 ---
 
 ## Remaining proficiencies
 
 The following entries are pending design:
 
-1. Guard
-2. Evasion
-3. Rebuff
+1. Evasion
+2. Rebuff
 
 Do not treat pending entries as fully specified merely because their names or provisional descriptions appear in other project documents.
