@@ -415,7 +415,8 @@ The established rules are:
 - Difficulty tiers are Routine 25, Standard 40, Demanding 55, and Exceptional 70.
 - Proficiency ceilings are 30 / 45 / 60 / 75 / 90 / 100 across the established level bands. Level raises the ceiling but does not automatically raise a proficiency.
 - Proficiency growth is awarded only by explicit, one-time learning events (+1, +2, or +3 according to their authored significance). Repeated use and check success alone do not award growth.
-- The current Quest Log integration audit identifies learning opportunities but does not yet assign event-specific numeric proficiency awards. Do not infer awards from those opportunities; wait for explicit learning-event IDs and amounts. Use test fixtures only while building the progression service.
+- The five non-combat starting proficiency values for Ilyra, Tamsin, and Corren are defined in `docs/15_Proficiency_Framework.md`. Initialize Ilyra at new game and initialize Tamsin/Corren when recruited; do not infer additional values or initialize combat proficiencies in this phase.
+- The Quest Log Section 10.1 contains the complete explicit non-combat learning-event registry, with stable IDs, precise triggers, recipients/proficiencies, and numeric awards. Implement only those events. Do not infer growth from a check success, quest completion, journal entry, item reward, or relationship event.
 - Feats are discrete authored capabilities with explicit prerequisites and acquisition events; no general feat tree is part of the demo.
 - NPCs follow the same underlying rules when their capabilities matter to play.
 
@@ -710,6 +711,10 @@ The slice is not accepted because every scene exists in the editor. It is accept
 - [ ] The Hush remains unexplained beyond what the source documents allow.
 - [ ] No level-up is mandatory or guaranteed.
 - [ ] All eleven authored proficiency checks resolve through the shared check service using their registered difficulty and outcomes.
+- [ ] Ilyra, Tamsin, and Corren initialize the exact five non-combat proficiency values in `docs/15_Proficiency_Framework.md`; Tamsin and Corren initialize on recruitment, and no unapproved combat values are inferred.
+- [ ] Every learning event in Quest Log Section 10.1 awards only at its authored trigger, uses the registered proficiency and amount, and is applied at most once.
+- [ ] Learning-event IDs and proficiency values survive save/load; repeating an event, quest, scene, or check cannot duplicate growth.
+- [ ] Failed checks award no growth unless the specific learning-event trigger explicitly includes the attempt and feedback (currently only GROW-PRO02-LEARNED-ARTS-RESONANCE).
 - [ ] The CV-03 prior-proposal modifier is applied once and never guarantees the joint plan.
 - [ ] Rapport values remain within 0–100, raw values are not shown to the player, and no rapport value gates recruitment or critical progress.
 - [ ] Repeating a dialogue choice, scene, quest completion event, or event delivery cannot award the same rapport increase twice.
@@ -1384,6 +1389,10 @@ Where tooling permits, automate:
 - Every area transition points to a valid destination and entry.
 - Every referenced asset exists or is explicitly marked as a placeholder.
 - Save serialization/deserialization preserves the required state fields.
+- Every starting non-combat proficiency value is initialized from the profile in `docs/15_Proficiency_Framework.md` and is within the current level ceiling.
+- Every learning-event ID in Quest Log Section 10.1 is unique, references a defined proficiency, uses an allowed +1/+2/+3 award, and triggers only from its authored learning condition.
+- The applied learning-event ID ledger and proficiency values persist atomically across save/load; replaying or duplicating an event cannot award growth twice.
+- No combat proficiency values or combat-growth events are initialized by this non-combat implementation phase.
 
 ### 30.3 Required manual playthroughs
 
