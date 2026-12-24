@@ -96,6 +96,56 @@ Greater Fieldcraft may enable better assessment of difficult terrain and environ
 
 Fieldcraft must not become a mandatory exploration tax. Players should not need a high score to experience ordinary environmental interaction or complete the main route.
 
+
+### Learned Arts
+
+**Definition**
+
+Learned Arts represents the learned ability to understand and work with structured magical practices. It covers knowledge of magical principles, traditions, techniques, and the practical application of that knowledge. It is the proficiency of someone who has studied, practiced, or otherwise learned how particular forms of magic work.
+
+It includes understanding the principles behind established magical practices, recognizing the structure or purpose of a magical working, applying known magical techniques, adapting familiar techniques to unfamiliar circumstances, identifying limitations and possible consequences, and understanding how different magical traditions approach similar phenomena.
+
+Learned Arts is not simply a measure of how much magic a character possesses. It represents what they have learned to understand and do with magical practices.
+
+**Attribute relationship**
+
+- **Intelligence** supports understanding magical principles, reasoning through complex workings, and adapting techniques.
+- **Perception** supports recognizing subtle magical structures, patterns, and changes.
+- **Agility** supports executing techniques that require precise physical movements or coordination.
+- **Endurance** supports sustaining demanding magical practices when prolonged exertion is involved.
+
+The relevant attribute depends on the task. Understanding a magical mechanism and carefully executing a technique are not necessarily the same kind of check.
+
+**Boundaries**
+
+Observation interprets evidence and patterns; Learned Arts provides the specialized knowledge needed to interpret magical principles. Historical Knowledge establishes historical context for magical traditions, artifacts, and records; Learned Arts concerns understanding and applying the practices themselves. Fieldcraft handles practical environmental knowledge, even when the environment contains unusual phenomena.
+
+Learned Arts does not automatically grant magical power, unlimited access to spells, or the ability to perform every magical tradition. It does not replace the need for appropriate tools, knowledge, training, or other prerequisites established by the game.
+
+A character might recognize that an object behaves unusually through Observation, understand the magical principle responsible through Learned Arts, and discover the object's historical origin through Historical Knowledge.
+
+The game must not imply that every extraordinary event is magical simply because Learned Arts exists. Some strange happenings may have mundane, misunderstood, or deliberately ambiguous explanations.
+
+**Checks**
+
+A Learned Arts check must answer a specialized magical question: what kind of magical principle or practice is involved; how a working functions; what might happen if it is disturbed or altered; whether a known technique can be applied; what limitations or risks should be considered; or whether the character recognizes an opportunity to interact with the phenomenon safely.
+
+A check must not automatically resolve a magical puzzle or grant the character a technique they have never learned. Understanding a magical phenomenon and being capable of manipulating it must remain distinct.
+
+Failure must not hide essential information or make the main progression impossible. It may leave the character uncertain about the underlying principle, prevent a more sophisticated interaction, or require experimentation, assistance, or another approach.
+
+**Growth**
+
+Learned Arts develops through meaningful study and application: studying a magical principle or technique, receiving meaningful instruction, applying an established technique in a new situation, experimenting and learning from the result, comparing different magical practices and recognizing underlying relationships, or applying previously learned magical knowledge in a new way.
+
+Simply encountering magic, witnessing a spell, or repeatedly attempting an unfamiliar technique must not automatically award progress. Growth should reflect increased understanding or practical competence, not merely exposure.
+
+**Potential benefits of improvement**
+
+Greater Learned Arts may enable more sophisticated interpretations of magical phenomena, recognition of subtle structures or interactions, greater ability to adapt established techniques, more reliable or efficient execution of known practices, better understanding of magical limitations and risks, and eligibility for specialized techniques or feats when separately justified.
+
+Improvement should broaden what a character can understand and accomplish without turning Learned Arts into a universal key for every strange occurrence. A high proficiency does not mean the character automatically knows every magical tradition or can solve every magical problem. Mystery must remain possible even for knowledgeable characters.
+
 ---
 
 ## Remaining proficiencies
