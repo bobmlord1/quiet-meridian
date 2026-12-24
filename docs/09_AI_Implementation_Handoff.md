@@ -107,8 +107,9 @@ The regional package contains the following documents. Use the Markdown source f
 | `05_Southern_Meadows` | River, ferry, wetlands, Jory and related optional content |
 | `06_Slate_Uplands_and_Old_Pilgrim_Road` | Route to Sorn Ridge, shrine custom, quarry and pilgrim-road content |
 | `07_Hollow_Choir_Layer_One` | First dungeon layer, spatial structure, puzzle/encounter requirements, endpoint room |
-| `08_Vertical_Slice_Quest_Log_and_Dialogue` | **Authority for quest graph, exact dialogue, choices, gates, flags, branch outcomes, journal text, one-shot scenes, and recovery behavior** |
-| `10_Character_Voice_Whimsy_and_JRPG_Encounter_Guide` | **Authority for tonal calibration, character acting, encounter rhythm, and whimsical inserts** |
+| `08_Vertical_Slice_Quest_Log_and_Dialogue` | **Exact source of truth for quest graph, dialogue, choices, gates, flags, branch outcomes, journal text, one-shot scenes, and recovery behavior** |
+| `10_Character_Voice_Whimsy_and_JRPG_Encounter_Guide` | **Approved authority for tonal calibration, character acting, encounter rhythm, and whimsical inserts** |
+| `14_Dialogue_Craft_and_Refinement_Protocol` | **Mandatory standard for all new and existing dialogue: seven-pass review, repository-wide audit, source/runtime parity, and acceptance** |
 | `09_AI_Implementation_Handoff` | This implementation contract; governs implementation workflow and acceptance |
 
 ### 4.1 Conflict handling
@@ -116,11 +117,12 @@ The regional package contains the following documents. Use the Markdown source f
 Use this authority order for implementation details:
 
 1. Explicitly approved Project Owner decisions in the conversation or a later approval register.
-2. Regional Master and NPC Registry for shared scope, roster, and continuity constraints.
+2. Regional Master and NPC Registry for shared scope, roster, approved histories, and continuity constraints.
 3. Quest Log and Dialogue Script for all quest states, exact dialogue, choices, outcomes, and flags.
-4. Character Voice and Encounter Guide for tone and the optional JRPG encounter inserts.
-5. Individual area documents for local map layout and area-specific content.
-6. This handoff for implementation workflow, sequencing, and acceptance tests.
+4. Character Voice and Encounter Guide for approved tone, acting, and optional encounter inserts.
+5. Dialogue Craft and Iterative Refinement Protocol for the mandatory editorial process and runtime parity rules.
+6. Individual area documents for local map layout and area-specific content.
+7. This handoff for implementation workflow, sequencing, and acceptance tests.
 
 If an individual area description disagrees with an exact quest line, flag, or quest condition in the Quest Log, the Quest Log wins for implementation. If two authoritative documents conflict in a way that affects story meaning, do not silently choose: add an entry to the implementation issue log and request owner direction. Never "resolve" a conflict by deleting content without recording it.
 
@@ -132,7 +134,7 @@ Maintain these records in the development repository:
 - `CONTENT_ISSUES.md`: document conflicts, missing dialogue, unresolved content, and proposed owner questions.
 - `TEST_RESULTS.md`: acceptance-test results for the current build.
 
-Do not create parallel or conflicting copies of quest dialogue inside code. Reference stable content IDs from the Quest Log or create a single machine-readable data source derived from it.
+Do not create parallel or conflicting copies of quest dialogue inside code. Reference stable content IDs from the Quest Log or create a single machine-readable data source derived from it. Every runtime copy must follow docs/14 and match docs/08 in wording, speaker, option availability/order, triggers, and outcomes. Any code-only dialogue must first be added to docs/08 and pass the seven-pass review. Treat the Quest Log as the writing source, not the runtime string as an alternate source.
 
 ## 5. Target experience and player journey
 
@@ -705,6 +707,10 @@ The slice is not accepted because every scene exists in the editor. It is accept
 - [ ] Ambient citizens and generic creatures do not add to the named roster.
 - [ ] No new quest ID exists outside the approved quest list.
 - [ ] All player-facing dialogue matches the Quest Log and tonal inserts.
+- [ ] All new and existing authored/runtime dialogue has passed the seven-pass process in docs/14; substantial scenes have a concise review record.
+- [ ] Runtime dialogue matches docs/08 in speaker, wording, option availability/order, triggers, check IDs, flags, and outcomes; no unregistered code-only scene or line is treated as canonical.
+- [ ] All known source/runtime parity defects are corrected or listed as open implementation issues; editorial review is not reported as playable completion.
+- [ ] CV-03 includes the authored Diplomacy-check option 36 and resolves CHK-CV03-INTERIM-DIP through the shared check service; it must not be replaced by unconditional success.
 - [ ] Optional banter is skippable and contains no critical-only clue.
 - [ ] Serious scenes are not undercut by unrelated jokes.
 - [ ] The The Sorn Vault remains strange and ancient, not explicit conventional sci-fi.
@@ -761,7 +767,7 @@ The following are intentionally deferred. Implementers must not mistake their ab
 | Global level advancement formula/probability | Deferred; not required for the demo | Do not implement or invent a level-up trigger |
 | Effective attribute scaling for checks | Defined in `docs/15_Proficiency_Framework.md` | Use the shared formula; do not add a second scaling pass |
 | Proficiency ceilings, check formula, and growth awards | Defined in `docs/15_Proficiency_Framework.md` | Implement the central model and authored learning events |
-| Starting proficiency profiles and slice learning-event registry | Not yet authored | Do not invent starting values or award growth automatically; use isolated test fixtures until the content registry is approved |
+| Starting proficiency profiles and slice learning-event registry | Established in docs/15 and docs/08 Sections 10.1/10.2 | Implement the exact starting non-combat profiles and the 17 registered one-time learning events; do not infer additional awards or combat values |
 | General feat tree | Out of demo scope; individual feat rules remain content-authored | Implement only explicitly authored and approved feats |
 | Final map dimensions and movement speed | Open | Use compact, readable layouts and report values |
 | Final art bible and sprite specification | Open | Use consistent placeholders |
@@ -1381,6 +1387,10 @@ Where tooling permits, automate:
 - No undeclared quest IDs exist.
 - Exactly 23 named character IDs are registered for the slice.
 - Dialogue links resolve and no required node is unreachable.
+- All runtime dialogue scene/choice IDs resolve to the Quest Log source or an approved content-data entry derived from it.
+- No runtime dialogue choice tagged with a proficiency check bypasses the shared check service or plays a success response unconditionally.
+- A source-to-runtime dialogue parity check or documented manual comparison confirms that implemented speaker lines, choice labels, branch order, and outcomes match docs/08.
+- All code-only dialogue is either migrated into docs/08 or explicitly logged as a temporary non-production placeholder.
 - All flag references resolve and enum values are valid.
 - Quest completion conditions are satisfiable.
 - No main-path objective is gated behind optional content.
