@@ -152,12 +152,11 @@ Improvement should broaden what a character can understand and accomplish withou
 
 The following entries are pending design:
 
-1. Learned Arts
-2. Historical Knowledge
-3. Diplomacy
-4. Martial
-5. Guard
-6. Evasion
-7. Rebuff
+1. Historical Knowledge
+2. Diplomacy
+3. Martial
+4. Guard
+5. Evasion
+6. Rebuff
 
 Do not treat pending entries as fully specified merely because their names or provisional descriptions appear in other project documents.
