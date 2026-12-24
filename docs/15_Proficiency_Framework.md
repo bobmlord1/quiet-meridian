@@ -1,6 +1,6 @@
 # Proficiency Framework
 
-**Status:** All nine proficiency definitions complete; shared non-combat check and proficiency-growth rules established; authoritative source of truth for proficiency meaning and boundaries.
+**Status:** All nine proficiency definitions complete; shared non-combat check and proficiency-growth rules and protagonist starting non-combat profiles established; authoritative source of truth for proficiency meaning and boundaries.
 
 ## Purpose and authority
 
