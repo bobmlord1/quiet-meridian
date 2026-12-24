@@ -401,12 +401,60 @@ Improvement must not make a character untouchable or eliminate the importance of
 
 Evasion should be an active defensive choice with meaningful spatial and tactical consequences, not a passive chance to ignore attacks. The combat system should preserve a clear distinction between avoiding an attack, meeting it with a defense, and disrupting it before it can be completed.
 
+
+### Rebuff
+
+**Definition**
+
+Rebuff is the learned proficiency in disrupting, deflecting, or countering an opponent's action through timely and purposeful intervention. It represents the ability to recognize an opponent's commitment and interfere with the action before it can be completed, using a trained response, controlled contact, or a tactical interruption.
+
+It includes deflecting an opponent's weapon or limb away from its intended path; interrupting a committed attack; breaking an opponent's rhythm or control; creating an opening by disrupting an action; and applying trained countering methods when an opponent exposes an opportunity.
+
+Rebuff is not simply aggression, reflex speed, or the ability to overpower an opponent. It is the learned ability to interfere with an opponent's action at the right moment and in an effective way.
+
+**Attribute relationship**
+
+- **Perception** supports recognizing an opponent's commitment, identifying the moment an action can be disrupted, and reading immediate changes in movement.
+- **Agility** supports the timing, coordination, and precision needed to intervene effectively.
+- **Strength** supports physical techniques that require leverage, force, or the ability to displace an opponent's weapon or body.
+- **Intelligence** may support recognizing a tactical pattern or selecting an appropriate counter to a familiar action.
+
+The relevant attribute depends on the technique and situation. Rebuff is not permanently tied to one attribute; the same proficiency may involve different physical or tactical demands depending on how the character disrupts an opponent.
+
+**Boundaries**
+
+Rebuff concerns disrupting or countering an opponent's action before it is completed. Guard concerns meeting or containing an incoming attack through active defense. Evasion concerns avoiding an attack through movement. Martial concerns executing offensive techniques. These proficiencies can interact, but Rebuff must retain its specific role as an intervention against an opponent's action.
+
+Observation may help a character recognize a pattern or opening, but Rebuff represents the trained ability to act on that opportunity. Agility and Perception contribute underlying capacities, but do not independently provide the learned timing and technique. Rebuff is not a general interruption proficiency for conversations, environmental events, or non-combat activities.
+
+Rebuff does not guarantee that every action can be interrupted. The opponent's action, timing, relative capability, distance, equipment, and circumstances determine whether an intervention is possible. An action that is already complete, too powerful to displace, outside the character's reach, or otherwise not meaningfully interruptible cannot be countered merely because the character has high Rebuff.
+
+**Checks and combat application**
+
+Rebuff should contribute when a character attempts to interfere with an opponent's action through a trained counter, deflection, interruption, or other deliberate disruption. Its use must be tied to an identifiable opportunity and an action that can plausibly be disrupted.
+
+A Rebuff check or combat calculation must remain distinct from defending against an attack that is already resolving. If the character meets an incoming attack as it arrives, that is generally Guard; if they move clear of it, that is Evasion. If they act to disrupt the opponent's committed action before it completes, that is Rebuff. The precise classification should follow the action's intended function, not simply the animation or weapon used.
+
+A successful Rebuff should have an authored and mechanically clear consequence, such as disrupting the action, changing its timing, creating a temporary opening, or forcing the opponent to recover, as appropriate to the combat rules. It should not automatically grant a free attack, stun every opponent, or cancel actions that the system has not defined as interruptible.
+
+**Growth**
+
+Rebuff develops through meaningful experience in disrupting opponents: recognizing and exploiting a genuine opening, learning from a mistimed or ineffective counter, receiving instruction in a countering technique, adapting a response to a different kind of attack, or successfully applying a learned method under unfamiliar pressure.
+
+Repeatedly attempting to interrupt harmless or predictable actions, farming weak opponents, or triggering the same counter without meaningful learning must not automatically award progress. Growth should represent improved timing, judgment, and execution rather than the number of interruptions attempted.
+
+**Potential benefits of improvement**
+
+Greater Rebuff may improve the reliability and effectiveness of known disruption techniques, allow a character to respond to more demanding or varied openings, and support specialized countering or interruption techniques and feats when separately justified.
+
+Improvement must not make every opponent interruptible or turn Rebuff into a universal answer to combat threats. Opponent capability, action commitment, timing, range, equipment, and the player's decision to attempt an intervention must remain meaningful.
+
+**Design safeguard**
+
+Rebuff should create opportunities by disrupting an opponent's action, not replace Guard or Evasion as a general defensive statistic. Its distinctive value is the ability to change what an opponent is able to do in the moment. The combat system should make that opportunity, its risk, and its consequence understandable to the player.
+
 ---
 
 ## Remaining proficiencies
 
-The following entries are pending design:
-
-1. Rebuff
-
-Do not treat pending entries as fully specified merely because their names or provisional descriptions appear in other project documents.
+All nine proficiencies now have working definitions. The next design phase is the vertical-slice integration audit: map every existing proficiency label, check, branch, learning opportunity, and outcome to these definitions before finalizing numerical progression or implementation requirements.
