@@ -145,10 +145,15 @@ function startMeeting(){
       ['Try not to negotiate with the walls.',[['Corren','If they do, I hope they have a better grasp of procedure than the last three offices I met with.']],{}],
       ['A witness would be useful.',[['Corren','Then I will keep a careful record. I will try to leave out anything you say about the walls.']],{}]],
     ()=>{S.joined=1;S.invest=1;S.access=1;joinParty();commit();toast('Tamsin and Corren join you');close()})));
-  seq([['Maelin','Three offices have asked to lead the investigation. I have one town to protect. I will not have three separate parties rushing up the ridge and putting my people in danger.'],
-    ['Edrin','Close the road and keep people out until we know what is happening. We can settle who is in charge after nobody is at risk.'],
-    ['Oren','The Crown is not claiming the site. It is responsible for what happens in its territory. That distinction matters, even if it complicates the meeting.']],
-  ()=>pick2('Sera','If we seal the entrance without understanding the disturbance, it may simply appear somewhere else. We need to learn what is causing it before we decide what to do.',[
+  seq([['Maelin','Three offices have asked to lead this investigation. I have one town to protect. I will not send three parties up the ridge.'],
+    ['Edrin','Then close the road. No one goes near it until we know what we are dealing with.'],
+    ['Sera','If we seal the entrance without understanding the disturbance, we may only move the problem somewhere else.'],
+    ['Oren','The Crown is responsible for what happens in its territory. That is not the same as claiming the site.'],
+    ['Maelin','It may look the same to anyone who sees a Crown guard at the gate.'],
+    ['Oren','Then we should be precise about what the guard is there to do.'],
+    ['Edrin','Keep people out of danger. That is the part I can answer for.'],
+    ['Sera','And someone still has to examine the pattern. We cannot secure our way to an explanation.']],
+  ()=>pick2('Sera','How should we proceed?',[
     ['[Warden-aligned] Secure the approach first. No more visitors until we know the danger.',[['Tamsin','Good. Put a guard on the road and keep people away from the ridge. That gives us one less danger to worry about.'],['Corren','A sensible first step. We will still need an agreement about what happens after that.']],{plan:'SECURE'}],
     ['[Envoy-aligned] The town needs one accountable agreement between the offices.',[['Corren','Clear duties, agreed in writing. That is a plan people can be held to.'],['Tamsin','A signed agreement will not stop anyone walking into danger. Someone still has to guard the road.']],{plan:'CHARTER'}],
     ['[Wayfinder-aligned] We need a controlled expedition and a record of what we find.',[['Sera','I can lend you the instruments you need and arrange for your findings to be recorded.'],['Edrin','And I can send an escort. I would prefer to see you come back with the instruments.']],{plan:'EXPEDITION'}]],
