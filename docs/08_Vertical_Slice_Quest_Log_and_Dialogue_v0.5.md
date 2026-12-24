@@ -1103,6 +1103,26 @@ The dialogue option may remain selectable regardless of current capability; sele
 
 The relevant attribute is determined by the task, not permanently assigned to the proficiency. Attribute pairings below are design intent for this slice, not final numerical formulas.
 
+#### Check difficulty assignments
+
+Use the difficulty targets defined in `docs/15_Proficiency_Framework.md`. These assignments are part of the authored check data, not values to be inferred by the implementation.
+
+| Check ID | Difficulty | Target rating |
+|---|---|---:|
+| CHK-PRO01-SIVE-HIST | Standard | 40 |
+| CHK-PRO02-PANEL-ARTS | Demanding | 55 |
+| CHK-CV02-FOUNTAIN-OBS | Standard | 40 |
+| CHK-CV02-CORREN-DIP | Standard | 40 |
+| CHK-CV03-INTERIM-DIP | Demanding | 55 |
+| CHK-BF02-MIRA-HIST | Standard | 40 |
+| CHK-BF02-ORIN-DIP | Standard | 40 |
+| CHK-GO01-MARKS-OBS | Standard | 40 |
+| CHK-CV04-REGISTER-HIST | Demanding | 55 |
+| CHK-PRO02-CHALKMITE-OBS | Standard | 40 |
+| CHK-HC01-RECESS-OBS | Demanding | 55 |
+
+For `CHK-CV03-INTERIM-DIP`, `CORREN_JOINT_PROPOSAL_PREPARED = TRUE` supplies one minor favorable context modifier (+5). It is applied once and is not an automatic success. No other check receives an implicit modifier; any future modifier must be authored explicitly.
+
 #### Existing check registry
 
 | Check ID | Existing location and proficiency | Relevant attribute | Success outcome | Failure outcome / recovery |
