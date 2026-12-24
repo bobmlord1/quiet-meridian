@@ -349,13 +349,64 @@ Improvement must not make a character impervious to attacks or erase the value o
 
 Guard should represent deliberate defense, not passive durability. The combat system must preserve a meaningful distinction between a character who can take a great deal of punishment and one who knows how to prevent or manage an incoming attack.
 
+
+### Evasion
+
+**Definition**
+
+Evasion is the learned proficiency in avoiding or escaping hostile attacks through movement, timing, and spatial awareness. It represents the ability to recognize an immediate threat and move in a way that prevents the attack from connecting or reduces the chance of being caught by it.
+
+It includes moving clear of an incoming strike; using footwork, balance, and timing to avoid an attack; changing position to make an opponent's aim or approach ineffective; recovering from a dodge without losing control; and escaping immediate danger when movement offers a viable response.
+
+Evasion is not simply speed, agility, or the ability to move quickly. It is the learned ability to move defensively and deliberately under threat.
+
+**Attribute relationship**
+
+- **Agility** supports speed, coordination, balance, and precise movement needed to avoid an attack.
+- **Perception** supports recognizing an incoming threat, reading movement, and judging when and where to move.
+- **Intelligence** may support anticipating an attack when the character can interpret a familiar pattern or tactical setup.
+- **Endurance** may support repeated or sustained evasive movement when a prolonged exchange places physical demands on the character.
+
+The relevant attribute depends on the action and circumstances. Agility will often be important, but Evasion is not permanently tied to it.
+
+**Boundaries**
+
+Evasion concerns avoiding or escaping an attack through movement. Guard concerns meeting or containing an attack through active defense. Rebuff concerns disrupting or countering an opponent's action. Martial concerns offensive technique. These proficiencies may interact, but they must not become interchangeable measures of general combat competence.
+
+Agility represents underlying physical coordination and movement capacity; it does not by itself represent trained defensive timing or judgment. Fieldcraft concerns navigating terrain and environmental obstacles, not avoiding hostile attacks. Observation may help interpret an opponent's patterns, but Evasion represents the ability to act on an immediate threat through defensive movement.
+
+Evasion does not guarantee that a character can avoid every attack. Available space, terrain, movement restrictions, attack coverage, timing, physical condition, and the opponent's capabilities remain relevant. An attack that covers an area, limits escape routes, or catches a character without room to move may not be avoidable through ordinary evasive action.
+
+**Checks and combat application**
+
+Evasion should contribute when a character attempts to avoid an incoming attack through movement, footwork, timing, or a change of position. Its role must remain distinct from blocking or containing the attack with Guard, and from disrupting the opponent's action with Rebuff.
+
+An Evasion check or combat calculation must reflect whether movement is a plausible response to the particular threat. It should not be used as a universal defense against every attack, hazard, restraint, or environmental effect. Nor should a successful Evasion result imply that the character can move through impassable terrain, evade an attack with unavoidable coverage, or escape a position with no viable route.
+
+When an evasive action succeeds, its consequences should follow the combat rules and the actual movement performed. Avoiding an attack may change position or expose the character to a different threat; it should not automatically grant an offensive advantage unless a separate rule or technique provides one.
+
+**Growth**
+
+Evasion develops through meaningful defensive movement and learning: responding to varied attacks, improving footwork or timing through instruction, learning from a failed dodge, adapting movement to a different opponent or environment, and applying evasive technique while managing space and other immediate threats.
+
+Repeatedly dodging harmless attacks, moving without pressure, or grinding against predictable weak opponents must not automatically award progress. Growth should reflect better timing, judgment, and control under threat rather than movement volume.
+
+**Potential benefits of improvement**
+
+Greater Evasion may improve the consistency and effectiveness of defensive movement, help a character respond to more demanding or varied attacks, and support specialized movement techniques or feats when separately justified.
+
+Improvement must not make a character untouchable or eliminate the importance of available space, positioning, physical capacity, equipment, attack coverage, and player decisions. A skilled evasive fighter can still be cornered, surprised, exhausted, or confronted with an attack that cannot reasonably be avoided.
+
+**Design safeguard**
+
+Evasion should be an active defensive choice with meaningful spatial and tactical consequences, not a passive chance to ignore attacks. The combat system should preserve a clear distinction between avoiding an attack, meeting it with a defense, and disrupting it before it can be completed.
+
 ---
 
 ## Remaining proficiencies
 
 The following entries are pending design:
 
-1. Evasion
-2. Rebuff
+1. Rebuff
 
 Do not treat pending entries as fully specified merely because their names or provisional descriptions appear in other project documents.
