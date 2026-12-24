@@ -40,7 +40,7 @@ function panel(){
  say('The panel','Three low tones sound. Fine lines appear across its surface.',[
   ['[Careful] No one touches the panel yet. I want to copy the pattern before we do anything else.',pick('PRESERVED',[])],
   ['[Direct] The third recess is still holding. I’ll release it.',pick('SCARRED',[['Kael','Slowly, please. I would like you to come back with the same number of fingers you went in with.']])],
-  ['[Learned Arts] The intervals are resonating against the wall, not the panel. I can dampen the response.',pick('PRESERVED',[['Sive','That might work. It might also ruin the instrument. Well, we will not learn by standing here. Try it.']],1)]]);
+  ['[Learned Arts] The intervals are resonating against the wall, not the panel. I can dampen the response.',pick('PRESERVED',[['Sive','That might work. It might also damage the panel. But we will not learn by standing here. Try it.']],1)]]);
 }
 function report(){
  const early=S.panel=='PRESERVED'&&!S.researchNote?[['Vessa','Good. Copy it before anyone tries to move the pieces again. We can work out what it means once we have a record.']]:[];
