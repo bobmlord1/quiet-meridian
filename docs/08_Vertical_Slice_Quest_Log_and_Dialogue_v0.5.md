@@ -1176,7 +1176,7 @@ The following are the complete one-time non-combat proficiency-growth awards for
 
 | Learning event ID | Trigger and learning evidence | Proficiency | Award |
 |---|---|---|---:|
-| GROW-PRO01-FIELDCRAFT-PREPARATION | Ilyra applies Vessa's field-kit instructions to prepare for the expedition and completes the pre-entry field-read/preparation task. | Fieldcraft | +1 |
+| GROW-PRO01-FIELDCRAFT-PREPARATION | After Vessa explains the field kit, Ilyra inspects the supplies and identifies the intended use of the brush, hand-lamp, and field paper. Speaking with Kael instead of inspecting the supplies does not trigger this event. | Fieldcraft | +1 |
 | GROW-PRO02-LEARNED-ARTS-RESONANCE | Ilyra selects the Learned Arts approach to the panel resonance and completes the attempt, receiving its authored result/feedback. Award on either success or failure because the attempt and feedback are the learning event; do not award for the other panel approaches. | Learned Arts | +1 |
 | GROW-BF01-OBSERVATION-SOIL | Ilyra examines the field evidence and connects the observed soil/season details to the anomalous growth. | Observation | +1 |
 | GROW-BF01-FIELDCRAFT-ASSESSMENT | Ilyra uses the soil, season, and field conditions to make a practical assessment of the site. | Fieldcraft | +1 |
