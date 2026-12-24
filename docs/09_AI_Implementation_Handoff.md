@@ -709,6 +709,7 @@ The slice is not accepted because every scene exists in the editor. It is accept
 - [ ] All player-facing dialogue matches the Quest Log and tonal inserts.
 - [ ] All new and existing authored/runtime dialogue has passed the seven-pass process in docs/14; substantial scenes have a concise review record.
 - [ ] Runtime dialogue matches docs/08 in speaker, wording, option availability/order, triggers, check IDs, flags, and outcomes; no unregistered code-only scene or line is treated as canonical.
+- [ ] Bracketed authoring metadata is never shown as player-facing choice text; check-tagged choices call the shared check service and never resolve as unconditional success.
 - [ ] All known source/runtime parity defects are corrected or listed as open implementation issues; editorial review is not reported as playable completion.
 - [ ] CV-03 includes the authored Diplomacy-check option 36 and resolves CHK-CV03-INTERIM-DIP through the shared check service; it must not be replaced by unconditional success.
 - [ ] Optional banter is skippable and contains no critical-only clue.
@@ -762,6 +763,7 @@ The following are intentionally deferred. Implementers must not mistake their ab
 
 | Dependency | Current status | Temporary handling |
 |---|---|---|
+| Dialogue runtime parity and check execution | Partially implemented; docs/08 is canonical, but several authored optional scenes are not present in runtime code and multiple check-tagged choices are missing or do not call the shared check service | Reconcile runtime dialogue to docs/08, implement every registered check and fallback, hide authoring metadata from player-facing UI, and follow docs/14 for all revisions |
 | Engine and repository architecture | Use existing approved project architecture | Audit before implementation; do not replace core architecture without approval |
 | Combat encounters and implementation | Deferred for this phase; `docs/11_Combat_System_Specification.md` remains a reference document only | Do not add encounters, combat checks, combat growth awards, or revise combat rules in this phase |
 | Global level advancement formula/probability | Deferred; not required for the demo | Do not implement or invent a level-up trigger |
