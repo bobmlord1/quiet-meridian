@@ -84,6 +84,8 @@ specialization without being mandatory for critical progress.
 
                                                                                 Relationship response
  CORREN_RAPPORT            int/enum                   0
+
+ CORREN_JOINT_PROPOSAL_PREPARED bool                   false                     Prior Diplomacy check support for CV-03
                                                                                 tracking
 
  PARTY_TAMSIN_JOINED       bool                       false                     Companion availability
@@ -1056,30 +1058,101 @@ constitutes sufficient practice. Repeating the same trivial action must not gran
 
                              Inspecting a structure and    Observation /                Optional investigation
     GO-02
-                             testing a hypothesis          Engineering-like craft       record
+                             testing a hypothesis          Fieldcraft (practical structural assessment)       record
 
                              Reading current, rope
     SM-01                    tension, and witness          Fieldcraft / Observation     Practical route access
                              accounts
 
-                             Understanding custom          Cultural Knowledge /
+                             Understanding custom          Historical Knowledge /
     SU-01                                                                               Local tradition record
                              without dismissing it         Diplomacy
 
                              Comparing conflicting         Historical Knowledge /
     CV-04                                                                               Archive clue
-                             historical documents          Research
+                             historical documents          Historical Knowledge (research activity, not a separate proficiency)
 
                              Applying pattern
                                                            Learned Arts /               First-layer record and
     HC-01                    knowledge under
-                                                           Observation / Tactics        possible feat eligibility
+                                                           Observation; Learned Arts only for a distinct magical-principle interaction        possible feat eligibility
                              pressure
 
                              Coordinating expertise                                     Narrative relationship
-    HC-02                                                  Leadership / Party Tactics
+    HC-02                                                  No proficiency value (authored party coordination / relationship outcome)
                              under uncertainty                                          outcome
 
+
+
+
+### 10.1 Proficiency integration audit
+
+This section maps the existing vertical-slice content to the nine-proficiency framework. It does not add new quests, mandatory progression gates, or numerical progression rules.
+
+#### Check implementation contract
+
+A bracketed proficiency-check label in this document is authoring metadata, not a completed mechanic and not player-facing text. Each listed check must be implemented as an evaluated check, not as an unconditional dialogue option.
+
+When the player selects a check-tagged option, the game must:
+1. Evaluate the character's relevant proficiency and the contextually appropriate attribute.
+2. Apply any authored contextual modifier or prerequisite evidence.
+3. Resolve to the specific success or failure outcome listed below.
+4. Record any stated quest, journal, or relationship consequence.
+5. Preserve the non-blocking alternate route. A failed optional check must not remove critical information, stop a quest, or prevent access to the demo endpoint.
+
+The dialogue option may remain selectable regardless of current capability; selecting it must still invoke the check. The bracketed label must not itself be treated as the check, and the success response must not play automatically. Thresholds and formulas remain centralized in the unified progression model and must not be hard-coded into dialogue or map scripts.
+
+The relevant attribute is determined by the task, not permanently assigned to the proficiency. Attribute pairings below are design intent for this slice, not final numerical formulas.
+
+#### Existing check registry
+
+| Check ID | Existing location and proficiency | Relevant attribute | Success outcome | Failure outcome / recovery |
+|---|---|---|---|---|
+| CHK-PRO01-SIVE-HIST | PRO-01, Sive's paper and boundary-mark comparison — Historical Knowledge | Intelligence | Play the authored recognition response; set SIVE_RAPPORT = RESPECT. | The character cannot substantiate the comparison. Do not set RESPECT; continue with the ordinary Sive responses. The player can still complete PRO-01 and PRO-02. |
+| CHK-PRO02-PANEL-ARTS | PRO-02, dampening the panel's resonance — Learned Arts | Intelligence; Perception may be relevant if the action is framed as sensing the intervals | VAULT_PANEL_STATE = PRESERVED; award the optional research note. | The character cannot safely dampen the response. Set VAULT_PANEL_STATE = SCARRED; do not award the research note. The pattern remains recoverable and no critical content is lost. |
+| CHK-CV02-FOUNTAIN-OBS | CV-02, identify the shadow/rim timing — Observation | Perception | Play the authored response and record the optional observation in the journal: the sound followed the shadow crossing the lower rim. Do not state that this proves a cause. | No additional correlation is recorded. The fountain investigation and CV-02 continue through the ordinary dialogue. |
+| CHK-CV02-CORREN-DIP | CV-02, propose a joint investigation to Corren — Diplomacy | Intelligence; Perception may support reading the institutional concerns | Corren agrees to prepare or support a joint proposal. Set CORREN_JOINT_PROPOSAL_PREPARED = TRUE; this provides contextual support to the later CV-03 joint-plan check but does not guarantee success. | Corren explains that the offices have competing responsibilities and does not prepare the proposal. Do not set the flag. The CV-03 meeting and all four authored approaches remain available. |
+| CHK-CV03-INTERIM-DIP | CV-03, propose a shared division of responsibilities — Diplomacy | Intelligence | Set INTERIM_PLAN = JOINT and play the authored success response. If CORREN_JOINT_PROPOSAL_PREPARED is true, apply it as contextual support to this check. | The offices do not accept the full shared arrangement. Resolve to the already-authored supervised expedition using INTERIM_PLAN = EXPEDITION. The player still gains access to the Old Pilgrim Road and the demo's main route. |
+| CHK-BF02-MIRA-HIST | BF-02, compare Muirneth's recorded abandonment with Mira's account — Historical Knowledge | Intelligence | Play the authored response. Record that Mira recognizes the name Muirneth but disputes the historical record's account of abandonment. | The character cannot place the record in context. Mira's ordinary responses remain available; the player still meets Mira and can continue the encounter. |
+| CHK-BF02-ORIN-DIP | BF-02, acknowledge Orin's caution and set conversational boundaries — Diplomacy | Perception; Intelligence may support framing the proposal | Set ORIN_GUARD = LOWERED for this local scene and play the authored success response. | ORIN_GUARD remains GUARDED. Orin continues the conversation from the path; Dalen's conversation and the scene conclusion remain accessible. |
+| CHK-GO01-MARKS-OBS | GO-01, identify the direction of the tree cuts — Observation | Perception | Play the authored response and add the ridge direction to the optional route note. | The direction is not inferred. The player can still inspect the marked trees, follow Harl's guidance, and complete GO-01. |
+| CHK-CV04-REGISTER-HIST | CV-04, identify the older counting system — Historical Knowledge | Intelligence | Play the authored interpretation. Preserve all three archive-resolution choices. | The character cannot identify the system's period. The conflicting dates and the page itself remain available; copying, restricting, or sharing the record remains possible. |
+| CHK-PRO02-CHALKMITE-OBS | PRO-02 optional chalk-mite vignette — Observation | Perception | Play the authored response and award the optional field note. | Do not award the field note. The creature still retreats and Kael retrieves the chalk; CHALK_MITE_OBSERVED is set after any branch. |
+| CHK-HC01-RECESS-OBS | HC-01, reconstruct the less-distinct interval when the panel was SCARRED — Observation | Intelligence | Recover the interval and allow the player to enter the correct recess sequence. | Offer the authored companion hint or allow safe experimentation. Wrong input only resets the sequence; no permanent hazard or critical-path block. |
+
+The bell-goat response in BF-01 currently carries an [Observation Check] label, but it has no capability-dependent outcome: Lysa's reply directly undercuts the proposed inference, and the player can independently choose to repair the latch. Treat this as an ordinary observational dialogue choice, not a proficiency check. Remove the check metadata from that option; do not evaluate it or award proficiency growth for selecting it.
+
+#### Proficiency-to-content coverage
+
+| Proficiency | Existing slice applications and learning evidence | Current status |
+|---|---|---|
+| Observation | PRO-02 pattern reading; CV-02 fountain timing; BF-01 crop and marker inspection; GO-01 marks; GO-02 bell/structure inspection; SM-01 ferry, current, rope, and footprint evidence; CV-04 comparison of conflicting records; HC-01 recess pattern. | Several explicit checks and multiple authored investigation opportunities. Growth is tied to meaningful interpretation, not every inspection. |
+| Fieldcraft | PRO-01 field preparation and site conditions; BF-01 soil, season, and practical fieldwork; GO-01 route and terrain; GO-02 safe structural inspection; SM-01 current, rope tension, crossing conditions, and practical route assessment. | Authored practical applications exist, but the current slice has no explicit Fieldcraft check. Do not invent a check solely to make the proficiency appear. |
+| Learned Arts | PRO-02 attempt to dampen the panel's resonance. | One explicit check. HC-01's pattern sequence is not automatically a Learned Arts check; use Learned Arts there only if a distinct magical-principle interaction is authored. |
+| Historical Knowledge | PRO-01 Sive's paper comparison; BF-02 Muirneth records; SU-01 local custom and its history; CV-04 conflicting historical documents. | Explicit checks and contextual applications. Do not turn every lore conversation into a check. |
+| Diplomacy | CV-02 institutional proposal to Corren; CV-03 division of responsibilities; BF-02 conversation with Orin; SU-01 respectful engagement with local custom. | Three explicit checks and one contextual application. Success changes the quality or local outcome of an interaction, not access to the main story. |
+| Martial | No current non-combat quest application. | No current check or growth event. Reserved for authored combat encounters. |
+| Guard | No current non-combat quest application. | No current check or growth event. Reserved for authored combat encounters. |
+| Evasion | No current non-combat quest application. | No current check or growth event. Reserved for authored combat encounters. |
+| Rebuff | No current non-combat quest application. | No current check or growth event. Reserved for authored combat encounters. |
+
+#### Reconciliation of contextual labels
+
+The following terms in the earlier progression table are activities or contextual descriptions, not additional proficiency values:
+
+- **Research** is an activity that may develop Historical Knowledge and, where evidence interpretation is involved, Observation.
+- **Cultural Knowledge** is contextual knowledge represented by Historical Knowledge; Diplomacy governs how the character applies that understanding in a live social exchange.
+- **Engineering-like craft** is not a proficiency in the approved catalogue. For GO-02, use Observation to interpret the structure and Fieldcraft for practical assessment or safe field interaction. Do not add a craft proficiency.
+- **Tactics** is not a standalone proficiency. In HC-01, use Observation for interpreting the pattern; any distinct combat-tactical action must use the existing combat rules and relevant combat proficiencies.
+- **Leadership / Party Tactics** in HC-02 describes an authored narrative outcome from coordinating the party. It is not a proficiency check, proficiency value, or automatic growth award. Preserve the relationship outcome without creating a tenth proficiency.
+
+#### Growth and reward safeguards
+
+- The existing progression-opportunity table records possible learning evidence, not automatic proficiency awards. A check success, quest completion, journal entry, or item reward does not automatically increase a proficiency.
+- Award learning only when the event represents meaningful acquisition, application in a new context, instruction, or a demonstrable correction in understanding or technique. Do not award growth for every repeated inspection or dialogue check.
+- Optional notes and records are evidence/rewards, not hidden mandatory keys. No optional proficiency check or optional quest may be required to reach HC-01 or HC-02.
+- The current route contains no combat encounter. Martial, Guard, Evasion, and Rebuff therefore have no current vertical-slice growth opportunity. Their first practical demonstrations must be designed with the combat encounters and reconciled against the Combat System Specification; do not simulate combat proficiency growth through unrelated exploration actions.
+- The check registry above is the complete set of existing proficiency checks identified in this document after removing the non-functional bell-goat label. Any new check must be added here with a proficiency, relevant attribute, success outcome, failure outcome, and non-blocking recovery before implementation.
 
 
 No quest awards a character level by itself. Any actual level advancement remains governed by the
