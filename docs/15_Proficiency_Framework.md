@@ -1,12 +1,12 @@
 # Proficiency Framework
 
-**Status:** Working design; source of truth for the game's proficiency definitions as they are reviewed and approved.
+**Status:** All nine proficiency definitions complete; authoritative source of truth for proficiency meaning and boundaries.
 
 ## Purpose and authority
 
 This document defines what each proficiency represents, what it does and does not cover, its relationship to attributes, and its general principles for checks and growth.
 
-It is the authoritative reference for proficiency meaning and system boundaries. The vertical-slice Quest Log remains authoritative for the specific places, dialogue, checks, branches, learning opportunities, and rewards through which proficiencies are used. Those integrations will be added to the Quest Log only after all nine proficiencies have been designed.
+It is the authoritative reference for proficiency meaning and system boundaries. The vertical-slice Quest Log remains authoritative for the specific places, dialogue, checks, branches, learning opportunities, and rewards through which proficiencies are used. Its Section 10.1 now records the vertical-slice integration audit, including the existing check registry, contextual applications, success/failure outcomes, and non-blocking recovery. Numerical progression and final implementation rules remain to be reconciled in the unified progression phase.
 
 Do not create additional proficiencies, change these definitions, or infer specific content integrations without Project Owner approval.
 
@@ -457,4 +457,4 @@ Rebuff should create opportunities by disrupting an opponent's action, not repla
 
 ## Remaining proficiencies
 
-All nine proficiencies now have working definitions. The next design phase is the vertical-slice integration audit: map every existing proficiency label, check, branch, learning opportunity, and outcome to these definitions before finalizing numerical progression or implementation requirements.
+All nine proficiencies have working definitions. The vertical-slice integration audit is recorded in Section 10.1 of `docs/08_Vertical_Slice_Quest_Log_and_Dialogue_v0.5.md`. The next design phase is the unified numerical progression model, reconciled with the combat specification and implementation handoff.
