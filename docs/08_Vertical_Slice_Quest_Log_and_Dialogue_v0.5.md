@@ -1578,6 +1578,10 @@ relationship change, item, or required clue. The player may leave without inspec
 
 The following exact player-facing narration and interaction text currently appears in runtime scripts. It is included here so it remains part of the authored content source rather than code-only prose.
 
+**CV-02 — Market square event**
+On entering the square, event narration reads: “The fountain begins to sound like flowing water. The basin is dry.” It is followed by: “A shadow crosses the lower rim just as the sound starts. Nearby citizens say the fountain worked when they were children.”
+After Sera reviews the pattern copy, confirmation narration reads: “Sera studies the pattern copy and confirms that it resembles a fragment associated with the Sorn Vault.”
+
 **PRO-01 — Supply case**
 Trigger: Inspect the supply case during expedition preparation.
 Interaction text: “You pack the field supplies.”
@@ -1587,11 +1591,14 @@ After Ilyra studies the wall marks, the interaction feedback reads: “You count
 When the floor plate opens the east-wall niche, the feedback reads: “The floor clicks. A niche opens in the east wall.” The niche reveals the third stone piece required for the existing puzzle objective.
 
 **HC-01 — Resonant Gallery**
+First Nave entrance narration: “Three low notes sound. The shallow depression in the floor shows a settlement beneath a different sky: a road, a mill wheel, and a lit window.”
 Recess interaction prompt: “Three shallow recesses are set into the wall. Touch them in order.”
 If the panel was preserved, the pattern copy reads: “Fine lines link three recesses. The line leaves the second recess for the first, then runs on to the third.”
 If the panel was scarred, the pattern copy reads: “The line leaves the second recess for the first. The last link is too faint to read.” The prompt when inspecting the damaged copy is: “One link is hard to make out.”
 After the correct sequence is entered, the party may inspect the recesses again; Ilyra says: “The recesses are lit. The way north is open.”
+After an incorrect sequence, feedback reads: “A low tone sounds. The sequence resets.”
 Optional record fragment in the longer gallery: “A shallow tablet records a row of marks: three gaps, a pause, then three again. It echoes the pattern copy.” This is optional corroborating evidence, not a required puzzle key.
+If the player steps onto the unstable slab, feedback reads: “A slab gives way. You slide back to the start of the passage, unhurt.”
 
 **Sorn Ridge approach**
 View narration: “The ridge rises above the plateau. A narrow cleft cuts into the stone, and the wind coming out of it carries a faint, low note.”
