@@ -415,6 +415,7 @@ The established rules are:
 - Difficulty tiers are Routine 25, Standard 40, Demanding 55, and Exceptional 70.
 - Proficiency ceilings are 30 / 45 / 60 / 75 / 90 / 100 across the established level bands. Level raises the ceiling but does not automatically raise a proficiency.
 - Proficiency growth is awarded only by explicit, one-time learning events (+1, +2, or +3 according to their authored significance). Repeated use and check success alone do not award growth.
+- The current Quest Log integration audit identifies learning opportunities but does not yet assign event-specific numeric proficiency awards. Do not infer awards from those opportunities; wait for explicit learning-event IDs and amounts. Use test fixtures only while building the progression service.
 - Feats are discrete authored capabilities with explicit prerequisites and acquisition events; no general feat tree is part of the demo.
 - NPCs follow the same underlying rules when their capabilities matter to play.
 
@@ -755,6 +756,7 @@ The following are intentionally deferred. Implementers must not mistake their ab
 | Global level advancement formula/probability | Deferred; not required for the demo | Do not implement or invent a level-up trigger |
 | Effective attribute scaling for checks | Defined in `docs/15_Proficiency_Framework.md` | Use the shared formula; do not add a second scaling pass |
 | Proficiency ceilings, check formula, and growth awards | Defined in `docs/15_Proficiency_Framework.md` | Implement the central model and authored learning events |
+| Starting proficiency profiles and slice learning-event registry | Not yet authored | Do not invent starting values or award growth automatically; use isolated test fixtures until the content registry is approved |
 | General feat tree | Out of demo scope; individual feat rules remain content-authored | Implement only explicitly authored and approved feats |
 | Final map dimensions and movement speed | Open | Use compact, readable layouts and report values |
 | Final art bible and sprite specification | Open | Use consistent placeholders |
