@@ -10,7 +10,9 @@ function posedHeight(model){
   return box.max.y-box.min.y;
 }
 function attachCharacter(q,label,modelName,opts={}){
+  MODEL_LOADING++;
   modelGltf(modelName).then(gltf=>{
+    MODEL_LOADING--;
     if(!gltf)return;
     const cfg=MODEL_CONFIG[modelName]||{},meta=MODEL_META[modelName]||{},height=heightOf(modelName);
     if(!height){console.warn(modelName+' is missing from HEIGHT_CHART in data/model-config.js');return}
@@ -31,7 +33,7 @@ function attachCharacter(q,label,modelName,opts={}){
     const mixer=new T.AnimationMixer(model),find=n=>gltf.animations.find(a=>new RegExp(n,'i').test(a.name));
     const make=c=>{if(!c)return null;const a=mixer.clipAction(c);a.play();a.paused=true;a.enabled=false;return {a,dur:c.duration}};
     const walk=make(find('walk')||gltf.animations[0]),run=make(find('run'));
-    if(walk)MODELS.push({q,name:label,mixer,walk,run,skel,rest,idle:meta.idle||0,last:0,lastT:performance.now(),isHero:q===hero,base:null});
+    if(walk)MODELS.push({q,obj:model,name:label,mixer,walk,run,skel,rest,idle:meta.idle||0,last:0,lastT:performance.now(),isHero:q===hero,base:null});
   });
 }
 for(const name in CHARACTER_MODELS){
@@ -59,6 +61,7 @@ if(DEBUG)bar.append(Object.assign(document.createElement('button'),{textContent:
 function charTick(){
   const tt=performance.now()/1000,now=performance.now();
   for(const m of MODELS){
+    if(m.hidden){m.last=m.q.ph||0;m.lastT=now;continue}          // unseen: no animation work
     const ph=m.isHero?step:(m.q.ph||0),dt=Math.max(.001,(now-m.lastT)/1000);m.lastT=now;
     const moving=m.isHero?step>0:ph!==m.last,rate=Math.abs(ph-m.last)/dt;m.last=ph;
     const k=m.isHero?3.5:3.8,isRun=moving&&m.run&&rate>20,use=isRun?m.run:m.walk;

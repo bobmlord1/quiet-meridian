@@ -5,6 +5,7 @@ scene.traverse(o=>{if(o.isLight)o.layers.enable(1)});
 const clock=new T.Clock();let step=0,time=0;
 scene.traverse(o=>{if(o.isPointLight)AREA_LIGHTS.push(o)});lightsFor(areaAtZ(hero.g.position.z));
 renderer.setAnimationLoop(()=>{
+  perfStart();
   const dt=Math.min(clock.getDelta(),.05);time+=dt;
   let dx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+stick.x;
   let dz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0)+stick.y;
@@ -30,5 +31,5 @@ renderer.setAnimationLoop(()=>{
   recesses.forEach((m,i)=>m.scale.setScalar(1+Math.sin(time*2-i*1.2)*.08));
   const label=areaAtZ(p.z)!='camp'?AREAS[areaAtZ(p.z)].name:names.find(n=>p.z>n[0])[1],h=document.getElementById('area');
   if(h.textContent!=label)h.textContent=label;
-  editorTick(dt);followerTick(dt);charTick();tick(p);ambience(p,dt,time);draw();
+  editorTick(dt);followerTick(dt);cullCharacters();charTick();tick(p);ambience(p,dt,time);draw();perfFrame();
 });

@@ -1,5 +1,6 @@
 // ---- models: loading, painting and placing the glb files from data/models ----
 const MODEL_CACHE={},TEMPLATES={};
+let MODEL_LOADING=0;                                   // models asked for and not yet placed
 // Read textures as ordinary images. The default loader fetch()es them from blob: addresses, which sandboxed preview pages block.
 function gltfLoader(){
   return new T.GLTFLoader().register(parser=>{parser.textureLoader=new T.TextureLoader(parser.options.manager);return {name:'image-textures'}});
@@ -22,7 +23,7 @@ function dressMeshes(root,outline,tint){
   for(const o of meshes){
     const map=o.material&&o.material.map;if(map)map.encoding=T.LinearEncoding;          // keep the painted colours exactly as authored
     o.material=Object.assign(new T.MeshToonMaterial({map,gradientMap:ramp,color:tint||0xffffff}),{onBeforeCompile:sketch});
-    o.frustumCulled=false;
+    o.frustumCulled=!o.isSkinnedMesh;if(!o.isSkinnedMesh)o.userData.staticModel=true;   // only skinned bounds are unreliable
     if(o.isSkinnedMesh){const h=new T.SkinnedMesh(hull(o.geometry,outline),inkMat);h.bind(o.skeleton,o.bindMatrix);h.frustumCulled=false;o.add(h)}
     else o.add(new T.Mesh(hull(o.geometry,outline),inkMat));
   }
@@ -39,7 +40,9 @@ function template(name,gltf){
 // fill group g with the model once it has loaded; opts: fit, yaw, hide (hide g's built-in shapes), hideList, shadow, onReady
 function useModel(g,name,opts={}){
   const cfg=MODEL_CONFIG[name]||{};
+  MODEL_LOADING++;
   modelGltf(name).then(gltf=>{
+    MODEL_LOADING--;
     if(!gltf)return;
     const t=template(name,gltf),s=fitScale(opts.fit||cfg.fit||{},t.size);
     if(opts.hide)g.children.slice().forEach(c=>{if(c.material!==shadowMat)c.visible=false});
