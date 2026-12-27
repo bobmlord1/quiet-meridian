@@ -96,12 +96,12 @@ districtTick.lantern=p=>{
   house(0,-11,14,6,4.6,0xbfb5a4,0x5f646e,false,1,z0);
   box(5,.3,1.2,0xcfc4b2,0,.15,z0-7.4,true);box(4,.3,.9,0xcfc4b2,0,.45,z0-7.6,true);doorAt(0,z0-7.97,2,2.6);
   for(const s of [-1,1])box(.8,2.2,.08,0x7a3a3a,s*3.6,2.6,z0-7.95,true);
-  tag('Castellan\u2019s Hall',0,6,z0-8);
-  {const hg=new T.Group();hg.position.set(0,0,z0-10.4);scene.add(hg);PENDING_MODELS.push([hg,'guildhall',{hideList:scene.children.slice(hn0,-1)}])}
+  tag('Castellan\u2019s Hall',0,6.8,z0-7.2);
+  {const hg=new T.Group();hg.position.set(0,0,z0-12.1);scene.add(hg);PENDING_MODELS.push([hg,'guildhall',{hideList:scene.children.slice(hn0,-1)}])}
   house(-11,-9.5,6,5,3.4,0xa8a59a,0x5f646e,false,1,z0);doorAt(-11,z0-6.97);tag('Marchwarden House',-11,4.6,z0-6.9);
   house(11,-9.5,6,5,3.4,0xb5aa94,0x4f6070,false,1,z0);doorAt(11,z0-6.97);tag('Crown\u2019s Accord Office',11,4.6,z0-6.9);
   box(1.6,1.1,.1,0xd8c28f,-8,1.5,z0+5.5,true);for(const dx of [-.7,.7])box(.1,1.6,.1,0x6e4a35,-8+dx,.8,z0+5.5);
-  for(const s of [-1,1]){const q=person(s*2.6,0,z0+9.6,0x6a6f78,0x3a3028);box(.08,2.2,.08,0x6e4a35,.5,1,0,true,q.g);q.g.rotation.y=Math.PI;block.push([s*2.6,z0+9.6,.45])}
+  for(const s of [-1,1]){const q=person(s*2.6,0,z0+9.6,0x6a6f78,0x3a3028);box(.08,2.2,.08,0x6e4a35,.5,1,0,true,q.g).userData.keep=true;q.g.rotation.y=Math.PI;block.push([s*2.6,z0+9.6,.45])}
   arch(0,12.2,'Market Ward',1,z0);
 }
 districtTick.upper=p=>{
@@ -132,7 +132,7 @@ let hallTam,hallCor;
 districtTick.hall=p=>{
   if(busy()||target)return;
   if(S.joined){hallTam.g.visible=hallCor.g.visible=false}
-  if(S.sera&&!S.meet&&!trans){startMeeting();return}
+  if(S.sera&&!S.joined&&!trans){startMeeting();return}        // S.joined is set when the meeting ends, so a reload mid-meeting replays it
   pickSpot(p,'hall',[['out','Leave the hall',0,7.2,()=>go('upper',0,-5.2)]]);
 };
 function startMeeting(){
@@ -156,7 +156,8 @@ function startMeeting(){
   ()=>pick2('Maelin','Then what do you propose?',[
     ['[Warden-aligned] Secure the approach first. No more visitors until we know the danger.',[['Tamsin','Good. Put a guard on the road and keep people away from the ridge. That gives us one less danger to worry about.'],['Corren','A sensible first step. We will still need an agreement about what happens after that.']],{plan:'SECURE'}],
     ['[Envoy-aligned] The town needs one accountable agreement between the offices.',[['Corren','Clear duties, agreed in writing. That is a plan people can be held to.'],['Tamsin','A signed agreement will not stop anyone walking into danger. Someone still has to guard the road.']],{plan:'CHARTER'}],
-    ['[Wayfinder-aligned] We need a controlled expedition and a record of what we find.',[['Sera','I can lend you the instruments you need and arrange for your findings to be recorded.'],['Edrin','And I can send an escort. I would prefer to see you come back with the instruments.']],{plan:'EXPEDITION'}]],
+    ['[Wayfinder-aligned] We need a controlled expedition and a record of what we find.',[['Sera','I can lend you the instruments you need and arrange for your findings to be recorded.'],['Edrin','And I can send an escort. I would prefer to see you come back with the instruments.']],{plan:'EXPEDITION'}],
+    checked('CHK-CV03-INTERIM-DIP',"All three are necessary. One party investigates, one secures, and one records the result.",[["Maelin","Good. Each office has a clear job, and I know who to answer to if something goes wrong. We will proceed on those terms."]],{plan:'JOINT'})],
     tail));
 }
 function banter(){

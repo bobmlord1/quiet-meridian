@@ -78,6 +78,7 @@ function plaque(text,depth,size=.42){
   draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
   spr.renderOrder=depth?1:20;return spr;
 }
+const PEOPLE=[];
 function person(x,y,z,coat,hair,name){
   const g=new T.Group();g.position.set(x,y,z);scene.add(g);shadow(0,.03,0,.55,.45,g);
   const limb=(w,h,c,dx,y)=>{const q=new T.BoxGeometry(w,h,.22);q.translate(0,-h/2,0);return add(q,c,dx,y,0,true,g)};
@@ -88,7 +89,7 @@ function person(x,y,z,coat,hair,name){
   const top=new T.IcosahedronGeometry(.32,1);top.scale(1,.8,1);add(top,hair,0,1.72,-.06,true,g);
   for(const dx of [-.1,.1])box(.06,.08,.04,0x231f2e,dx,1.6,.29,false,g);
   if(name){const s=plaque(name,false);s.position.y=2.3;s.layers.set(1);g.add(s);camera.layers.enable(1)}
-  return {g,legs,arms,body,name};
+  const q={g,legs,arms,body,name,coat,hair};PEOPLE.push(q);return q;
 }
 const vessa=person(1.8,0,3.5,0x7a5c9e,0xcfcbd6,'Vessa');
 const kael=person(4,0,7.4,0x9a6b3f,0x3b2a22,'Kael');

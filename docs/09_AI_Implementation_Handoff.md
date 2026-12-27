@@ -1578,3 +1578,19 @@ Do not report a milestone as complete if its exit gate has not been run. Disting
 - **0.3:** Initial implementation handoff for the regional package and JRPG warmth pass.
 - **0.4:** Added the project contract, source authority, player journey, content scope, quest/dialogue behavior, party rules, progression constraints, UI, save/recovery, phases, acceptance tests, and reporting.
 - **0.5:** Added repository preflight, architecture boundaries, formal quest/dialogue schemas, stable area IDs, complete narrative-flag dictionary, save/versioning contract, expanded testing strategy, risk register, change control, final delivery requirements, and implementation report template.
+## Runtime implementation status — dialogue parity and checks (2026-12-24)
+
+Verified by `tools/headless/run.js` (main route) and `tools/headless/quests.js` (checks and side quests).
+
+**Implemented**
+- One check service (`js/05b-checks.js`, data in `data/progression.js`) for all 11 registered checks and the 17 growth events.
+- CV-02 Corren and CV-03 interim-plan Diplomacy options restored. Bracketed authoring labels are stripped from all buttons.
+- BF-01, BF-02, GO-01, GO-02, SM-01, SU-01 and CV-04, with their Section 13 inserts. Lines are generated from the Quest Log by `tools/build-script.py`.
+
+**Open, needs Project Owner decision**
+- Starting level and attributes are not approved. The runtime provisionally uses level 1 and the docs/11 illustrative Intelligence 58 and Perception 68. With these, only CHALKMITE-OBS, FOUNTAIN-OBS and GO01-MARKS-OBS can succeed at starting proficiency.
+- No authored failure responses or inspection feedback exist for the side quests; the runtime shows none, or a plain "You inspect …" prompt.
+- BF-02 is described as Ilyra-only but its conclusion gives Tamsin and Corren lines. The runtime plays them when the companions have joined.
+- SM-01 does not define when Ansel counts as met. The runtime sets it after the ferry banter in which he speaks.
+- Short UI strings not in the Quest Log (travel menu, inspect prompts, journal objectives, resolution headings) need review.
+- New regions are placeholder blockouts.

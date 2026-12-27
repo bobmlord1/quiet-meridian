@@ -71,14 +71,14 @@ function study(){
   const faint=S.panel=='SCARRED'&&!S.clue;
   if(!faint)return seq([['Pattern copy','Fine lines link three recesses. The line leaves the second recess for the first, then runs on to the third.']],hcPuzzle);
   seq([['Pattern copy','The line leaves the second recess for the first. The last link is too faint to read.']],()=>say('Pattern copy','One link is hard to make out.',[
-    ['[Observation] The faint line bends toward the third recess.',()=>{S.clue=1;commit();seq([['Ilyra','The faint line bends toward the third recess. That settles it.']],hcPuzzle)}],['Never mind.',hcPuzzle]]));
+    ['[Observation] The faint line bends toward the third recess.',()=>{if(!checkPassed('CHK-HC01-RECESS-OBS'))return hcPuzzle();S.clue=1;commit();seq([['Ilyra','The faint line bends toward the third recess. That settles it.']],hcPuzzle)}],['Never mind.',hcPuzzle]]));
 }
 function hcPuzzle(){
   const touch=i=>()=>{
     hcIn.push(i);recessGlow[i].scale.setScalar(1.6);setTimeout(()=>recessGlow[i].scale.setScalar(1),500);
     if(hcIn.length<3)return hcPuzzle();
     const ok=hcIn.join()=='1,0,2';hcIn=[];
-    if(ok){S.gal=1;commit();tones();recessGlow.forEach(g=>g.material.color.setHex(0xa8f5ea));seq([['Ilyra','They are not ordinary locks. The recesses respond when we use the pattern in the right order.']])}
+    if(ok){grow('GROW-HC01-OBSERVATION-RECESS');S.gal=1;commit();tones();recessGlow.forEach(g=>g.material.color.setHex(0xa8f5ea));seq([['Ilyra','They are not ordinary locks. The recesses respond when we use the pattern in the right order.']])}
     else{ping(110,.12,.5);if(!S.hcFail){S.hcFail=1;seq([['Tamsin','The sound came from behind that wall. I checked. There is no space back there.'],['Corren','Then perhaps it is not behind the wall in the usual sense.']],hcPuzzle)}else{toast('A low tone sounds. The sequence resets.');hcPuzzle()}}
   };
   say('The recesses','Three shallow recesses are set into the wall. Touch them in order.',[...['first','second','third'].map((n,i)=>['Touch the '+n+' recess'+(hcIn.length?' ('+hcIn.length+' of 3 so far)':''),touch(i)]),['Study the pattern copy',study],['Step back',()=>{hcIn=[];close()}]]);
@@ -92,7 +92,7 @@ const splitScene=()=>seq([['Corren','Ilyra, are you writing all of this down?'],
 const fragment=()=>{S.frag=1;commit();seq([['Record fragment','A shallow tablet records a row of marks: three gaps, a pause, then three again. It echoes the pattern copy.']])};
 const farWall=()=>pick2('Misaligned Room','The far wall seems to move away as you approach.',[
   ['The ribs seem farther apart as we approach.',[['Tamsin','Then the wall has not moved. It only looks that way.']],{hcWallSeen:1}],
-  ['The spacing repeats the three-part interval from the pattern copy.',[['Ilyra','Three, a pause, then three again. I will note it.']],{hcWallSeen:1}],
+  ['The spacing repeats the three-part interval from the pattern copy.',[['Ilyra','Three, a pause, then three again. I’ll note it.']],{hcWallSeen:1}],
   ['Move on.',[],{hcWallSeen:1}]]);
 function naveScene(){
   navePlaying=true;S.reachNave=1;save();tones();reflect.visible=true;setTimeout(()=>reflect.visible=false,8000);

@@ -1,9 +1,7 @@
 // ---- the opening: camp and Shale Vault dressing. Scenery only; no story logic lives here ----
 {
-// camp companions: the spare townsfolk models, tinted, until they get their own
-for(const [q,model,tint,yaw] of [[vessa,'npc_female',0xc9b6f2,-.35],[sive,'npc_female',0xffb4b4,.6],[kael,'npc_generic',0xffd2a0,-.5]]){
-  q.g.rotation.y=yaw;attachCharacter(q,q.name,model,{tint});
-}
+// camp companions face the fire and the player
+vessa.g.rotation.y=-.35;sive.g.rotation.y=.6;kael.g.rotation.y=-.5;
 const group=(x,y,z,parent=scene)=>{const g=new T.Group();g.position.set(x,y,z);parent.add(g);return g};
 const par=m=>(m.geometry&&m.geometry.parameters)||{};
 

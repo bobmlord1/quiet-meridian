@@ -19,9 +19,13 @@ function attachCharacter(q,label,modelName,opts={}){
     const rest=new Map();if(skel)skel.bones.forEach(b=>rest.set(b,{q:b.quaternion.clone(),p:b.position.clone()}));
     const k=height/Math.max(.1,posedHeight(model));                                 // measure the posed body: some rigs carry a 0.01 armature scale
     dressMeshes(model,.02,opts.tint);
-    model.scale.multiplyScalar(k);model.traverse(o=>o.layers.set(1));
+    model.scale.multiplyScalar(k);
+    if(opts.look){
+      model.traverse(o=>{if(o.isSkinnedMesh&&o.material!==inkMat&&o.material.map)o.material.map=repaint(o,o.material.map,opts.look,modelName+opts.look.coat+'-'+opts.look.hair)});
+      const [w,h]=opts.look.build;model.scale.x*=w;model.scale.z*=w;model.scale.y*=h;
+    }model.traverse(o=>o.layers.set(1));
     q.g.scale.setScalar(1);                                                        // the stand-in child figure is drawn small; the model has its own height
-    q.g.children.forEach(c=>{if(c.material!==shadowMat&&!c.isSprite)c.visible=false});
+    q.g.children.forEach(c=>{if(c.material!==shadowMat&&!c.isSprite&&!c.userData.keep)c.visible=false});
     q.g.add(model);
     q.g.children.forEach(c=>{if(c.isSprite)c.position.y=height+.4});                  // name plaque sits just above the head
     const mixer=new T.AnimationMixer(model),find=n=>gltf.animations.find(a=>new RegExp(n,'i').test(a.name));
@@ -34,7 +38,12 @@ for(const name in CHARACTER_MODELS){
   const targets=name==='Ilyra'?[hero]:[hero,kael,sive,vessa,...townFolk,...citizens].filter(q=>q.name===name);
   for(const q of targets)attachCharacter(q,name,CHARACTER_MODELS[name]);
 }
-citizens.forEach((q,i)=>attachCharacter(q,'citizen',q.child?'npc_child':CROWD_MODELS[i%CROWD_MODELS.length],{tint:CROWD_TINTS[i%CROWD_TINTS.length]}));
+// everyone without a model of their own shares the townsfolk models, in their own colours and build
+PEOPLE.filter(q=>q!==hero&&!CHARACTER_MODELS[q.name]).forEach((q,i)=>{
+  const model=q.child?'npc_child':(q.name?TOWNSWOMEN.includes(q.name):i%2)?'npc_female':'npc_generic';
+  const build=[[1,1],[1.08,.97],[.93,1.03],[1.04,1.02],[.96,.96]][i%5];
+  attachCharacter(q,q.name||'citizen',model,{look:{coat:q.coat,hair:q.hair,build}});
+});
 PENDING_MODELS.forEach(([g,name,opts])=>{useModel(g,name,opts||{});if(opts&&opts.blk)block.push(opts.blk)});PENDING_MODELS.length=0;
 
 // every character in the chart, side by side next to the player, labelled with its height

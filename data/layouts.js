@@ -57,10 +57,6 @@ const LAYOUTS={
   {type:"tree",x:13,z:-3,rot:0,s:1}
  ],
  hall:[
-  {type:"lamp",x:-7,z:-5,rot:0,s:1},
-  {type:"lamp",x:7,z:-5,rot:0,s:1},
-  {type:"lamp",x:-7,z:5,rot:0,s:1},
-  {type:"lamp",x:7,z:5,rot:0,s:1},
   {type:"crate",x:-8,z:0,rot:0,s:1},
   {type:"crate",x:8,z:0,rot:0,s:1}
  ],

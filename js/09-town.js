@@ -1,6 +1,12 @@
 // ---- Inverraigh: Market Ward (built far from the camp; the player is moved here) ----
 const Z0=300,townFolk=[],citizens=[];let hush=0,lastT=performance.now(),nextHit=0,hits=0,nextBell=performance.now()+20000;
-function tag(text,x,y,z){const s=plaque(text,true,.62);s.position.set(x,y,z);s.layers.set(1);scene.add(s)}
+// exit and building labels fade out when they sit between the camera and the player, where they would block the view
+const TAGS=[],ARCHES=[];
+function tag(text,x,y,z){const s=plaque(text,true,.62);s.position.set(x,y,z);s.layers.set(1);scene.add(s);TAGS.push(s)}
+(function fadeTags(){requestAnimationFrame(fadeTags);if(typeof hero=='undefined')return;
+  for(const s of TAGS){s.material.opacity=Math.min(1,Math.max(0,1-(s.position.z-hero.g.position.z-1.5)/2.5));s.material.transparent=true}
+  const h=hero.g.position;                                             // an exit arch in front of the player steps out of view
+  for(const a of ARCHES){const front=a.z-h.z,hide=front>-.4&&front<6&&Math.abs(a.x-h.x)<4;for(const o of a.parts)o.visible=!hide}})();
 {
   const c=document.createElement('canvas');c.width=704;c.height=544;const k=c.getContext('2d');let s=913;const r=()=>(s=s*16807%2147483647)/2147483647;
   k.fillStyle='#a39a8f';k.fillRect(0,0,704,544);
@@ -99,10 +105,11 @@ function rebuildProp(p){dropObj(p);buildProp(p)}
 function buildAll(area){PROPS[area]=LAY[area]||(LAY[area]=[]);PROPS[area].forEach(p=>buildProp(p,area))}
 buildAll('ward');
 function arch(x,z,label,dz,zz=Z0){
-  z+=zz;const sm=pm('stone',0xe0d4bc);
+  z+=zz;const sm=pm('stone',0xe0d4bc),first=scene.children.length;
   for(const dx of [-1.3,1.3])tbox(.7,2.7,.7,sm,x+dx,1.35,z,true);
   tbox(3.5,.65,.9,sm,x,2.95,z,true);tbox(.7,.5,1,sm,x,3.45,z,true);
   box(2,2.4,.2,0x3a3438,x,1.2,z+dz*.5);tag(label,x,4.2,z);
+  ARCHES.push({x,z,parts:scene.children.slice(first).filter(o=>!o.isSprite)});
 }
 arch(-11.5,-6.4,'Lantern Close',-1);arch(10.5,-6.4,'Upper Ward',-1);arch(11.5,10.8,'Low Quay',1);
 // people
@@ -191,11 +198,12 @@ const tamsin=()=>choose('Tamsin','Everyone, step back from the fountain. Give us
   ['It made the sound of water.',[['Tamsin','I heard it. Did you see anything move? Did anyone touch the fountain? Has anyone been hurt? Start with what you know.']],{tam:1}],
   ['You always begin with orders?',[['Tamsin','When a crowd is leaning over a fountain that is making water sounds without any water, yes.']],{tam:1}],
   ['I have seen something similar beneath the Shale Vault.',[['Tamsin','Then tell me what happened at the vault. Start with what you saw. We can work out what it means later.']],{tam:1}],
-  ['[Observation] The sound began after the shadow crossed the lower rim, not when the crowd moved.',[['Tamsin','Good. That gives us something to check. Show me where you saw the shadow cross the stone.']],{tam:1}]]);
+  checked('CHK-CV02-FOUNTAIN-OBS','[Observation] The sound began after the shadow crossed the lower rim, not when the crowd moved.',[['Tamsin','Good. That gives us something to check. Show me where you saw the shadow cross the stone.']],{tam:1,fountainNote:1},{tam:1})]);
 const corren=()=>choose('Corren','I was told there was trouble at the fountain. No one mentioned that half the market would come to watch.',[
   ['The fountain sounds like it works. It doesn’t.',[['Corren','That matters. I will ask the Castellan to keep people back until we know whether the fountain is safe.']],{cor:1}],
   ['Are you here to negotiate with the fountain?',[['Corren','If it has a representative, I would be delighted to hear their explanation.']],{cor:1}],
-  ['I have a pattern from an ancient structure.',[['Corren','Then let us agree who keeps the original and who gets a copy. I would rather not spend our first meeting arguing over paperwork.']],{cor:1}]]);
+  ['I have a pattern from an ancient structure.',[['Corren','Then let us agree who keeps the original and who gets a copy. I would rather not spend our first meeting arguing over paperwork.']],{cor:1}],
+  checked('CHK-CV02-CORREN-DIP',"The town needs a joint investigation, not three competing offices.",[["Corren","That makes sense. I can put forward a joint proposal. It may be easier for the offices to agree if no one has to surrender authority."]],{cor:1,jointPrepared:1},{cor:1})]);
 const rumor=()=>seq([['Market Ward','Three citizens offer three explanations for the dry fountain: a blessing, a hidden water pipe, and a decorative basin that people have somehow misremembered.'],['Market Ward','A child places a copper button on the rim. “For the water, when it remembers.” An adult gently guides the child away from the crowd.']],()=>{S.rumor=1;commit();close()});
 function enter(){close();S.area='ward';S.entered=1;go('ward')}
 function townTick(p){

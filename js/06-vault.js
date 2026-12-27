@@ -16,10 +16,13 @@ const meal=()=>seq([['Kael','Four portions. I gave myself the larger one because
  ['[Practical] We should eat before the weather changes.',[['Kael','At last, someone who understands that food gets cold while we argue.']],{meal:1}],
  ['[Curious] What did the previous expedition eat?',[['Vessa','Hard bread, cold beans, and a cook who believed pepper could fix anything.']],{meal:1}]]));
 
+const fetched=['','Once the creature is clear of the crack, Kael retrieves your chalk.'];
+// failing the check still ends with Kael fetching the chalk; only the field note is missed
+const chalkChoice=(id,text,lines,pass,fail)=>checkPassed(id)?[text,lines,pass]:[text,[fetched],fail];
 const chalk=()=>seq([['Ilyra','Is that a little animal? It has just run off with my chalk.'],['Kael','It seems more interested in the pale seam than in us.'],['Sive','It may feed on the mineral residue. Do not scare it; I want to see where it goes.']],()=>choose('Kael','I can manage that. We are the ones trespassing in its home.',[
  ['[Gentle] Leave a little chalk near the crack. It can have that instead.',[['The creature','It drops the stolen chalk, takes the piece left for it, and slips back into the crack.'],['Ilyra','A fair trade. I am putting that in the report.']],{mite:1}],
- ['[Observation] It is following the pale mineral seam. It may be feeding on the residue.',[['Sive','That is plausible. Annoyingly plausible.']],{mite:1,miteNote:1}],
- ['[Playful] I think it has already claimed the site.',[['Kael','Then we should ask its permission before we leave.']],{mite:1}]]));
+ chalkChoice('CHK-PRO02-CHALKMITE-OBS','[Observation] It is following the pale mineral seam. It may be feeding on the residue.',[['Sive','That is plausible. Annoyingly plausible.'],fetched],{mite:1,miteNote:1},{mite:1}),
+ ['[Playful] I think it has already claimed the site.',[['Kael','Then we should ask its permission before we leave.'],fetched],{mite:1}]]));
 
 const marks=()=>seq([['Ilyra (journal)','The marks are spaced too evenly to be decoration, but they do not repeat like writing. Three gaps, then a pause. I can see the pattern. I still do not know what it means.']],()=>{S.marks=1;commit();say('Wall marks','You count one, two and three marks.',[['Ask Sive to verify the marks',()=>seq([['Sive','The spacing is consistent, but that does not make it writing. Do not call it a language yet. Someone will publish a translation before lunch if we give them the chance.']])],['Continue',close]])});
 
@@ -32,24 +35,23 @@ function puzzle(){
  say('The panel','Turn each stone. The recesses run left to right, and the walls counted one, two, three.',[...['Left','Middle','Right'].map((n,i)=>[n+' stone: '+d[i]+(d[i]>1?' notches':' notch'),()=>{d[i]=d[i]%3+1;save();if(d.join()=='1,2,3'){S.solved=1;commit();tones();panel()}else puzzle()}]),['Step back',close]]);
 }
 function reveal(){
- seq([['Ilyra','It is not a map of roads. The marks seem to show how several places connect, but I cannot tell what the lines measure.'],['Sive','So it shows places, but not how to get between them. That is a very unhelpful sort of map.']],()=>say('The pattern','Fine lines link the shallow recesses.',[['Copy the pattern onto field paper',()=>{S.pattern=1;commit();close()}]]));
+ seq([['Ilyra','It is not a map of roads. The marks seem to show how several places connect, but I cannot tell what the lines measure.'],['Sive','So it shows places, but not how to get between them. That is a very unhelpful sort of map.'],['Kael','Take your time. We can argue about what it means once we are back outside.']],()=>say('The pattern','Fine lines link the shallow recesses.',[['Copy the pattern onto field paper',()=>{S.pattern=1;commit();close()}]]));
 }
 function panel(){
  if(S.panel)return reveal();
  const pick=(state,lines,note)=>()=>{S.panel=state;if(note)S.researchNote=1;commit();seq(lines,reveal)};
  say('The panel','Three low tones sound. Fine lines appear across its surface.',[
-  ['[Careful] No one touches the panel yet. I want to copy the pattern before we do anything else.',pick('PRESERVED',[])],
+  ['[Careful] No one touches the panel yet. I want to copy the pattern before we do anything else.',pick('PRESERVED',[['Kael','Good. Copy it while the pieces are still in place. We can work out what it means once we are back outside.']])],
   ['[Direct] The third recess is still holding. I’ll release it.',pick('SCARRED',[['Kael','Slowly, please. I would like you to come back with the same number of fingers you went in with.']])],
-  ['[Learned Arts] The intervals are resonating against the wall, not the panel. I can dampen the response.',pick('PRESERVED',[['Sive','That might work. It might also damage the panel. But we will not learn by standing here. Try it.']],1)]]);
+  (([text,ok])=>[text,()=>{grow('GROW-PRO02-LEARNED-ARTS-RESONANCE');ok()}])(checkPassed('CHK-PRO02-PANEL-ARTS')?['[Learned Arts] The intervals are resonating against the wall, not the panel. I can dampen the response.',pick('PRESERVED',[['Sive','That might work. It might also damage the panel. But we will not learn by standing here. Try it.']],1)]:['[Learned Arts] The intervals are resonating against the wall, not the panel. I can dampen the response.',pick('SCARRED',[])])]);
 }
 function report(){
- const early=S.panel=='PRESERVED'&&!S.researchNote?[['Vessa','Good. Copy it before anyone tries to move the pieces again. We can work out what it means once we have a record.']]:[];
  const end=()=>say('Prologue complete','You set out for Inverraigh with the pattern copy and a sealed introduction to Provost Sera Vey.',[['Continue',()=>{close();enter()}]]);
- seq(early,()=>say('Vessa','There is a mark like this in the March archive. Sera Vey knows that collection better than anyone. Take her your copy; she may recognize the pattern, or at least tell us where to look next.',[
+ say('Vessa','There is a mark like this in the March archive. Sera Vey knows that collection better than anyone. Take her your copy; she may recognize the pattern, or at least tell us where to look next.',[
   ['You don’t want to come?','I would rather come with you. But someone has to stay and make sure nobody wanders into the vault while we are gone. You are the one who needs to take the pattern to Inverraigh.'],
   ['Do you think the Collegium knows what this is?','No. If she recognizes it, she may know where it came from. If she does not, she can help us rule out a few possibilities.'],
   ['And Sive?','Sive will probably claim they expected this. Do not let them convince you they did.']
- ].map(([q,a])=>[q,()=>{S.report=1;commit();seq([['Vessa',a]],end)}])));
+ ].map(([q,a])=>[q,()=>{S.report=1;commit();seq([['Vessa',a]],end)}]));
 }
 
 function vaultTick(p){

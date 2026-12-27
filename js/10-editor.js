@@ -6,7 +6,12 @@ let edDist=40,edTop=true,cd=null,ca=null;
 const edPitch=()=>edTop?86:55;
 const edZoom=k=>{edDist=Math.max(10,Math.min(70,edDist*k))};
 function camBlend(d,a,dt){
-  const td=editing?edDist:d,ta=editing?edPitch():a;
+  let td=editing?edDist:d,ta=editing?edPitch():a;
+  const h=hero.g.position;
+  if(!editing&&areaAtZ(h.z)=='upper'){                    // step back near the Castellan's Hall so more of it fits on screen
+    const t=Math.min(1,Math.max(0,(3-(h.z-AREAS.upper.z0))/8))*Math.min(1,Math.max(0,(11-Math.abs(h.x))/4));
+    td+=8*t;ta-=16*t;
+  }
   if(cd===null){cd=td;ca=ta}
   const k=1-Math.exp(-6*dt);cd+=(td-cd)*k;ca+=(ta-ca)*k;return [cd,ca];
 }

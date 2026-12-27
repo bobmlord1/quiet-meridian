@@ -33,7 +33,7 @@ function say(name,line,choices){
   const el=$('talk');el.innerHTML='';el.hidden=false;stick={x:0,y:0};drag=null;
   const body=document.createElement('div');
   body.append(Object.assign(document.createElement('b'),{textContent:name}),Object.assign(document.createElement('div'),{textContent:line}));
-  choices.forEach(([text,fn])=>body.append(Object.assign(document.createElement('button'),{textContent:text,onclick:fn})));
+  choices.forEach(([text,fn])=>body.append(Object.assign(document.createElement('button'),{textContent:text.replace(/^\[[^\]]*\]\s*/,''),onclick:fn})));
   const idx=typeof PORTRAIT_INDEX!=='undefined'?PORTRAIT_INDEX[String(name).split(' ')[0]]:undefined;
   el.classList.toggle('has-portrait',idx!==undefined);
   if(idx!==undefined)el.append(Object.assign(document.createElement('div'),{className:'portrait',style:'background-image:url('+PORTRAITS_IMG+');background-size:'+PORTRAIT_COUNT*100+'% 100%;background-position:'+(PORTRAIT_COUNT>1?idx*100/(PORTRAIT_COUNT-1):0)+'% 0'}));
@@ -42,13 +42,16 @@ function say(name,line,choices){
 }
 const close=()=>{$('talk').hidden=true};
 function talk(id){
- if(id=='supplies'){S.supplies=1;commit();return say('Supply case','You pack the field supplies.',[['Continue',close]])}
+ if(id=='supplies'){if(S.vessa)grow('GROW-PRO01-FIELDCRAFT-PREPARATION');S.supplies=1;commit();return say('Supply case','You pack the field supplies.',[['Continue',close]])}
  const t=TALK[id];
  if(S[id])return say(t.name,t.after,[['Continue',close]]);
- say(t.name,t.line,t.c.map(([text,reply,val])=>[text,()=>{
+ const offer=list=>say(t.name,t.line,list.map(([text,reply,val])=>[text,()=>{
+  // a failed comparison earns no recognition; the ordinary replies stay open
+  if(val==='RESPECT'&&!checkPassed('CHK-PRO01-SIVE-HIST'))return offer(list.filter(c=>c[2]!=='RESPECT'));
   S[id]=1;if(t.key)S[t.key]=val;commit();
   say(t.name,reply,[['Continue',t.after?()=>say(t.name,t.after,[['Continue',close]]):close]]);
  }]));
+ offer(t.c);
 }
 const spots=[['vessa','Talk to Vessa',1.8,3.5],['kael','Talk to Kael',4,7.4],['sive','Talk to Sive',-3.5,4.8],['supplies','Inspect supply case',4.6,6]];
 const act=()=>{if(target&&!busy())target[4]?target[4]():talk(target[0])};

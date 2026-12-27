@@ -12,7 +12,7 @@ const MODEL_CONFIG={
   npc_generic:{kind:'character'},npc_female:{kind:'character'},npc_child:{kind:'character'},
   tent:{kind:'prop',fit:{max:3.4}},campfire:{kind:'prop',fit:{max:1.8}},desk:{kind:'prop',fit:{w:2.2}},shelves:{kind:'prop',fit:{w:2.4}},
   fountain:{kind:'prop',fit:{max:4.4}},tree:{kind:'prop',fit:{h:5}},lamp:{kind:'prop',fit:{h:3.2}},crates:{kind:'prop',fit:{h:1.1}},
-  barrels:{kind:'prop',fit:{max:1.6}},stall:{kind:'prop',fit:{w:3.2}},cottage:{kind:'prop',fit:{w:5.2}},shop:{kind:'prop',fit:{h:6}},guildhall:{kind:'prop',fit:{h:9.5}}
+  barrels:{kind:'prop',fit:{max:1.6}},stall:{kind:'prop',fit:{w:3.2}},cottage:{kind:'prop',fit:{w:5.2}},shop:{kind:'prop',fit:{h:6}},guildhall:{kind:'prop',fit:{h:15}}
 };
 // how far from its centre a model blocks the player (props not listed do not block)
 const MODEL_BLOCK={tent:1.5,campfire:.9,desk:1.1,shelves:1.1,fountain:2.4};
