@@ -11,7 +11,7 @@ renderer.setAnimationLoop(()=>{
   let dz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0)+stick.y;
   const len=Math.hypot(dx,dz),p=hero.g.position;
   if(len>.1&&!busy()){
-    const v=(keys.ShiftLeft||keys.ShiftRight?TUNE.run:TUNE.walk)*dt*Math.min(len,1)/len;
+    const v=(keys.ShiftLeft||keys.ShiftRight||(terrain&&terrain.has(p.x,p.z)&&Math.hypot(stick.x,stick.y)>1.8)?TUNE.run:TUNE.walk)*dt*Math.min(len,1)/len;
     if(free(p.x+dx*v,p.z))p.x+=dx*v;
     if(free(p.x,p.z+dz*v))p.z+=dz*v;
     const turn=Math.atan2(dx,dz)-hero.g.rotation.y;
@@ -19,13 +19,14 @@ renderer.setAnimationLoop(()=>{
     step+=v*3.5;
   }else step=0;
   hero.legs.forEach((l,i)=>l.rotation.x=Math.sin(step+i*Math.PI)*.6);
-  p.y=floorY(p.z);
+  p.y=floorY(p.z,p.x);
   const [d0,a0,f]=ui.map(i=>+i.value),[d,a]=camBlend(d0,a0,dt),r=a*Math.PI/180;
   if(camera.fov!=f){camera.fov=f;camera.updateProjectionMatrix()}
   look.lerp(editing?edCam:aim.set(p.x,p.y+1.2,p.z),1-Math.exp(-8*dt));
   camera.position.set(look.x,look.y+Math.sin(r)*d,look.z+Math.cos(r)*d);
   camera.lookAt(look);
   scene.fog.near=d+10;scene.fog.far=d+40;
+  if(terrain)terrain.frame(p,dt);
   scene.background.lerp((p.z<-4||AREAS[areaAtZ(p.z)].inside)?dark:sky,.05);scene.fog.color.copy(scene.background);
   flame.scale.y=1+Math.sin(time*11)*.15;
   recesses.forEach((m,i)=>m.scale.setScalar(1+Math.sin(time*2-i*1.2)*.08));

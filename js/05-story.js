@@ -5,7 +5,8 @@ try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 if(S.x!=null)hero.g.position.set(S.x,floorY(S.z),S.z);
 let toastT, target=null;
 function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,3000)}
-function save(){S.x=hero.g.position.x;S.z=hero.g.position.z;try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
+function save(){if(terrain&&terrain.has(hero.g.position.x,hero.g.position.z))return false;   // the stand-in is never saved
+S.x=hero.g.position.x;S.z=hero.g.position.z;try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
 function commit(){toast(save()?'Progress saved':'This browser blocked saving')}
 function ready(){return !!(S.done||S.vessa&&(S.kael||S.supplies)&&S.sive)}
 const busy=()=>!$('talk').hidden||!$('journal').hidden||editing||trans||!$('title').hidden;
