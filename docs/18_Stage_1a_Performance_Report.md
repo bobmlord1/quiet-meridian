@@ -66,3 +66,57 @@ Open the game, then Debug → **Debug: run benchmark**. Leave the tab in front u
 ## Recommendation
 
 The connected world looks viable on draw counts: with optimizations, the nine-ward stand-in in normal view costs about as much as a single area did before. This is **provisional** until the hardware results are in, particularly the phone in the landmark view.
+
+## Project Owner's computer: first run
+
+Intel HD Graphics 620, inside the Claude desktop app, window 689 × 939 (portrait shape), drawing 1240 × 1690.
+
+| Scene | Original fps | Optimized fps | Draw calls |
+|---|---|---|---|
+| Market Ward | 14 | 18 | 468 → 141 |
+| Stand-in, normal view | 11 | 14 | 795 → 397 |
+| Stand-in, landmark view | 9 | 14 | 1,919 → 696 |
+
+**Result: does not pass.** This replaces the tentative recommendation above: viability is not yet shown, and terrain work should not start.
+
+The optimizations cut draw calls and triangles sharply but gained only a few frames, so those are not the main limit on this machine. Leading suspect, unconfirmed: the number of pixels processed (about 2.1 million, with anti-aliasing and the storybook filter) on integrated graphics. A diagnostic (Debug → diagnose frame rate) now tests this.
+
+One row is unexplained: Barleyfold draw calls rose from 254 to 551 when off-screen props were skipped.
+
+## Diagnostic and phone results
+
+**Computer diagnostic** (Market Ward, frame time): as it was 61 ms; 1x resolution 47; 0.6x resolution 39; no anti-aliasing 56; storybook off 31 (this also removes the extra scene passes); game logic only 2.
+
+**Phone** (Apple GPU, held upright): stand-in with first optimizations 46 fps normal view and 43 fps landmark view. Passes the proposed 30 fps.
+
+## Second round of optimizations
+
+- **Other areas are left out of each frame.** About 5,800 of 7,500 scene objects were being processed while nowhere near the camera. No pixels changed in the views compared.
+- **The extra depth pass for labels is gone.** The filter now copies the depth instead. A very small visible difference (0.01–0.11% of pixels): thin edges at characters' feet and behind props are no longer shaved by the world's invisible outline shells.
+
+| Stand-in draw calls (Claude) | Original | First round | Now |
+|---|---|---|---|
+| Normal view | 1,347 | 685 | 316 |
+| Landmark view | 3,679 | 1,355 | 682 |
+
+**Awaiting:** a benchmark from the computer, and from the phone held sideways.
+
+## Final runs (all optimizations)
+
+| Scene | Phone, landscape (fps) | Laptop, cold start (fps) |
+|---|---|---|
+| Market Ward | 50 | 33 |
+| Barleyfold | 55 | 38 |
+| Stand-in, normal view | 35 (original 24) | 26 (original 20) |
+| Stand-in, landmark view | 32 (original 18) | 33 (original 18) |
+
+**Laptop conditions:** Intel HD Graphics 620, inside the Claude desktop app, 689 × 939 window drawing 1240 × 1690. This run was a cold start; the first run, after an hour or more of use, was about half as fast in the comparable unoptimized rows, consistent with the machine's known throttling. The laptop's normal view scoring below its landmark view suggests the runs vary by several fps.
+
+**Hitches:** the Project Owner noticed them only when the benchmark switched setups, which normal play does not do.
+
+## Final recommendation
+
+- **Phone:** passes the proposed 30 fps.
+- **Laptop:** borderline. One stand-in view passes and one is just short, cold. It is likely to be lower once throttled (not measured with the final code).
+- **Accept Stage 1a** and allow Stage 1b, which keeps the ground flat and adds little to draw. Re-measure at Stage 2, when the connected terrain exists.
+- **Before Stage 2, consider a resolution setting.** Draw calls are now low, so the remaining laptop cost is probably mostly pixels. In the earlier diagnostic, 1x resolution gained about 5 fps and softened the picture.

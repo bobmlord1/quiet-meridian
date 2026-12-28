@@ -33,10 +33,11 @@ paint('C Fresco');
 const rt=new T.WebGLRenderTarget(1,1,{samples:4,depthTexture:new T.DepthTexture(1,1,T.UnsignedIntType)});
 camera.near=.5;camera.updateProjectionMatrix();
 const post=new T.ShaderMaterial({
- uniforms:{map:{value:rt.texture},px:{value:new T.Vector2()},pr:{value:1},wob:TUNE_U.wobble,edge:TUNE_U.edge,can:TUNE_U.canvas,frm:TUNE_U.frame},
+ extensions:{fragDepth:true},depthFunc:T.AlwaysDepth,                        // the filter also copies the world's depth to the screen
+ uniforms:{depthMap:{value:rt.depthTexture},map:{value:rt.texture},px:{value:new T.Vector2()},pr:{value:1},wob:TUNE_U.wobble,edge:TUNE_U.edge,can:TUNE_U.canvas,frm:TUNE_U.frame},
  vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
  fragmentShader:`
- uniform sampler2D map;uniform vec2 px;uniform float pr;uniform float wob,edge,can,frm;varying vec2 v;
+ uniform sampler2D map;uniform highp sampler2D depthMap;uniform vec2 px;uniform float pr;uniform float wob,edge,can,frm;varying vec2 v;
  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
  float L(vec3 c){return dot(c,vec3(.3,.6,.1));}
@@ -65,6 +66,7 @@ const post=new T.ShaderMaterial({
   col=mix(col,paper,smoothstep(frm,frm+.07,d)*.85);
   col*=1.+weave*can*n(q/6.)*2.*mix(.018,.045,smoothstep(.82,1.,d));
   gl_FragColor=vec4(col,1.);
+  gl_FragDepthEXT=texture2D(depthMap,v).x;
  }`
 });
 const flat=new T.Scene(),eye=new T.OrthographicCamera(-1,1,1,-1,0,1),size=new T.Vector2();
@@ -87,9 +89,10 @@ function draw(){
  camera.layers.set(0);hatch.value=2;inkMat.visible=false;renderer.setRenderTarget(rt);renderer.render(scene,camera);hatch.value=0;inkMat.visible=true;
  renderer.setRenderTarget(null);renderer.render(flat,eye);
  // name labels go on top, untouched by the filter
- const bg=scene.background;scene.background=null;renderer.autoClear=false;renderer.clearDepth();
+ const bg=scene.background;scene.background=null;renderer.autoClear=false;
  // redraw depth only, so walls and people still hide labels and sparks
- camera.layers.set(0);scene.overrideMaterial=depthOnly;renderer.render(scene,camera);scene.overrideMaterial=null;
+ // walls and people hide labels using the depth the filter copied; older browsers redraw the world for it instead
+ if(!PERF.depth||!(renderer.capabilities&&renderer.capabilities.isWebGL2)){renderer.clearDepth();camera.layers.set(0);scene.overrideMaterial=depthOnly;renderer.render(scene,camera);scene.overrideMaterial=null}
  camera.layers.set(1);hatch.value=1;renderer.render(scene,camera);hatch.value=0;
  camera.layers.enableAll();scene.background=bg;renderer.autoClear=true;
 }

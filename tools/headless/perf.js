@@ -18,5 +18,8 @@ eval(src.slice(0,src.indexOf('(async()=>{try{'))+`(async()=>{
  expect('the hero is never hidden',ev("MODELS.filter(m=>m.isHero)[0].hidden===false"));
  ev("PERF.chars=false;cullCharacters()");expect('switching off brings everyone back',ev("MODELS.every(m=>m.obj.visible&&!m.hidden)"));
  expect('story visibility is untouched',ev("!tamQ.g.visible===!S.fnt"));
+ const n=ev("scene.children.length");ev("PERF.areas=true;go('ward',0,6)");await wait(1500);
+ expect('the near list is much shorter and keeps the hero and lights',ev("(()=>{const a=nearby(scene.children);return a.length<scene.children.length/2&&a.includes(hero.g)&&scene.children.every(o=>!o.isLight||a.includes(o))})()"));
+ ev("draw()");expect('drawing puts the whole scene back',ev("scene.children.length")===n);
  console.log(bad?bad+' PERF FAILURES':'ALL PERF CHECKS OK');process.exit(bad?1:0);
 })().catch(e=>{console.log(e.stack);process.exit(1)});}`);
