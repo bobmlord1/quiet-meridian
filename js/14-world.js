@@ -34,8 +34,10 @@ function ground(x,z){                                          // z is local her
 }
 // special crossings: the stone bridge's deck and the stepping stones of the Old Crossing
 const DECK={a:[P.Bridge[0]-4.5,P.Bridge[1]],b:[P.Bridge[0]+4.5,P.Bridge[1]],y:P.Bridge[2]},FORD={a:P.CrossW,b:P.CrossE};
+const STAGES=['Landing','FarStage'].map(n=>({x:P[n][0],z:P[n][1],y:0}));
+const onStage=(x,z)=>STAGES.find(s=>Math.abs(x-s.x)<1.7&&Math.abs(z-s.z)<1.9);
 const onDeck=(x,z)=>segment(x,z,...DECK.a,...DECK.b)[0]<1.6,onFord=(x,z)=>segment(x,z,FORD.a[0],FORD.a[1],FORD.b[0],FORD.b[1])[0]<1.5;
-function walkY(x,z){if(onDeck(x,z))return DECK.y;if(onFord(x,z))return Math.max(ground(x,z),nearLine(x,z,WORLD.river.points)[1]+.15);   /* stones just above the water */   return ground(x,z)}
+function walkY(x,z){if(onDeck(x,z))return DECK.y;const st=onStage(x,z);if(st)return Math.max(ground(x,z),st.y);if(onFord(x,z))return Math.max(ground(x,z),nearLine(x,z,WORLD.river.points)[1]+.15);   /* stones just above the water */   return ground(x,z)}
 
 // ---------- where you can walk: a 1 m map built from water, slope, walls and solid objects ----------
 let cells;const CW=SX*2,CH=SZ*2,cell=(x,z)=>{const i=Math.floor(x+SX),j=Math.floor(z+SZ);return i<0||j<0||i>=CW||j>=CH?-1:j*CW+i};
@@ -47,7 +49,7 @@ function buildWalkMap(){
     if(ok&&nearLine(x,z,WORLD.river.points)[0]<WORLD.river.width/2)ok=false;
     if(ok&&nearLine(x,z,WORLD.stream.points)[0]<WORLD.stream.width/2)ok=false;
     if(!ok&&(roadDist(x,z)<1.7&&nearLine(x,z,WORLD.river.points)[0]>WORLD.river.width/2&&nearLine(x,z,WORLD.stream.points)[0]>WORLD.stream.width/2))ok=true;   // roads are always passable on dry land
-    if(onDeck(x,z)||onFord(x,z))ok=true;
+    if(onDeck(x,z)||onFord(x,z)||onStage(x,z))ok=true;
     cells[j*CW+i]=ok?1:0}
   const stamp=(x0,x1,z0,z1,hit)=>{for(let j=Math.max(0,Math.floor(z0+SZ));j<=Math.min(CH-1,z1+SZ);j++)for(let i=Math.max(0,Math.floor(x0+SX));i<=Math.min(CW-1,x1+SX);i++)if(hit(-SX+i+.5,-SZ+j+.5))cells[j*CW+i]=0};
   for(const w of walls)stamp(Math.min(w[0],w[2])-1,Math.max(w[0],w[2])+1,Math.min(w[1],w[3])-1,Math.max(w[1],w[3])+1,(x,z)=>segment(x,z,...w)[0]<.8);
@@ -60,12 +62,15 @@ const root=new T.Group(),chunks=new Map();root.position.set(0,0,Z0);
 function chunk(x,z){const i=Math.floor((x+SX)/40),j=Math.floor((z+SZ)/40),k=i+','+j;let c=chunks.get(k);
   if(!c){c=new T.Group();c.userData.centre=[-SX+i*40+20,-SZ+j*40+20+Z0];chunks.set(k,c);root.add(c)}return c}
 const flatMat=color=>mat(color);
+// lowest and highest ground under a footprint
+function under(x0,x1,z0,z1){let lo=1e9,hi=-1e9;for(let i=0;i<=4;i++)for(let j=0;j<=4;j++){const h=ground(x0+(x1-x0)*i/4,z0+(z1-z0)*j/4);lo=Math.min(lo,h);hi=Math.max(hi,h)}return [lo,hi]}
+const seated=[];
 function block3(w,h,d,color,x,z,y,yaw=0){const g=chunk(x,z),m=new T.Mesh(new T.BoxGeometry(w,h,d),typeof color==='number'?flatMat(color):color);
-  m.position.set(x,(y===undefined?ground(x,z):y)+h/2,z);m.rotation.y=yaw;g.add(m);return m}
+  m.position.set(x,(y===undefined?under(x-w/2,x+w/2,z-d/2,z+d/2)[0]-.05:y)+h/2,z);   /* on a slope, rest on the low side */   m.rotation.y=yaw;g.add(m);return m}
 function model(name,x,z,fit,yaw,fallback,solid){
   const g=new T.Group();g.position.set(x,ground(x,z)-.05,z);chunk(x,z).add(g);
   const b=new T.Mesh(new T.BoxGeometry(fallback[0],fallback[1],fallback[2]),flatMat(0xc9b697));b.position.y=fallback[1]/2;g.add(b);
-  useModel(g,name,{fit:Object.keys(fit).length?fit:undefined,yaw,hideList:[b]});if(solid)solids.push([x,z,solid]);
+  useModel(g,name,{fit:Object.keys(fit).length?fit:undefined,yaw,hideList:[b]});seated.push({g,name});if(solid)solids.push([x,z,solid]);
 }
 function paintGroundMap(){
   const S=2.4,c=document.createElement('canvas');c.width=SX*2*S;c.height=SZ*2*S;const k=c.getContext('2d'),X=x=>(x+SX)*S,Y=z=>(z+SZ)*S;
@@ -117,16 +122,17 @@ function buildCountry(){
   // Barleyfold: farmhouse, fields, the bridge and Muirneth beyond the Overlook
   const [mx,mz]=P.Marr;model('cottage',mx-7,mz-5,{w:5.5},0,[5,3.4,4],3);
   for(const [fx,fz] of [[mx+10,mz-13],[mx-16,mz+8],[mx+14,mz+12]])for(let i=0;i<9;i++)for(let j=0;j<7;j++){const x=fx+i*1.5-6,z=fz+j*1.5-4.5;if(roadDist(x,z)>2.4)block3(.9,.55,.35,0xc9b25a,x,z)}
-  const [bx,bz]=P.Bridge;block3(9,.35,3.4,pm('stone',0xcfc7b8),bx,bz,DECK.y-.35);for(const s of [-1,1])block3(9,.7,.35,pm('stone',0xbcb2a4),bx,bz+s*1.55,DECK.y);
+  const [bx,bz]=P.Bridge;for(const dx of [-3.6,0,3.6])block3(.9,3,3,pm('stone',0xa89e90),bx+dx,bz,DECK.y-3.3);block3(9,.35,3.4,pm('stone',0xcfc7b8),bx,bz,DECK.y-.35);for(const s of [-1,1])block3(9,.7,.35,pm('stone',0xbcb2a4),bx,bz+s*1.55,DECK.y);
   for(const [dx,dz,w] of [[-168,40,5],[-176,50,4.6],[-163,52,5.2]])model('cottage',dx,dz,{w},.4,[4,3,3.5],3);
   // Grey Orchard: the woodcutter's shelter, the Fallen Circle and the watchtower
   const [hx,hz]=P.Harl;for(const s of [-1.4,1.4])block3(.2,2,.2,wood,hx+4+s,hz);block3(3.6,.2,2,0x8a7458,hx+4,hz,gy(hx+4,hz)+2);
   const [cx,cz]=P.Circle;for(let i=0;i<7;i++){const a=i*.9,x=cx+Math.cos(a)*5,z=cz-6+Math.sin(a)*4;block3(1.8,.7,.8,stone,x,z,undefined,a+1.57);solids.push([x,z,.9])}
-  const [tx,tz]=P.Tower,base=gy(tx,tz-5),tower=new T.Mesh(new T.CylinderGeometry(2.4,3,12,9),pm('stone',0xbcb6ac)),roof=new T.Mesh(new T.ConeGeometry(3.3,2.6,9),pm('wood',0x6e4a35));
+  const [tx,tz]=P.Tower,base=under(tx-3,tx+3,tz-8,tz-2)[0]-.2,tower=new T.Mesh(new T.CylinderGeometry(2.4,3,12,9),pm('stone',0xbcb6ac)),roof=new T.Mesh(new T.ConeGeometry(3.3,2.6,9),pm('wood',0x6e4a35));
   tower.position.set(tx,base+6,tz-5);roof.position.set(tx,base+13.3,tz-5);chunk(tx,tz-5).add(tower,roof);solids.push([tx,tz-5,3.2]);
   // Southern Meadows: ferry stages, boat, Old Crossing stones and the Trade Rest
-  for(const n of ['Landing','FarStage']){const [x,z]=P[n];block3(3.2,.3,3.6,wood,x,z,-.35);for(const s of [-1.5,1.5])block3(.25,1.6,.25,wood,x+s,z,-.4)}
-  block3(2,.5,3.4,0x6e4a35,P.Landing[0]+3,(P.Landing[1]+P.FarStage[1])/2,-1.5,.3);
+  for(const s of STAGES){const level=nearLine(s.x,s.z,WORLD.river.points)[1];s.y=Math.max(level+.7,ground(s.x,s.z)+.08);
+    block3(3.4,.22,3.8,wood,s.x,s.z,s.y-.22);for(const dx of [-1.55,1.55])for(const dz of [-1.7,1.7])block3(.28,4,.28,0x5e4632,s.x+dx,s.z+dz,s.y-3.6)}
+  block3(2,.5,3.4,0x6e4a35,P.Landing[0]+3,(P.Landing[1]+P.FarStage[1])/2,nearLine(P.Landing[0]+3,(P.Landing[1]+P.FarStage[1])/2,WORLD.river.points)[1]-.15,.3);
   for(let t=0;t<=1.001;t+=.1){const x=FORD.a[0]+(FORD.b[0]-FORD.a[0])*t,z=FORD.a[1]+(FORD.b[1]-FORD.a[1])*t,[d,level]=nearLine(x,z,WORLD.river.points);if(d<WORLD.river.width/2+1)block3(1.1,.5,1.1,stone,x+rnd()*.3,z+rnd()*.3,level-.35,rnd())}
   for(const s of [-1,1])block3(1.4,1.8,1.4,stone,FORD.a[0]+s*3,FORD.a[1]-s*1.5);                         // broken piers that give the crossing away
   const [rx,rz]=P.Trade;model('tent',rx+4,rz+3,{},0,[3,2,3],2);model('campfire',rx,rz+4,{},0,[1,.5,1],.8);model('crates',rx-4,rz+3,{},0,[1.2,1,1],.9);
@@ -152,9 +158,10 @@ function scatter(count,geo,colour,pick,solid=0){
 function buildGrowth(){
   const [fx,fz]=WORLD.forest.centre,[frx,frz]=WORLD.forest.radius,anywhere=()=>[rnd()*SX*2-SX,rnd()*SZ*2-SZ,.7+rnd()*.7];
   const wooded=()=>{const p=anywhere();return ((p[0]-fx)/frx)**2+((p[1]-fz)/frz)**2<1?p:null};
-  const lone=()=>{const p=anywhere();return (p[0]>-52&&p[0]<52&&p[1]>-42&&p[1]<56)||ground(p[0],p[1])>32||Object.values(P).some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<9)?null:p};
+  const lone=()=>{const p=anywhere();return (p[0]>-52&&p[0]<52&&p[1]>-42&&p[1]<56)||ground(p[0],p[1])>32||inShot(p)||Object.values(P).some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<9)?null:p};
   const trunk=new T.CylinderGeometry(.18,.28,2.4,5);trunk.translate(0,1.2,0);const crown=new T.IcosahedronGeometry(1.5,0);crown.translate(0,3.3,0);
-  const forestPick=()=>{const p=wooded();return p&&!Object.values(P).some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<7)?p:null};
+  const inShot=p=>WORLD.views.some(n=>Math.abs(p[0]-P[n][0])<5&&p[1]-P[n][1]>-2&&p[1]-P[n][1]<20);   /* nothing between a viewpoint and its camera */
+  const forestPick=()=>{const p=wooded();return p&&!inShot(p)&&!Object.values(P).some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<7)?p:null};
   const spots=[];let tries=0;while(spots.length<520&&tries++<9000){const p=forestPick();if(p)spots.push(p)}
   while(spots.length<700&&tries++<20000){const p=lone();if(p)spots.push(p)}
   let i=0;const next=()=>spots[i++]||null;scatter(spots.length,trunk,0x6b5040,next,.35);i=0;const keep=seed;scatter(spots.length,crown,0x6f8c59,next);seed=keep;
@@ -179,9 +186,19 @@ function buildPeople(){
     ['Fallen Circle','Circle',3.5],['Old Watchtower','Tower',4],['Ferry Landing','Landing',3.5],['Old Crossing','CrossW',3],['Trade Rest','Trade',4],['Three-Stone Rise','Three',5],['Pilgrim Shelter','PShelter',4],['Sorn Vault','Sorn',9]])
     tag(text,P[n][0],ground(P[n][0],P[n][1])+h,Z0+P[n][1]);
 }
+// once models have arrived and their true size is known: buildings get a level stone footing, small things rest on the ground
+function seatModels(){
+  scene.updateMatrixWorld(true);const box=new T.Box3(),footing=pm('stone',0xa89e90);
+  for(const s of seated){box.setFromObject(s.g);if(box.isEmpty())continue;
+    const x0=box.min.x,x1=box.max.x,z0=box.min.z-Z0,z1=box.max.z-Z0,[lo,hi]=under(x0,x1,z0,z1),big=['cottage','shop','guildhall'].includes(s.name),base=big?hi-.05:lo-.05;
+    s.g.position.y+=base-box.min.y;s.base=base;s.low=lo;
+    if(big&&hi-lo>.1){const m=block3((x1-x0)*.96,base-lo+.4,(z1-z0)*.96,footing,(x0+x1)/2,(z0+z1)/2,lo-.3);s.footing=m}
+  }
+  scene.updateMatrixWorld(true);
+}
 // merge the built scenery by chunk, once every model has arrived
 function batchWorld(){
-  scene.updateMatrixWorld(true);
+  seatModels();
   for(const c of chunks.values()){const groups=new Map();
     c.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.userData.terrain||o.userData.batch||!o.visible||Array.isArray(o.material))return;
       let p=o;while(p){if(!p.visible)return;p=p.parent}
@@ -203,7 +220,9 @@ const baseBlend=camBlend;
 camBlend=(d0,a0,dt)=>{const [d,a]=baseBlend(d0,a0,dt),p=hero.g.position;
   if(editing||!has(p.x,p.z)){blend=0;return [d,a]}
   blend+=(viewWeight(p.x,p.z)-blend)*(1-Math.exp(-1.8*dt));                           // eases in and out over a second or two
-  const V=WORLD.viewpoint,s=blend*blend*(3-2*blend);return [d+(V.dist-d)*s,a+(V.pitch-a)*s];
+  const V=WORLD.viewpoint,C=WORLD.camera,s=blend*blend*(3-2*blend),narrow=1+Math.max(0,1-camera.aspect)*.8;
+  const nd=(C.dist+d-9)*narrow,na=C.pitch+a-30;                                         // the sliders still nudge both
+  return [nd+(Math.max(V.dist,nd*.95)-nd)*s,na+(V.pitch-na)*s];
 };
 function frame(p){
   const inside=has(p.x,p.z);
@@ -219,7 +238,7 @@ function frame(p){
   AREAS.world.name='World stand-in'+(best?' · '+(NAMES[best]||best):'');
 }
 const NAMES={Market:'Market Ward',Cross:'Market Ward',Lantern:'Lantern Close',Upper:'Upper Ward',Quay:'Low Quay',Shrine:'Old Shrine',Marr:'Marr Farm',OGate:'Orchard Gate',Harl:'Woodcutter’s Shelter',Circle:'Fallen Circle',Tower:'Watchtower Rise',Lane:'Old Orchard Lane',Landing:'Ferry Landing',FarStage:'South stage',CrossW:'Old Crossing',CrossE:'Old Crossing',Trade:'Trade Rest',Three:'Three-Stone Rise',PShelter:'Pilgrim Shelter',Quarry:'Quarry Spur',Sorn:'Sorn Ridge',Cairns:'Pilgrim Road',Overlook:'Overlook',Bridge:'Stone Bridge',EGate:'East gate',WestGate:'West gate',NGate:'North gate'};
-return {build,has,height:(x,z)=>walkY(x,z-Z0),ground,open,frame,root,chunks,P,Z0,NAMES,edges,get cells(){return cells},CW,CH,SX,SZ,get built(){return built},get batched(){return batched}};
+return {build,seated,STAGES,under,has,height:(x,z)=>walkY(x,z-Z0),ground,open,frame,root,chunks,P,Z0,NAMES,edges,get cells(){return cells},CW,CH,SX,SZ,get built(){return built},get batched(){return batched}};
 })();
 terrain=W;
 

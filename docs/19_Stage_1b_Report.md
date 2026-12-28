@@ -52,3 +52,15 @@ Draw calls in the stand-in: 95 to 496. Triangles: 47k to 384k. These are no high
 ## Stage 2 recommendation
 
 Proceed to Stage 2 as a review of this stand-in: walk it, judge size, slopes, crossings and views, and adjust the map. Before dressing anything, run **Debug → benchmark world** on both devices. The laptop was borderline in Stage 1a, so treat the resolution setting as the fallback.
+
+## After the Project Owner's first walk
+
+**Laptop benchmark (passes, in the Project Owner's judgment):** 45 to 60 fps across the stand-in (lowest at the Quay, 45). Reducing resolution changed little, so it stays at 100%. Phone not yet run.
+
+**Feedback:** size and freedom feel good; the low-poly trees are a keeper.
+
+**Changed:**
+- Buildings sit on stone footings on slopes; smaller objects rest on the ground.
+- The ferry stages are decks on piles that the player walks on; the bridge has piers.
+- The open-world camera is pulled back and slightly higher (13.5 m, 32 degrees), further in tall, narrow windows. Settings are in `data/world.js`.
+- Trees are kept out of the camera's line at viewpoints.

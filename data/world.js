@@ -62,6 +62,8 @@ const WORLD={
   stream:{width:3.6,points:[[-83.2,-63.2],[-80.9,-45.0],[-78.6,-25.5],[-75.8,-5.3],[-72.0,15.2],[-68.1,35.8],[-62.0,54.4],[-52.9,70.6],[-40.0,84.0]]},
   // places where the camera flattens and the fog recedes to show a landmark
   views:["Market", "Quay", "FarStage", "Marr", "Overlook", "OGate", "Harl", "Cairns", "Three", "PShelter"],
+  // the everyday camera out here (indoors and in the old areas it is unchanged); tall, narrow windows pull back further
+  camera:{dist:13.5,pitch:32},
   viewpoint:{radius:11,dist:12,pitch:4,fog:260},
   forest:{centre:[-46.0, -120.0],radius:[96,76]},
 };
