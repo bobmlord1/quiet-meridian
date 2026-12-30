@@ -1,3 +1,5 @@
+> **Geography update (implemented):** Sorn Ridge is a split group of dark peaks with a lit seam above the vault entrance. Where older text below describes separate outdoor maps, this note takes precedence.
+
 <PARSED TEXT FOR PAGE: 1 / 2>
                                                                THE VEYR MARCH | REGIONAL DESIGN PACKAGE
 
@@ -22,7 +24,7 @@ A road branches east from the upper edge of Inverraigh, climbing through low sla
 passes several old pilgrim stones before reaching a sheltered plateau and the approach to Sorn Ridge.
 Subareas:
 1. Lower Pilgrim Road: a worn road with occasional cairns and roadside niches.
-2. Three-Stone Rise: three standing stones with shallow grooves and a view toward the valley.
+2. Three-Stone Rise: three standing stones with shallow grooves and a view up to Sorn Ridge.
 3. Abandoned Quarry Spur: optional short side path; contains tool marks and a blocked cut.
 4. Pilgrim Shelter: small roofed shelter used by travelers; contains a Hearthbound offering niche.
 5. Sorn Ridge Approach: visible entrance route to the The Sorn Vault, secured until the main quest
@@ -76,7 +78,7 @@ interior.
    No major combat encounter required.
 
 7. Implementation boundaries
-   One compact uplands map.
+   The uplands are part of the connected world, climbing from the East gate to Sorn Ridge.
    No new named character.
    The The Sorn Vault entrance remains unavailable until the main quest flag CHOIR_ACCESS_GRANTED is
     true.

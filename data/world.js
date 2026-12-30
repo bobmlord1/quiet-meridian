@@ -2,6 +2,22 @@
 // move a point, change a height, add a route, then reload. Generated once from the approved map (revision 2).
 const WORLD={
   size:{x:200,z:180},
+
+  // ---- where people stand and where prompts appear (same metres). Move these to move the story ----
+  people:{Bram:[-28,7.1],Hesta:[-11.8,10.6],Pellia:[-18.5,7.1],Tamsin:[-26.6,15.6],Corren:[-21.4,15.6],
+    Sera:[27,6.8],Edda:[38,6.8],Lysa:[-129,37],Mira:[-170,47],Orin:[-167,48.5],Dalen:[-164,46],
+    Harl:[-50,-81],Edric:[-17,-135],Jory:[-.5,64],Ansel:[6,63],Nessa:[33,36]},
+  spots:{bram:[-28,7.9],hesta:[-12.6,10.6],pellia:[-18.5,7.9],tam:[-26.6,14.8],cor:[-21.4,14.8],rumor:[-24,18],fountain:[-24,14],
+    sera:[27,7.8],edda:[38,7.8],cmp:[40,9.4],hall:[-13,-21.6],hallExit:[-13,-20],d1:[-28,-20.8],d2:[13,-22.6],
+    rise:[112,-61],quarry:[148.8,-37],shelter:[141,-88.5],ridge:[172,-108],in:[166,-126.4],sornExit:[166,-123.5],nessa:[33,36.8],
+    lysa:[-129,37.8],marker:[-125,30],goat:[-141,42],over:[-155,79],mira:[-170,47.8],orin:[-167,49.3],dalen:[-164,46.8],
+    harl:[-50,-80.2],tree0:[-60,-90],tree1:[-68,-98],tree2:[-75,-104],circle:[-80,-109],edric:[-17,-134.2],bell:[-23.5,-139],socket:[-20,-137.6],notch:[-16.5,-139],
+    jory:[-.5,64.8],moor:[4.6,66],far:[.6,89.4],Landing:[2,67.4],FarStage:[2,87],arrive:[-40,14]},
+  // gates stay shut until the investigation is authorized: [x, z, half width]
+  gates:[[-46,14,4],[0,-35.2,4],[46,-20.8,4],[.3,50.8,4.5]],
+  // town houses placed by hand: [x, z, kind, turn]
+  houses:[[-38,30,'cottage',0],[-28,34,'shop',0],[-14,32,'cottage',1.57],[-36,43,'shop',3.14],[-12,43,'cottage',3.14],[13,31,'shop',0],[22,41,'cottage',1.57],[13,44,'cottage',3.14],
+    [42,43,'shop',-1.57],[31,-6,'cottage',0],[41,-6,'shop',0],[32,-28,'cottage',0],[-40,-2,'shop',1.57],[-38,-12,'cottage',1.57],[-32,-9,'shop',0],[11,-4,'cottage',-1.57],[21,-7,'shop',0]],
   // named points: [x, z, height]
   places:{
     WestGate:[-52.0, 14.0, 2],
@@ -11,6 +27,7 @@ const WORLD={
     Lantern:[31.2, 11.2, 5],
     UStair:[0.0, -4.0, 6],
     Upper:[0.0, -20.8, 10],
+    HallFront:[-13.0, -17.0, 10],
     NGate:[0.0, -38.0, 10],
     Quay:[0.0, 46.8, 0],
     Shrine:[34.0, 36.0, 2],
@@ -61,7 +78,9 @@ const WORLD={
   river:{width:14,points:[[200.0,-75.2,9.0],[180.3,-52.2,7.0],[159.4,-23.3,5.0],[137.2,7.6,3.0],[113.5,36.6,1.0],[88.0,60.0,-1.0],[88.0,60.0,-1.5],[62.4,70.2,-1.5],[34.9,74.2,-1.5],[7.4,75.6,-1.5],[-18.2,77.7,-1.5],[-40.0,84.0,-1.5],[-40.0,84.0,-1.5],[-55.3,96.3,-1.6],[-64.2,113.2,-1.7],[-69.1,133.5,-1.8],[-72.3,156.2,-1.9],[-76.0,180.0,-2.0]]},   // [x, z, water height]
   stream:{width:3.6,points:[[-83.2,-63.2],[-80.9,-45.0],[-78.6,-25.5],[-75.8,-5.3],[-72.0,15.2],[-68.1,35.8],[-62.0,54.4],[-52.9,70.6],[-40.0,84.0]]},
   // places where the camera flattens and the fog recedes to show a landmark
-  views:["Market", "Quay", "FarStage", "Marr", "Overlook", "OGate", "Harl", "Cairns", "Three", "PShelter"],
+  views:["Market", "Quay", "FarStage", "Marr", "Overlook", "OGate", "Harl", "Cairns", "Three", "PShelter","HallFront","u4"],
+  // viewpoints that also tilt upward (metres the aim is raised) so a high landmark fits on screen
+  lift:{Three:2.5,PShelter:3.2,u4:3.5,Quarry:2.2},
   // the everyday camera out here (indoors and in the old areas it is unchanged); tall, narrow windows pull back further
   camera:{dist:13.5,pitch:32},
   viewpoint:{radius:11,dist:12,pitch:4,fog:260},

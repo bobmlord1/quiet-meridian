@@ -117,7 +117,7 @@ districtTick.sorn=p=>{
   if(p.x>3.8&&p.x<6.9&&z<-19.7&&z>-25.3){hero.g.position.set(6.6,hero.g.position.y,HZ-17);toast('A slab gives way. You slide back to the start of the passage, unhurt.');return}
   if(!S.passed&&z<-30){S.passed=1;save()}
   if(!S.nave&&!navePlaying&&z<-58.5)return naveScene();
-  const L=[['out','Leave the Sorn Vault',0,25,()=>go('slate',0,-14.6,()=>{if(S.nave){S.out=1;save()}})],['rec','Touch the recesses',-3.8,-3.5,()=>S.gal?seq([['Ilyra','The recesses are lit. The way north is open.']]):hcPuzzle()]];
+  const L=[['out','Leave the Sorn Vault',0,25,()=>go('world',...WORLD.spots.sornExit,()=>{if(S.nave){S.out=1;save()}})],['rec','Touch the recesses',-3.8,-3.5,()=>S.gal?seq([['Ilyra','The recesses are lit. The way north is open.']]):hcPuzzle()]];
   if(!S.frag)L.push(['frag','Read the record fragment',-12,-24,fragment]);
   if(!S.hcWallSeen)L.push(['far','Study the far wall',0,-47.2,farWall]);
   pickSpot(p,'sorn',L);

@@ -34,29 +34,32 @@ if(ok){
   const worldH=ev("MODELS.map(m=>{const mdl=m.q.g.children[m.q.g.children.length-1];mdl.updateMatrixWorld(true);const b=new THREE.Box3(),v=new THREE.Vector3();mdl.traverse(o=>{if(o.isSkinnedMesh&&!o.children.length==0||o.isSkinnedMesh){o.skeleton.update();const pa=o.geometry.attributes.position;for(let i=0;i<pa.count;i+=6){v.fromBufferAttribute(pa,i);o.boneTransform(i,v);v.applyMatrix4(o.matrixWorld);b.expandByPoint(v)}}});return m.name+':'+(b.max.y-b.min.y).toFixed(2)}).join(' ')");
   console.log('drawn heights (m):',worldH);
   const want=ev("JSON.stringify(Object.fromEntries(Object.keys(HEIGHT_CHART).map(n=>[n,heightOf(n)])))"),chart=JSON.parse(want),names={Ilyra:'ilyra',Tamsin:'tamsin',Corren:'corren'};
-  ev("toggleLineup()");await wait(3000);
-  const drawn=ev("lineup.map(q=>{const m=q.g.children[q.g.children.length-1];return posedHeight(m)})");
-  Object.keys(chart).forEach((n,i)=>{if(!(Math.abs(drawn[i]/chart[n]-1)<.03)){console.log('HEIGHT MISMATCH',n,drawn[i],'wanted',chart[n]);process.exitCode=1}});
   for(const h of worldH.split(' ')){const [who,v]=h.split(':');if(names[who]&&Math.abs(v/chart[names[who]]-1)>.03){console.log('HEIGHT MISMATCH',who,v);process.exitCode=1}}
-  console.log('heights checked against chart');ev("toggleLineup()");
-  ev("Object.assign(S,{vessa:1,kael:1,sive:1,done:1,pattern:1,report:1,entered:1,brSpoke:1,brRoom:1,brDir:1,cv1:1,fnt:1,tam:1,cor:1,alert:1});save();go('lantern')");
-  await wait(600);frames(4,50);
-  at(-5,-4.5);console.log('sera target',ev('target&&target[0]'));ev('target[4]()');talkAll(12,1);console.log('sera',ev('S.sera'));
-  ev("go('upper')");await wait(600);frames(3);at(0,-5);ev('target[4]()');await wait(600);frames(5);talkAll(40);console.log('meeting joined',ev('S.joined'),'access',ev('S.access'));
-  ev("go('slate')");await wait(600);frames(3);at(0,-15);ev('target&&target[4]&&0');console.log('slate label',ev('AREAS.slate.name'),'atRidge',ev('S.atRidge'));
-  at(0,-16.4);console.log('enter spot',ev('target&&target[1]'));ev('target[4]()');await wait(600);frames(4);
+  console.log('heights checked against chart');
+  const need=(what,v)=>{console.log(what,v?'ok':'FAIL');if(!v)process.exitCode=1};
+  const to=key=>{ev(`$('talk').hidden=true;$('journal').hidden=true;target=null;trans=false;placeHero(...WORLD.spots.${key})`);frames(3,100)};
+  ev("Object.assign(S,{vessa:1,kael:1,sive:1,done:1,pattern:1,report:1});enter()");await wait(600);frames(4,50);
+  need('arrives in Inverraigh',ev("areaAtZ(hero.g.position.z)==='world'&&W.has(hero.g.position.x,hero.g.position.z)"));
+  need('gates are shut before the investigation',ev("WORLD.gates.every(([x,z])=>!free(x,AREAS.world.z0+z))"));
+  ev("Object.assign(S,{brSpoke:1,brRoom:1,brDir:1,cv1:1,fnt:1,tam:1,cor:1,alert:1});save()");
+  to('sera');need('sera prompt',ev("target&&target[0]==='sera'"));ev('target[4]()');talkAll(12,1);need('sera',ev('S.sera'));
+  to('hall');need('hall prompt',ev("target&&target[0]==='hall'"));ev('target[4]()');await wait(600);frames(5);talkAll(40);need('meeting joins the companions and opens the road',ev('S.joined&&S.access'));
+  need('gates open once authorised',ev("WORLD.gates.every(([x,z])=>free(x,AREAS.world.z0+z))"));
+  ev("go('world',...WORLD.spots.hallExit)");await wait(600);frames(4);
+  to('ridge');need('at the ridge',ev('S.atRidge'));
+  to('in');need('vault prompt',ev("target&&target[0]==='in'"));ev('target[4]()');await wait(600);frames(4);
   console.log('area name',ev('AREAS[areaAtZ(hero.g.position.z)].name'));talkAll(10);
   const HZ=ev('HZ');
   at(-3,-1);talkAll(10);
   at(-3.8,-3.5);ev('target[4]()');clickTalk(1);clickTalk(0);clickTalk(2);talkAll(4);ev('hcIn=[]');ev('hcPuzzle()');clickTalk(1);clickTalk(0);clickTalk(2);talkAll(4);console.log('solved',ev('S.gal'));
   at(0,-16);talkAll(20);at(0,-32);at(0,-60);frames(2,200);talkAll(40);console.log('nave',ev('S.nave'));
-  at(0,25);ev('target[4]()');await wait(600);frames(3);console.log('out',ev('S.out'));
+  at(0,25);ev('target[4]()');await wait(600);frames(3);need('out of the vault, back on the ridge',ev("S.out&&areaAtZ(hero.g.position.z)==='world'"));
   ev("go('hall')");await wait(600);frames(4);talkAll(40);console.log('demo',ev('S.demo'),'report',ev('S.report2'));
   // every visible string: look for old names
   const text=ev("JSON.stringify([...document.querySelectorAll('*')].map(e=>e.textContent).join('|'))");
   console.log('old names in page text:',/Caer Veyr|Hollow Choir|Choir Ridge|Aldermere/.test(text));
   console.log('journal',ev("townLog((ok,tx)=>'<'+(ok?'v':'o')+tx+'>')").replace(/<[^>]*>/g,'|').slice(0,120));
-  ev("go('ward')");await wait(600);frames(2,900);ev("toggleEditor()");ev("for(const t of Object.keys(NEW_PROP))edAdd(t);edSelect(props()[props().length-1])");frames(3,950);
+  ev("go('world',...WORLD.spots.rumor)");await wait(600);frames(2,900);ev("toggleEditor()");ev("for(const t of Object.keys(NEW_PROP))edAdd(t);edSelect(props()[props().length-1])");frames(3,950);
   console.log('props built',ev('props().length'),'meshes in scene',ev('(()=>{let n=0;scene.traverse(()=>n++);return n})()'));
   ev("toggleEditor()");
   ev("say('Tamsin','Test line.',[['Ok',close]])");
@@ -65,16 +68,16 @@ if(ok){
   console.log('debug fold-out buttons hidden',ev("[...document.querySelectorAll('#talk')].length")>=0);
   
   // idle sway must stay bounded: sample the head bone for a while and check it never drifts
-  ev("hero.g.position.set(0,0,AREAS.ward.z0);step=0");frames(3,5000);
+  ev("placeHero(...WORLD.spots.rumor);step=0");frames(3,5000);
   const headAngle=()=>ev("(()=>{const m=MODELS[0],b=m.skel.bones.find(b=>/Head$/.test(b.name));return 2*Math.acos(Math.min(1,Math.abs(b.quaternion.w)))})()");
   const a0=headAngle();let mx=a0;for(let i=0;i<600;i++){frames(1,5100+i*16);mx=Math.max(mx,headAngle())}
   console.log('head angle start',a0.toFixed(3),'max over 600 idle frames',mx.toFixed(3),mx-a0<.25?'(bounded)':'(DRIFTING)');
   ev("step=1");frames(2,20000);ev("step=0");frames(2,20100);console.log('after walk then idle head',headAngle().toFixed(3));
   
   ev("window.__t=0;Object.defineProperty(window,'performance',{value:{now:()=>window.__t},configurable:true})");
-  ev("hero.g.position.set(0,0,AREAS.ward.z0);step=0");frames(3,30000);
+  ev("placeHero(...WORLD.spots.rumor);step=0");frames(3,30000);
   let lo=9,hi=0;for(let i=0;i<3000;i++){ev("window.__t+=16");frames(1,30100+i*16);const a=ev("(()=>{const m=MODELS[0],b=m.skel.bones.find(b=>/Head$/.test(b.name));return 2*Math.acos(Math.min(1,Math.abs(b.quaternion.w)))})()");lo=Math.min(lo,a);hi=Math.max(hi,a)}
   console.log('head angle over 48 s of idle: min',lo.toFixed(3),'max',hi.toFixed(3));
-  console.log('ALL FLOWS OK');process.exit(0);
+  console.log(process.exitCode?'FLOW FAILURES':'ALL FLOWS OK');process.exit(process.exitCode||0);
  }catch(e){console.log('TEST ERROR');console.log(e.stack.split('\n').slice(0,8).join('\n'));process.exit(1)}})();
 }

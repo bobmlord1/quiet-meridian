@@ -1,3 +1,5 @@
+> **Geography update (implemented):** Inverraigh, Barleyfold, the Grey Orchard, Southern Meadows and Slate Uplands are one connected world; camp and Shale Vault, the Castellan’s Hall interior and Sorn Vault are separate. No backward compatibility for saves is required before release (positions saved in the old maps restart at the town gate). Where older text below describes separate outdoor maps, this note takes precedence.
+
 # AI Developer Handoff — Veyr March First Playable Vertical Slice
 
 **Document ID:** VM-HANDOFF-09  

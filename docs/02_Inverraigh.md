@@ -1,3 +1,5 @@
+> **Geography update (implemented):** West, North and East gates and the Low Quay gate open when the investigation is authorized. The North gate leads to the Grey Orchard. Where older text below describes separate outdoor maps, this note takes precedence.
+
 <PARSED TEXT FOR PAGE: 1 / 4>
                                                                  THE VEYR MARCH | REGIONAL DESIGN PACKAGE
 
@@ -106,7 +108,7 @@ Gameplay functions:
       Environmental storytelling about water levels and strange reflections.
 
 3. Town traversal
-The town is divided into district maps connected by short gates, stairways, or street transitions. Keep
+The districts share one walled town in the connected world, joined by streets: Market Ward in the centre, Lantern Close east, Upper Ward north and highest, Low Quay south, the Old Shrine south-east.
 navigation legible. The Upper Ward should be visually distinct and slightly more guarded; the Market
 Ward should be dense and warm; Lantern Close should be quiet and orderly; the Old Shrine should feel
 older than surrounding construction.
@@ -195,11 +197,11 @@ Inverraigh must be memorable through silhouette and navigation: river, bridge, e
 Collegium's pale stone roofline.
 
 9. Implementation acceptance criteria
-     Four or five district maps, with short travel transitions.
+     One continuous town; no travel transitions between districts.
      All town service interactions are functional or clearly marked as decorative.
      The named roster does not expand beyond the master register.
      Main quest access cannot be blocked by refusing an optional service.
-     Ambient citizens despawn outside the active district and have no persistent schedules.
+     Ambient citizens are hidden when out of view and have no persistent schedules.
 
 
 

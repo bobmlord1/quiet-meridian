@@ -7,8 +7,8 @@ const body=`(async()=>{try{
   const labels=new Set();
   const clickAll=(pick=0)=>{let n=0;while(!ev("$('talk').hidden")&&n++<80){const b=[...doc.querySelectorAll('#talk button')];b.forEach(x=>labels.add(x.textContent));
     (b[typeof pick==='function'?pick(b,n):Math.min(pick,b.length-1)]).click()}expect('conversation ended',n<80)};
-  const use=async(area,x,z,key,pick)=>{ev("trans=false;$('talk').hidden=true;target=null;hero.g.position.set("+x+",0,AREAS."+area+".z0+("+z+"));townTick(hero.g.position)");
-    const got=ev("target&&target[0]");if(key){expect('prompt '+key+' (got '+got+')',got===key);if(got!==key)return;ev("target[4]()")}clickAll(pick)};
+  const use=async(key,pick,expectPrompt=true)=>{ev("trans=false;$('talk').hidden=true;$('journal').hidden=true;target=null;placeHero(...WORLD.spots."+key+");townTick(hero.g.position)");
+    const got=ev("target&&target[0]");if(expectPrompt){expect('prompt '+key+' (got '+got+')',got===key);if(got!==key)return;ev("target[4]()")}clickAll(pick)};
   ev("$('title').hidden=true");
   // ---- the check service against the registry ----
   const ids=ev("Object.keys(PROGRESSION.checks)");ev("S.grown={}");
@@ -17,25 +17,28 @@ const body=`(async()=>{try{
   ev("S.grown={}");expect('unknown growth throws',(()=>{try{ev("grow('NOPE')");return false}catch(e){return true}})());
   // ---- side quests ----
   ev("Object.assign(S,{done:1,entered:1,access:1,joined:1,invest:1,cv1:1,fnt:1,tam:1,cor:1,sera:1,meet:1,grown:{}})");
-  await use('ward',-11.5,9.6,'roads',3);
-  await use('barley',-4,1,'lysa');expect('lysa met',ev('S.lysaMet'));
-  await use('barley',-6,-1.6,'marker',2);expect('BF-01 done',ev("S.bf01&&S.lysaTrust==='RESPECTFUL'"));
-  await use('barley',-9.4,6.2,'goat',b=>b.length-1);expect('goat latch',ev('S.latch'));
-  await use('barley',6,-4,'over');expect('overlook',ev('S.alder'));
-  await use('barley',8,-8.4,'mira');expect('mira',ev('S.miraMet&&S.domestic'));
-  await use('barley',10,-8.2,'orin');expect('orin',ev('S.orinMet'));
-  await use('barley',11.6,-7,'dalen');expect('BF-02 report',ev('S.alderSeen&&S.alderReport'));
-  await use('orchard',-5.8,7.2,'harl');expect('harl',ev('S.harlMet'));
-  for(const [i,x,z] of [[0,-3,2.8],[1,-6,-1.2],[2,-8.5,-5.2]])await use('orchard',x,z,'tree'+i);
-  await use('orchard',-8,-9,'circle');await use('orchard',-5.8,7.2,'harl');expect('GO-01 done',ev('S.greyMarks'));
-  await use('orchard',8,-3.6,'edric');await use('orchard',6,-5,'bell');await use('orchard',10.2,-5.4,'socket');await use('orchard',11,-7.6,'notch');
-  await use('orchard',8,-3.6,'edric');await use('orchard',8,-3.6,'edric',2);expect('GO-02 done',ev("S.ritual&&S.edricReport==='PATTERN'"));
-  await use('meadows',-2.6,-2.2,'jory');expect('jory',ev('S.joryMet&&S.anselMet'));
-  await use('meadows',1.7,-4.8,'moor');await use('meadows',-.6,-5.2,'far');await use('meadows',-2.6,-2.2,'jory',2);expect('SM-01 done',ev("S.ferry==='WITNESS'"));
-  await use('lantern',6,-5.2,'edda',b=>b.length-1);expect('edda',ev('S.eddaMet'));
-  await use('slate',7.2,-11,'nessa');expect('nessa',ev('S.nessaMet'));
-  await use('slate',11,6,null);await use('slate',7.2,-11,'nessa');expect('SU-01 done',ev("S.riseSeen&&S.pilgrim"));
-  await use('lantern',8,-4.2,'cmp');await use('lantern',6,-5.2,'edda',2);expect('CV-04 done, sharing open after meeting Nessa',ev("S.register==='SHARED'"));
+  await use('lysa');expect('lysa met',ev('S.lysaMet'));
+  await use('marker',2);expect('BF-01 done',ev("S.bf01&&S.lysaTrust==='RESPECTFUL'"));
+  await use('goat',b=>b.length-1);expect('goat latch',ev('S.latch'));
+  await use('over');expect('overlook',ev('S.alder'));
+  await use('mira');expect('mira',ev('S.miraMet&&S.domestic'));
+  await use('orin');expect('orin',ev('S.orinMet'));
+  await use('dalen');expect('BF-02 report',ev('S.alderSeen&&S.alderReport'));
+  await use('harl');expect('harl',ev('S.harlMet'));
+  for(const k of ['tree0','tree1','tree2'])await use(k);
+  await use('circle');await use('harl');expect('GO-01 done',ev('S.greyMarks'));
+  await use('edric');await use('bell');await use('socket');await use('notch');
+  await use('edric');await use('edric',2);expect('GO-02 done',ev("S.ritual&&S.edricReport==='PATTERN'"));
+  ev("trans=false;$('talk').hidden=true;target=null;placeHero(...WORLD.spots.Landing);townTick(hero.g.position);target&&target[4]()");
+  expect('ferry waits for Jory',ev("Math.abs(hero.g.position.z-AREAS.world.z0-WORLD.spots.Landing[1])<1&&!trans"));
+  await use('jory');expect('jory',ev('S.joryMet&&S.anselMet'));
+  await use('Landing');await new Promise(r=>setTimeout(r,4600));expect('ferry goes south',ev("Math.abs(hero.g.position.z-AREAS.world.z0-WORLD.spots.FarStage[1])<1"));
+  await use('far');await use('FarStage');await new Promise(r=>setTimeout(r,4600));expect('ferry comes back',ev("Math.abs(hero.g.position.z-AREAS.world.z0-WORLD.spots.Landing[1])<1"));
+  await use('moor');await use('jory',2);expect('SM-01 done',ev("S.ferry==='WITNESS'"));
+  await use('edda',b=>b.length-1);expect('edda',ev('S.eddaMet'));
+  await use('nessa');expect('nessa',ev('S.nessaMet'));
+  await use('rise',0,false);await use('nessa');expect('SU-01 done',ev("S.riseSeen&&S.pilgrim"));
+  await use('cmp');await use('edda',2);expect('CV-04 done, sharing open after meeting Nessa',ev("S.register==='SHARED'"));
   // ---- growth totals: every side quest event, once ----
   const totals=ev("['observation','fieldcraft','history','diplomacy'].map(p=>p+' '+proficiency(p)).join(', ')");console.log('proficiency after side quests:',totals);
   expect('all 14 side quest growth events, once each',ev('Object.keys(S.grown).length')===14);

@@ -32,7 +32,8 @@ const sb=Object.assign(document.createElement('button'),{style:'position:fixed;r
 const label=()=>sb.textContent=muted?'Sound off':'Sound on';label();document.body.append(sb);
 sb.onclick=()=>{muted=!muted;label();try{localStorage.setItem('qm-mute',muted?'1':'0')}catch(e){}};
 
-const SURFACE={camp:'earth',slate:'earth',ward:'stone',lantern:'stone',upper:'stone',hall:'wood',sorn:'hall'};
+const SURFACE={camp:'earth',hall:'wood',sorn:'hall'};
+const inTown=p=>areaAtZ(p.z)=='world'&&Math.abs(p.x)<46&&p.z-AREAS.world.z0>-35&&p.z-AREAS.world.z0<51;      // inside the walls
 function footfall(kind){
   if(!au||muted||!noiseBuf)return;const now=au.currentTime,v=TUNE.sfx*(kind=='earth'?.22:.3);
   const src=au.createBufferSource(),f=au.createBiquadFilter(),g=au.createGain();src.buffer=noiseBuf;src.playbackRate.value=.8+Math.random()*.5;
@@ -63,12 +64,12 @@ function ambience(p,dt,t){
     if(i&&!q.follow){const x=p.x-q.g.position.x,z=p.z-q.g.position.z,turn=(Math.hypot(x,z)<3.5?Math.atan2(x,z):0)-q.g.rotation.y;q.g.rotation.y+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*5)}
   });
   if(!au)return;
-  const fs=Math.floor(step/Math.PI);if(fs!==lastFs){if(step>0&&!busy())footfall(SURFACE[areaAtZ(p.z)]=='earth'&&p.z<-4?'hall':SURFACE[areaAtZ(p.z)]||'earth');lastFs=fs}
-  if(mur){const inTown=areaAtZ(p.z)=='ward'&&!(muted),w=inTown?Math.max(0,1-Math.hypot(p.x,p.z-AREAS.ward.z0-2)/26):0;mur.gain.setTargetAtTime(inTown?.03*TUNE.sfx*(.4+w):0,au.currentTime,.6)}
+  const fs=Math.floor(step/Math.PI);if(fs!==lastFs){if(step>0&&!busy())footfall(areaAtZ(p.z)=='world'?(inTown(p)?'stone':'earth'):SURFACE[areaAtZ(p.z)]=='earth'&&p.z<-4?'hall':SURFACE[areaAtZ(p.z)]||'earth');lastFs=fs}
+  if(mur){const town=inTown(p)&&!(muted),w=town?Math.max(0,1-Math.hypot(p.x-WORLD.spots.fountain[0],p.z-AREAS.world.z0-WORLD.spots.fountain[1])/26):0;mur.gain.setTargetAtTime(town?.03*TUNE.sfx*(.4+w):0,au.currentTime,.6)}
   score(p,dt);
   const below=p.z<-6,v=muted?0:1,now=au.currentTime;
   wind.gain.setTargetAtTime(v*(hush>0?.1:1)*(below?.008:.07+Math.sin(t*.4)*.025),now,.5);
-  hum.gain.setTargetAtTime(v*(below?.04:(areaAtZ(p.z)=='slate'&&p.z<AREAS.slate.z0-4?.02:0)),now,.8);
+  hum.gain.setTargetAtTime(v*(below?.04:(areaAtZ(p.z)=='world'&&Math.hypot(p.x-WORLD.spots.in[0],p.z-AREAS.world.z0-WORLD.spots.in[1])<35?.02:0)),now,.8);
   if(below&&!muted&&(drip-=dt)<0){
     drip=1.5+Math.random()*4;
     const o=au.createOscillator(),g=au.createGain();o.frequency.setValueAtTime(1300+Math.random()*500,now);o.frequency.exponentialRampToValueAtTime(600,now+.12);

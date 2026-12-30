@@ -1,3 +1,5 @@
+> **Geography update (implemented):** The meadows lie south across the river, reached by the ferry from below the Low Quay or on foot by the permanently low Old Crossing from Barleyfold. Where older text below describes separate outdoor maps, this note takes precedence.
+
 <PARSED TEXT FOR PAGE: 1 / 2>
                                                                THE VEYR MARCH | REGIONAL DESIGN PACKAGE
 
@@ -62,7 +64,7 @@ the broader disturbance.
 5. Gameplay functions
    Short environmental traversal through shallow water and raised paths.
    One optional resource cache.
-   Ferry interaction as a map transition, not a full transport simulation.
+   Ferry as a short crossing on the same map (about 2 s boarding, 2 s crossing, 2 s landing), both ways.
    One ambient wildlife encounter if needed for pacing.
 
 6. Visual and audio direction
@@ -73,7 +75,7 @@ location. Avoid ghost-ship tropes or obvious spectral visuals.
 7. Implementation boundaries
    One small outdoor map.
    Two named NPCs.
-   Ferry is a one-button/one-dialogue transition; no navigation minigame.
+   Ferry is one button: first used in Jory’s quest, then free. No navigation minigame.
    Quest completion does not require a specific party member.
    If the player declines to investigate, the quest remains optional and does not block the main story.
 

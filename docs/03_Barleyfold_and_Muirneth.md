@@ -1,3 +1,5 @@
+> **Geography update (implemented):** Barleyfold is reached on foot by the West Road and the stone bridge over the tributary, by Old Orchard Lane from the Grey Orchard, and by the Old Crossing from the Meadows. Muirneth is seen to the north-west from the Overlook. The camera always faces north, so read any view back toward the town as the town heard of and reached by road, not framed on screen. Where older text below describes separate outdoor maps, this note takes precedence.
+
 <PARSED TEXT FOR PAGE: 1 / 3>
                                                                 THE VEYR MARCH | REGIONAL DESIGN PACKAGE
 

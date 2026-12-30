@@ -1,3 +1,5 @@
+> **Geography update (implemented):** Barleyfold lies west, the Grey Orchard north, the Southern Meadows south across the river, and the Slate Uplands east and north-east. Town gates and the quay open when the investigation is authorized. Where older text below describes separate outdoor maps, this note takes precedence.
+
 <PARSED TEXT FOR PAGE: 1 / 8>
                                                                   THE VEYR MARCH | REGIONAL DESIGN PACKAGE
 
@@ -206,9 +208,9 @@ by title or collective label, not introduced as active named NPCs.
 
 
 5. Regional geography and streaming boundaries
-The region is divided into independently authored areas with short transition routes:
+Inverraigh and its countryside form one connected world (about 400 x 360 m). Interiors and dungeons are separate spaces:
 1. Shale Vault Prologue — a compact expedition site outside the main March map.
-2. Inverraigh — central hub with five districts, some represented as connected submaps or interiors.
+2. Inverraigh — walled central town in the connected world; building interiors are separate spaces.
 3. Barleyfold and Muirneth Approach — farms, lanes, and the first visible evidence of the returning
    settlement.
 4. Grey Orchard and Old Watchtower — woodland paths, a small ruin/dungeon, and the northern

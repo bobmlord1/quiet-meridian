@@ -7,11 +7,7 @@ const edPitch=()=>edTop?86:55;
 const edZoom=k=>{edDist=Math.max(10,Math.min(70,edDist*k))};
 function camBlend(d,a,dt){
   let td=editing?edDist:d,ta=editing?edPitch():a;
-  const h=hero.g.position;
-  if(!editing&&areaAtZ(h.z)=='upper'){                    // step back near the Castellan's Hall so more of it fits on screen
-    const t=Math.min(1,Math.max(0,(3-(h.z-AREAS.upper.z0))/8))*Math.min(1,Math.max(0,(11-Math.abs(h.x))/4));
-    td+=8*t;ta-=16*t;
-  }
+
   if(cd===null){cd=td;ca=ta}
   const k=1-Math.exp(-6*dt);cd+=(td-cd)*k;ca+=(ta-ca)*k;return [cd,ca];
 }
@@ -25,7 +21,7 @@ function layoutText(){
   const f=p=>'{'+EXPORT_KEYS.filter(k=>p[k]!==undefined).map(k=>k+':'+(HEX_KEYS.includes(k)?'0x'+p[k].toString(16).padStart(6,'0'):typeof p[k]=='number'?+p[k].toFixed(3):JSON.stringify(p[k]))).join(',')+'}';
   return '// Saved by the map editor. x and z are metres from the area centre, rot is in radians, colors are hex.\n// Replace data/layouts.js with the editor\u2019s Save layout output to keep your edits.\nconst LAYOUTS={\n'+Object.keys(PROPS).map(a=>' '+a+':[\n'+PROPS[a].map(p=>'  '+f(p)).join(',\n')+'\n ]').join(',\n')+'\n};\n';
 }
-const autosave=()=>{try{localStorage.setItem('qm-edits-v2',JSON.stringify(Object.fromEntries(Object.keys(PROPS).map(a=>[a,PROPS[a].map(clean)]))))}catch(e){}};
+const autosave=()=>{try{localStorage.setItem('qm-edits-v3',JSON.stringify(Object.fromEntries(Object.keys(PROPS).map(a=>[a,PROPS[a].map(clean)]))))}catch(e){}};
 
 const edBox=document.createElement('div');
 edBox.style.cssText='position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:270px;max-height:62%;overflow:auto;background:rgba(35,39,54,.96);border-radius:10px;padding:10px;z-index:3;font-size:14px';
@@ -74,7 +70,7 @@ function edCopy(){if(!sel)return;const p=Object.assign({},clean(sel),{x:sel.x+1,
 function edDelete(){if(!sel)return;removeProp(sel);edSelect(null);autosave()}
 
 function edPoint(e){const r=cv.getBoundingClientRect();edPt.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);edRay.setFromCamera(edPt,camera)}
-function edGround(e){edPoint(e);const v=new T.Vector3();return edRay.ray.intersectPlane(edPlane,v)?v:null}
+function edGround(e){edPoint(e);edPlane.constant=-hero.g.position.y;const v=new T.Vector3();return edRay.ray.intersectPlane(edPlane,v)?v:null}
 function edPick(e){
   edPoint(e);const hits=edRay.intersectObjects(props().map(p=>p.obj),true).filter(h=>h.object.material!==shadowMat);
   if(!hits.length)return null;let o=hits[0].object;while(o&&!o.userData.prop)o=o.parent;return o?o.userData.prop:null;
@@ -94,7 +90,7 @@ cv.addEventListener('wheel',e=>{if(!editing)return;e.preventDefault();edZoom(Mat
 
 function toggleEditor(){
   if(!editing){
-    if(curA()=='camp'){toast('The editor works in the city areas. Use Debug: city first.');return}
+    if(curA()=='camp'){toast('The editor works once you are out of the camp.');return}
     edCam.set(hero.g.position.x,1.2,hero.g.position.z);edDist=40;edTop=true;editing=true;edBox.hidden=false;edRefresh();
   }else{editing=false;edBox.hidden=true;edSelect(null)}
 }

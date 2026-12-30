@@ -9,26 +9,24 @@ and open http://localhost:8000. Internet is only used for the Google fonts, whic
 ## Files (loaded in this order; they share one global scope)
 | File | What lives there |
 |---|---|
-| `js/00-config.js` | live-tunable numbers (`TUNE_DEFAULTS`): hatching, wobble, sel-out, canvas, frame, walk and run speed |
-| `js/01-engine.js` | renderer, camera, the shared toon material, hatching shader, outline shell |
-| `js/02-materials.js` | painted stone textures made in code, `tbox` (box with steady texture scale) |
-| `js/02b-paint.js` | hand-painted textures made in code (plaster, wood, shingles, stone, leaves) and the detailed house builder |
-| `js/03-world.js` | camp, stair, gallery, chamber, shadows, the `person()` character builder |
-| `js/04-movement.js` | walkable rectangles and obstacle circles, controls |
-| `js/05-story.js` | save data, flags, camp dialogue, journal |
-| `js/06-vault.js` | vault puzzle, optional camp and gallery scenes, report to Vessa |
-| `js/07-dressing-sound.js` | seeded rubble and trees, dust and embers, generated sound |
-| `js/08-look.js` | Fresco palette, storybook filter, painted camp ground and underground floors |
-| `data/layouts.js` | **props for every area (Market Ward, Lantern Close, Upper Ward, Castellan's Hall, Slate Uplands; the Sorn Vault is built in code) as plain data**; edit by hand or with the map editor |
-| `data/ward-gen.js` | seeded generator for the Market Ward, only used if `layouts.js` has no ward |
-| `js/09-town.js` | Market Ward: walls, shops, people, quests, dialogue, journal text, debug buttons |
-| `js/09b-districts.js` | Lantern Close, Upper Ward, Castellan's Hall, area changes with fades, the council meeting, companions |
-| `js/09c-uplands.js` | Slate Uplands: the Old Pilgrim Road, Three-Stone Rise, quarry, shelter and the Sorn Ridge approach |
-| `js/09d-sorn.js` | Sorn Vault Layer One (one continuous map), its puzzle, hazard, First Nave reveal and the final report |
-| `js/09e-characters.js` | loads glb character models, converts them to the storybook material and animates them (Ilyra today) |
-| `js/10-editor.js` | the in-game map editor |
-| `js/11-tuning.js` | the "Camera and look" sliders and the Copy report button |
-| `js/12-main.js` | layer setup and the main loop |
+| `js/00-config.js` | areas and live-tunable numbers |
+| `js/01-engine.js` | renderer, camera, shading |
+| `js/02-materials.js, 02b-paint.js` | painted textures and the house builder |
+| `js/03-world.js` | camp, Shale Vault, the person builder |
+| `js/04-movement.js` | walking, collision, controls |
+| `js/05-story.js, 05b-checks.js` | save data, camp story, proficiency checks |
+| `js/06-vault.js` | vault puzzle and report |
+| `js/07-dressing-sound.js, 08-look.js, 08b-models.js` | sound, storybook filter, model loading |
+| `js/09-town.js, 09b, 09c, 09d, 09d4` | story only: town, districts and Hall, uplands, Sorn Vault, side quests |
+| `js/09d2, 09e, 09f, 09g` | character looks and animation, vault and camp dressing |
+| `js/10-editor.js` | map editor (F2) for props in the world and Hall |
+| `js/11-tuning.js` | look sliders and debug menu |
+| `js/13-perf.js` | visibility, merging, performance readout |
+| `js/14-world.js` | **the connected world**: terrain, water, town, countryside, gates, ferry, viewpoints, benchmark |
+| `js/12-main.js` | main loop |
+| `data/world.js` | **the geography**: places, roads, rivers, hills, people, prompt positions, houses, viewpoints. Edit and reload |
+| `data/layouts.js` | props, written by the map editor |
+| `data/quest-script.js` | generated from the Quest Log by `tools/build-script.py` |
 | `css/style.css` | page and interface styles |
 | `vendor/three.min.js` | Three.js r149 (MIT license), included so it runs offline |
 | `vendor/GLTFLoader.js` | Three.js glTF loader r149 (MIT), bundled as a plain script |

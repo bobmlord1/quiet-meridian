@@ -1,3 +1,5 @@
+> **Geography update (implemented):** The orchard rises north of the town from the North gate; Old Orchard Lane links the Fallen Circle to Barleyfold. Where older text below describes separate outdoor maps, this note takes precedence.
+
 <PARSED TEXT FOR PAGE: 1 / 3>
                                                               THE VEYR MARCH | REGIONAL DESIGN PACKAGE
 

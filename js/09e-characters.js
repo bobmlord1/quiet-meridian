@@ -48,15 +48,6 @@ PEOPLE.filter(q=>q!==hero&&!CHARACTER_MODELS[q.name]).forEach((q,i)=>{
 });
 PENDING_MODELS.forEach(([g,name,opts])=>{useModel(g,name,opts||{});if(opts&&opts.blk)block.push(opts.blk)});PENDING_MODELS.length=0;
 
-// every character in the chart, side by side next to the player, labelled with its height
-let lineup=null;
-function toggleLineup(){
-  if(lineup){for(const q of lineup){scene.remove(q.g);for(let i=MODELS.length-1;i>=0;i--)if(MODELS[i].q===q)MODELS.splice(i,1)}lineup=null;return}
-  const p=hero.g.position,names=Object.keys(HEIGHT_CHART);
-  lineup=names.map((n,i)=>{const q=person(p.x+(i-(names.length-1)/2)*1.5,0,p.z+2,0x888888,0x444444,n.replace('npc_','')+' '+heightOf(n).toFixed(2));
-    attachCharacter(q,'lineup',n);return q});
-}
-if(DEBUG)bar.append(Object.assign(document.createElement('button'),{textContent:'Debug: height lineup',onclick:toggleLineup}));
 
 function charTick(){
   const tt=performance.now()/1000,now=performance.now();

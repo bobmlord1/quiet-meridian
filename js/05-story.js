@@ -2,11 +2,12 @@
 const KEY='qm-save-v1', $=id=>document.getElementById(id);
 let S={};
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+// positions saved before the connected world sat in the old separate maps: start those at the town gate instead
+if(S.x!=null&&S.world!==1&&S.z>100&&S.z<1100){S.x=AREAS.world.spawn[0];S.z=AREAS.world.z0+AREAS.world.spawn[1]}
 if(S.x!=null)hero.g.position.set(S.x,floorY(S.z),S.z);
 let toastT, target=null;
 function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,3000)}
-function save(){if(terrain&&terrain.has(hero.g.position.x,hero.g.position.z))return false;   // the stand-in is never saved
-S.x=hero.g.position.x;S.z=hero.g.position.z;try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
+function save(){S.x=hero.g.position.x;S.z=hero.g.position.z;S.world=1;try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
 function commit(){toast(save()?'Progress saved':'This browser blocked saving')}
 function ready(){return !!(S.done||S.vessa&&(S.kael||S.supplies)&&S.sive)}
 const busy=()=>!$('talk').hidden||!$('journal').hidden||editing||trans||!$('title').hidden;
