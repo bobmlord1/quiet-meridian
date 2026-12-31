@@ -1,13 +1,8 @@
-# Combat System Specification (Superseded)
-
-> **SUPERSEDED — NOT CURRENT DESIGN OR IMPLEMENTATION AUTHORITY**
->
-> This historical specification is superseded by the [Encounter System Framework](22_Encounter_System_Framework.md). The encounter framework is the current design authority for how dangerous and consequential situations are structured and resolved. The real-time party-combat model, formulas, archetypes, and implementation requirements below are retained for historical reference only and should not be used as current requirements.
-
+# Combat System Specification
 
 **Document ID:** VM-COMBAT-11  
 **Version:** 0.1  
-**Status:** Superseded by docs/22_Encounter_System_Framework.md; retained for historical reference only  
+**Status:** Proposed implementation baseline; numerical values require playtesting  
 **Scope:** Real-time lead-controlled party combat for the first playable slice
 
 ## 1. Design contract
