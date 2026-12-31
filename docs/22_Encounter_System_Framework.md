@@ -1,7 +1,7 @@
 # Encounter System Framework
 
 **Document ID:** VM-ENCOUNTER-22  
-**Version:** 0.1  
+**Version:** 0.2  
 **Status:** Current design framework; numerical tuning and implementation details remain provisional  
 **Scope:** Lightweight, story-driven encounters built from contextual actions, Learned Arts, proficiency checks, and authored branching scripts
 
@@ -318,6 +318,32 @@ Failure should have consequences, but should not arbitrarily block the main stor
 - An opponent may have health or another tracked state when that information is useful to the encounter, but the objective and script are primary.
 - Avoid tactical movement, initiative timelines, autonomous enemy turns, and companion AI as default requirements. The encounter's authored response determines what happens after the player's choice.
 
+### 11.1 Dedicated 2D encounter presentation
+
+The preferred presentation direction is a **dedicated 2D encounter screen**, separate from the 3D exploration world. When an encounter begins, the game transitions to this screen; when the encounter reaches its conclusion, the player returns to the world.
+
+The visual inspiration is classic RPG encounter presentation, particularly the feel of older Dragon Quest battle screens and dungeon-crawler encounter screens. These are references for clarity, atmosphere, and composition rather than a requirement to reproduce either format literally. The exact camera perspective, artwork treatment, and final layout remain open for experimentation.
+
+The screen should present the **situation**, not assume that the player is simply fighting an enemy. A creature confrontation, rescue, dangerous crossing, magical hazard, or other pressured situation should all be able to use the same presentation framework.
+
+Preferred presentation principles:
+
+- **A distinct 2D scene:** Make the encounter feel like a deliberate mode of play rather than trying to stage every action in the 3D overworld. The encounter screen is a presentation layer for the existing authored encounter system, not a new tactical combat simulation.
+- **Situation-first composition:** Give the current situation visual prominence. Show relevant characters, creatures, hazards, and environmental features where they help the player understand what is happening. Do not make an enemy the mandatory visual focus of every encounter.
+- **Clear objective:** Keep the encounter's primary objective easy to see and understand. The player should know what they are trying to accomplish even when several approaches are available.
+- **Visible party participation:** Show participating party members as distinct individuals, with their own condition and available choices. A possible arrangement is three side-by-side character portraits or panels, each exposing that character's options. The precise arrangement is not locked.
+- **Character-specific choices:** Selecting or focusing a party member should make that character's own **Action** and **Learned Arts**, along with relevant contextual options, clear and accessible. Do not imply that the party shares one universal action list.
+- **Readable resources and consequences:** Make individual HP and the provisional magic resource visible where useful, and communicate costs or risks before the player commits to a choice.
+- **Visible state changes:** Reflect important changes in the encounter through the scene, character/creature presentation, descriptive text, or a combination of these. For example, if a failed action overturns a cart, the next presentation should make the cart's new position and potential use understandable.
+- **Story-driven rather than battle-driven:** Do not make enemy health bars, attack commands, turn-order indicators, or conventional battle framing mandatory UI elements. Show tracked values only when they help explain the current situation.
+- **Reusable presentation assets:** Prefer reusable backdrops, character/creature artwork, environmental elements, and UI components where practical. Reserve bespoke compositions for encounters whose narrative importance justifies them. The system should not require a unique illustration for every script node.
+
+A hybrid presentation may be worth exploring: the clarity and command-menu readability of a classic Dragon Quest screen, combined with the atmospheric, situation-focused staging associated with dungeon-crawler encounters. This is a direction to test, not a finalized mockup.
+
+The dedicated screen must preserve the framework's existing interaction model: the player chooses which participating character acts, selects one of that character's available options, and the authored script resolves the result and updates the shared encounter state. There is no conventional initiative system, tactical grid, real-time battlefield movement, or requirement that every party member act at every stage.
+
+The screen should make the encounter's stakes and choices easier to understand, not turn each encounter into a larger or more complicated production. The underlying branches, checks, resources, and conclusions remain governed by the rest of this document.
+ 
 ## 12. Encounter authoring checklist
 
 Before an encounter is considered ready for implementation, its author should be able to answer:
@@ -369,3 +395,5 @@ A prototype demonstrates the framework when:
 8. The encounter remains a short authored sequence, not a tactical or real-time combat simulation.
 9. Ordinary exploration and investigation remain outside the encounter system unless immediate pressure makes an encounter appropriate.
 10. The resulting experience supports The Quiet Meridian's focus on exploration, investigation, relationships, and meaningful player agency.
+11. The encounter is presented on a distinct 2D screen, separate from 3D exploration, without requiring a tactical battlefield or conventional turn system.
+12. The 2D presentation clearly communicates the situation and objective, shows participating party members as individuals, and exposes each character's own available choices and resources.
