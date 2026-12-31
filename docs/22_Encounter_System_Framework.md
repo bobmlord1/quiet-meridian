@@ -19,7 +19,7 @@ The system is intended to serve the game's broader focus on exploration, investi
 
 - **Story first:** An encounter exists to serve a situation and its story, not to provide combat for its own sake.
 - **Context before convention:** The available actions must make sense for the specific situation. Do not assume every encounter is a battle.
-- **Authored branches:** Every encounter has a small, bounded script with meaningful branches and defined success and failure conclusions.
+- **Authored branches:** Every encounter has a small, bounded script with meaningful branches and a defined primary objective. Success and failure conclusions are required; a Special conclusion is optional.
 - **Fail forward:** A failed choice can change the circumstances and expose another opportunity instead of immediately ending the encounter.
 - **Knowledge matters:** What the player has discovered or experienced can change which choices are available and how effective they are.
 - **Consequences fit the situation:** HP loss is appropriate for physical danger, but not every failure should cause physical damage.
@@ -53,7 +53,15 @@ Suitable examples include:
 
 Do not turn every challenge into an encounter. Examining an object, interviewing a villager, interpreting evidence, solving an ordinary puzzle, or making a routine dialogue choice should continue to use the normal exploration, investigation, and dialogue systems unless the situation genuinely calls for a sequence of pressured actions.
 
-## 4. Character resources
+## 4. Party participation and character resources
+
+Encounters are party-based. Each participating party member has their own character menu, available options, and individual resources. The player chooses which character acts and which available option they attempt; this is not a conventional initiative-based turn system.
+
+Each character's menu is built from that character's own capabilities, learned Arts, current condition, equipment where relevant, and the party's story knowledge. A character should not automatically inherit another party member's proficiency or abilities. Companions can contribute through their own actions rather than being reduced to passive bonuses.
+
+The encounter remains one shared branching situation. A character's action changes the common encounter state and may create or remove opportunities for the other characters. The player can choose the order of contributions; the script determines when the situation advances or reaches a conclusion. There is no requirement that every party member act at every stage, and no character should be forced to choose an irrelevant action merely because they are present.
+
+Damage and other character-specific consequences apply to the individual affected. For example, if a creature strikes one party member, that character loses HP rather than the party sharing a single health pool. Other consequences may also target an individual when appropriate.
 
 The encounter framework assumes the existing character attributes and approved proficiencies, plus two tracked resources.
 
@@ -84,9 +92,9 @@ Do not add additional encounter-only character resources or statistics without P
 
 ## 5. Encounter choice structure
 
-An encounter presents a small set of relevant choices. The exact list can change between encounters and between branches of the same encounter.
+An encounter presents a small set of relevant choices for each participating character. The exact list can differ between characters and can change between encounters and between branches of the same encounter.
 
-The intended primary structure is **Action** and **Learned Arts**, supplemented by contextual options and withdrawal when appropriate.
+Each character's menu is built around **Action** and **Learned Arts**, supplemented by contextual options and withdrawal when appropriate. Options are character-specific: the player sees what that character can plausibly attempt, not a universal menu duplicated across the party.
 
 ### 5.1 Action
 
@@ -190,9 +198,11 @@ A contextual choice may ask the acting character to make a proficiency check.
 
 ## 8. Branching encounter scripts
 
-Every encounter must have a small, authored branching script. The script defines how the situation changes in response to player choices and what the final success and failure outcomes are.
+Every encounter must have a small, authored branching script. The script defines how the situation changes in response to player choices and how the encounter reaches one of its defined conclusions.
 
-An encounter is not an open-ended simulation. It is a bounded sequence of authored states and transitions.
+Every encounter begins with a clear, authored primary objective. The player should understand what they are trying to accomplish, even if later discoveries reveal additional context or alternative ways to achieve it. The objective should not be deliberately obscured as a routine source of complexity.
+
+An encounter is not an open-ended simulation. It is a bounded sequence of authored states and transitions. The goal is to author meaningful decision points and state changes, not a unique branch for every possible combination of party actions.
 
 ### 8.1 Required encounter definition
 
@@ -206,8 +216,9 @@ Each encounter should identify:
 6. **Available choices per node:** The Action, applicable Learned Arts, contextual options, and withdrawal options.
 7. **Choice resolution:** Any check, resource cost, immediate effect, and consequence.
 8. **Branch transitions:** Which node or state follows each result.
-9. **Success conclusion:** The authored conclusion when the encounter objective is achieved.
-10. **Failure conclusion:** The authored conclusion when the encounter can no longer be successfully resolved in the current sequence.
+9. **Success conclusion:** The authored conclusion when the primary objective is achieved.
+10. **Failure conclusion:** The authored conclusion when the primary objective can no longer be achieved in the current sequence.
+11. **Optional Special conclusion:** An alternative or exceptional resolution, when the encounter's premise supports one. Not every encounter needs a Special outcome.
 
 ### 8.2 What a node contains
 
@@ -239,7 +250,7 @@ A failed check may:
 
 The encounter only reaches its failure conclusion when the authored script determines that its objective can no longer be achieved in the current encounter. A failed check should not automatically end the whole encounter.
 
-A script may include several different success routes and several degrees or forms of failure, but every route must eventually reach a defined success or failure conclusion. Avoid accidental infinite loops or repeated attempts that leave the player in an unresolved state.
+A script may include several different routes to Success and several degrees or forms of Failure, but every route must eventually reach a defined conclusion. A Special conclusion may be included when there is a worthwhile alternative resolution; it is not mandatory and should not be added merely to fill a category. Avoid accidental infinite loops or repeated attempts that leave the player in an unresolved state.
 
 ## 9. Example: creature blocking the road
 
@@ -270,8 +281,9 @@ The branch can still end in failure if the player cannot or does not resolve the
 
 ### Example conclusions
 
-- **Success:** The villager is safe and the road is usable again. The creature may escape, retreat, or remain nearby; defeating it is not required.
-- **Failure:** The player is forced to withdraw or the villager suffers an authored consequence. The encounter ends, but the larger quest should provide a reasonable recovery path where appropriate.
+- **Success:** The villager is safe and the road is usable again. The creature may escape, retreat, or remain nearby; defeating it is not required. Different party approaches can reach this same conclusion.
+- **Failure:** The player is unable to save the villager before the danger threshold is reached, and the villager dies. This is the defined failure outcome for this illustrative scenario; other encounters should author consequences appropriate to their own objectives.
+- **Optional Special:** The party discovers a way to tame or befriend the creature. This is only an example of a possible exceptional resolution, not a required outcome. Its longer-term implications would need to be designed if used.
 
 ## 10. Consequences, rewards, and story integration
 
@@ -289,6 +301,8 @@ Possible consequences include:
 - A changed world or environmental state.
 
 Rewards should reflect what the player accomplished and how they accomplished it. A peaceful resolution, a clever use of the environment, or saving an NPC may be more meaningful than defeating an opponent.
+
+**Encounter rewards do not include routine experience points.** Leveling up is established as an extraordinary accomplishment in this world, not something expected from ordinary encounters. Suitable rewards may include items, newly learned skills or Learned Arts where the story justifies them, and relationship points or relationship progression. Information, access, assistance, and world-state changes may also serve as meaningful outcomes, but should be authored as consequences rather than automatic consolation prizes.
 
 Failure should have consequences, but should not arbitrarily block the main story. Where possible, preserve a recovery route, alternate approach, or later opportunity without pretending the failure did not happen.
 
@@ -309,7 +323,9 @@ Failure should have consequences, but should not arbitrarily block the main stor
 Before an encounter is considered ready for implementation, its author should be able to answer:
 
 - What immediate situation makes this an encounter rather than an ordinary interaction?
-- What is the player's objective?
+- What is the clear primary objective presented when the encounter begins?
+- Does the encounter have a worthwhile optional Special conclusion, or are Success and Failure sufficient?
+- Which party members can participate, and what character-specific options can each access?
 - What does the player know at the start?
 - What is the context-dependent Action?
 - Which Learned Arts are relevant, and what do they cost?
