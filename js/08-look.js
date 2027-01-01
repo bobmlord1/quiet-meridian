@@ -28,6 +28,16 @@ const bar=Object.assign(document.createElement('div'),{style:'position:fixed;lef
 document.body.append(bar);
 paint('C Fresco');
 
+// ---- cel shading experiment: two firm bands of light and shadow, no screen filter ----
+const softRamp=Uint8Array.from(ramp.image.data),celRamp=Uint8Array.from([112,108,128,255,122,118,136,255,255,255,255,255]);
+let cel=false;try{cel=localStorage.getItem('qm-cel')=='1'}catch(e){}
+const celBtn=document.createElement('button');bar.append(celBtn);
+function setCel(on){cel=on;ramp.image.data.set(on?celRamp:softRamp);ramp.needsUpdate=true;celBtn.textContent=on?'Cel shading: on (V)':'Cel shading: off (V)';
+  try{localStorage.setItem('qm-cel',on?'1':'0')}catch(e){}}
+celBtn.onclick=()=>{setCel(!cel);celBtn.blur()};
+addEventListener('keydown',e=>{if(e.code=='KeyV'&&!e.repeat)setCel(!cel)});
+setCel(cel);
+
 // ---- storybook shader experiment ----
 // 24-bit depth: the default for this kind of target is 16-bit, which makes flat layers (painted floors) flicker at a distance
 const rt=new T.WebGLRenderTarget(1,1,{samples:4,depthTexture:new T.DepthTexture(1,1,T.UnsignedIntType)});
@@ -71,12 +81,12 @@ const post=new T.ShaderMaterial({
 });
 const flat=new T.Scene(),eye=new T.OrthographicCamera(-1,1,1,-1,0,1),size=new T.Vector2();
 flat.add(new T.Mesh(new T.PlaneGeometry(2,2),post));
-let story=true;
-try{story=localStorage.getItem('qm-story')!='0'}catch(e){}
+let story=false;                                   // off unless chosen; a new key, because the old one saved 'on' for everyone
+try{story=localStorage.getItem('qm-story2')=='1'}catch(e){}
 const storyBtn=document.createElement('button');bar.append(storyBtn);
 function setStory(on){
  story=on;storyBtn.textContent=on?'Storybook: on (B)':'Storybook: off (B)';
- try{localStorage.setItem('qm-story',on?'1':'0')}catch(e){}
+ try{localStorage.setItem('qm-story2',on?'1':'0')}catch(e){}
 }
 storyBtn.onclick=()=>{setStory(!story);storyBtn.blur()};
 addEventListener('keydown',e=>{if(e.code=='KeyB'&&!e.repeat)setStory(!story)});

@@ -76,17 +76,34 @@ const guards=[-2,2].map(dz=>{const q=mk('',0x6a6f78,0x3a3028,false,[WORLD.gates[
 for(const [x,z,a,b] of [[-3.5,4.5,0xb98a5a,0x3b2a22],[3.5,4.8,0x7a9a7a,0xa8522f],[.5,7,0x9a7aa0,0xcfcbd6],[3.4,3.2,0xc9a14a,0x5a3a2a],[4.1,4,0xa05a5a,0x2b2230]]){const q=person(FX+x,0,FZ-2+z,a,b);q.g.rotation.y=Math.atan2(-x,2-z);if(x==3.4){q.g.scale.setScalar(.72);q.child=true};citizens.push(q);q.still=1}
 for(const [a,b] of [[0xb98a5a,0x3b2a22],[0x6f8fb0,0x231f2e],[0xc9a14a,0x5a3a2a],[0x7b8a6a,0x8a6a3a],[0xa05a5a,0x2b2230],[0x9a7aa0,0xa8522f],[0x7a9a7a,0xcfcbd6]]){const q=person(...(()=>{let x,z;do{x=FX-12+rnd()*24;z=FZ-6+rnd()*13}while(inBlock(x,z,.9)||Math.hypot(x-FX,z-FZ)<3.4||citizens.some(o=>Math.hypot(x-o.g.position.x,z-o.g.position.z)<1.2));return [x,0,z]})(),a,b);q.t=[q.g.position.x,q.g.position.z];citizens.push(q)}
 block.push([FX,FZ,2.4]);
+// ambient townspeople in pairs, at street edges and clear of prompts: [x, z] between the two
+const GATHERINGS=[[-33,18.6],[-7,9.4],[8,18.4],[-42,9.6],     // Market Ward: trading and talking
+  [36,2.4],                                                   // Lantern Close
+  [-7,-24.6],[9,-17],                                         // Upper Ward: quieter
+  [-9,49],[12,48.5]];                                         // Waterfront
+GATHERINGS.forEach(([mx,mz],i)=>{for(const s of [-1,1]){const [x,z]=scenePos([mx+s*.75,mz]);
+  if(Object.values(WORLD.spots).some(([a,b])=>Math.hypot(a-mx-s*.75,b-mz)<2))continue;
+  const q=person(x,0,z,[0xb98a5a,0x6f8fb0,0x7b8a6a,0xa05a5a,0x9a7aa0][(i+s+5)%5],[0x3b2a22,0x8a6a3a,0xcfcbd6][i%3]);q.g.rotation.y=-s*1.57;q.still=1;citizens.push(q);block.push([x,z,.4])}});
 // walkers pick destinations they can reach in a straight line, and pick again if they stall
 function inBlock(x,z,m=.4){return block.some(b=>b[1]>100&&Math.hypot(x-b[0],z-b[1])<b[2]+m)}
 function pathClear(a,b,c,d){return block.every(o=>{if(o[1]<100)return true;const vx=c-a,vz=d-b,l=vx*vx+vz*vz||1,t=Math.max(0,Math.min(1,((o[0]-a)*vx+(o[1]-b)*vz)/l));return Math.hypot(a+vx*t-o[0],b+vz*t-o[1])>o[2]+.6})}
-function newTarget(q){const g=q.g.position;let x,z,n=0;do{x=FX-12+Math.random()*24;z=FZ-6+Math.random()*13.5;n++}while(n<30&&(Math.hypot(x-FX,z-FZ)<3.4||inBlock(x,z,.8)||!pathClear(g.x,g.z,x,z)));q.t=[x,z];q.sx=g.x;q.sz=g.z;q.sT=0}
+// real walls, water and stalls (the world's walk map) as well as the people and prop circles
+const walkable=(x,z)=>W.open(x,z)&&!inBlock(x,z,.35);
+const walkLine=(a,b,c,d)=>{const n=Math.ceil(Math.hypot(c-a,d-b)/.4);for(let i=1;i<=n;i++)if(!walkable(a+(c-a)*i/n,b+(d-b)*i/n))return false;return true};
+const crowded=(q,x,z)=>citizens.some(o=>o!==q&&(Math.hypot(x-o.g.position.x,z-o.g.position.z)<2.2||o.t&&Math.hypot(x-o.t[0],z-o.t[1])<2.2));
+function newTarget(q){const g=q.g.position,lost=!walkable(g.x,g.z);
+  for(let n=0;n<60;n++){const x=FX-12+Math.random()*24,z=FZ-6+Math.random()*13.5;
+    if(Math.hypot(x-FX,z-FZ)<3.4||!walkable(x,z)||crowded(q,x,z))continue;
+    if(lost){g.x=x;g.z=z}else if(!walkLine(g.x,g.z,x,z))continue;
+    q.t=[x,z];q.sx=g.x;q.sz=g.z;q.sT=0;return}
+  q.t=[g.x,g.z];q.sx=g.x;q.sz=g.z;q.sT=0}
 function wander(dt){
   const hp=hero.g.position;
   for(const q of citizens){
     const g=q.g.position;let moved=0;
     if(q.still&&!q.home)q.home=[g.x,g.z];
     const goal=q.still?q.home:q.t,dx=goal[0]-g.x,dz=goal[1]-g.z,d=Math.hypot(dx,dz);
-    if(!q.still&&d<.4)newTarget(q)
+    if(!q.still&&(!q.checked||d<.4||!walkable(g.x+dx/d*.3,g.z+dz/d*.3))){q.checked=true;newTarget(q)}
     else if(d>.05){const v=Math.min((q.still?.8:1.1)*dt,d);g.x+=dx/d*v;g.z+=dz/d*v;moved=1;if(!q.still)q.g.rotation.y=Math.atan2(dx,dz)}
     if(!q.still){
       q.sT=(q.sT||0)+dt;if(q.sx===undefined){q.sx=g.x;q.sz=g.z}

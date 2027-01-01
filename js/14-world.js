@@ -43,7 +43,7 @@ const DECK={a:[P.Bridge[0]-4.5,P.Bridge[1]],b:[P.Bridge[0]+4.5,P.Bridge[1]],y:P.
 const STAGES=['Landing','FarStage'].map(n=>({x:P[n][0],z:P[n][1],y:0}));
 const onStage=(x,z)=>STAGES.find(s=>Math.abs(x-s.x)<1.7&&Math.abs(z-s.z)<1.9);
 const onDeck=(x,z)=>segment(x,z,...DECK.a,...DECK.b)[0]<1.6,onFord=(x,z)=>segment(x,z,FORD.a[0],FORD.a[1],FORD.b[0],FORD.b[1])[0]<1.5;
-function walkY(x,z){if(stairAt(x,z)&&inCityL(x,z))return level(x,z)+.06;if(onDeck(x,z))return DECK.y;const st=onStage(x,z);if(st)return Math.max(ground(x,z),st.y);if(onFord(x,z))return Math.max(ground(x,z),nearLine(x,z,WORLD.river.points)[1]+.15);   /* stones just above the water */   return ground(x,z)}
+function walkY(x,z){if(stairAt(x,z)&&inCityL(x,z))return level(x,z)+.13;if(onDeck(x,z))return DECK.y;const st=onStage(x,z);if(st)return Math.max(ground(x,z),st.y);if(onFord(x,z))return Math.max(ground(x,z),nearLine(x,z,WORLD.river.points)[1]+.15);   /* stones just above the water */   return ground(x,z)}
 
 // ---------- where you can walk: a 1 m map built from water, slope, walls and solid objects ----------
 let cells;const CW=SX*2,CH=SZ*2,cell=(x,z)=>{const i=Math.floor(x+SX),j=Math.floor(z+SZ);return i<0||j<0||i>=CW||j>=CH?-1:j*CW+i};
@@ -124,11 +124,15 @@ function terrainMaterial(){
     s.fragmentShader='varying float vRock;varying vec2 vW;uniform sampler2D uMask,uGrass,uCobble,uFlag,uDirt,uRock;\n'+s.fragmentShader.replace('#include <map_fragment>',
 `{vec3 k=texture2D(uMask,vec2((vW.x+${SX}.)/${(1024/2.56).toFixed(1)},1.-(vW.y+${SZ}.)/${(Math.ceil(SZ*2*2.56)/2.56).toFixed(2)})).rgb;
   float tone=texture2D(uGrass,vW/53.).g;
+  float patch_=sin(vW.x*.045+sin(vW.y*.031)*2.)*sin(vW.y*.052+sin(vW.x*.027)*2.);     // broad drifts of colour
+  float wear=sin(vW.x*.23+sin(vW.y*.17)*2.)*sin(vW.y*.29+sin(vW.x*.13)*2.);            // smaller variation for paving
   vec3 c=texture2D(uGrass,vW/6.).rgb*(.55+.75*tone);
+  c*=mix(vec3(1.),vec3(1.09,1.,.86),smoothstep(.05,.7,patch_));
+  c*=mix(vec3(1.),vec3(.88,.95,.94),smoothstep(.05,.7,-patch_));
   c=mix(c,texture2D(uRock,vW/9.).rgb,vRock);
   c=mix(c,texture2D(uDirt,vW/5.).rgb,smoothstep(.25,.75,k.g));
-  c=mix(c,texture2D(uCobble,vW/4.).rgb,smoothstep(.3,.7,k.r));
-  c=mix(c,texture2D(uFlag,vW/4.6).rgb,smoothstep(.35,.65,k.b));
+  c=mix(c,texture2D(uCobble,vW/3.2).rgb*(1.+.11*wear),smoothstep(.3,.7,k.r));
+  c=mix(c,texture2D(uFlag,vW/3.6).rgb*mix(vec3(1.),vec3(1.06,.99,.9),wear),smoothstep(.35,.65,k.b));
   diffuseColor.rgb*=c;}`)};
   m.customProgramCacheKey=()=>'terrain';return m;
 }
@@ -148,26 +152,32 @@ function smooth(points,n=5){const out=[],p=i=>points[Math.max(0,Math.min(points.
   for(let i=0;i<points.length-1;i++)for(let s=0;s<n;s++){const t=s/n;out.push(p(i).map((_,k)=>.5*(2*p(i)[k]+(p(i+1)[k]-p(i-1)[k])*t+(2*p(i-1)[k]-5*p(i)[k]+4*p(i+1)[k]-p(i+2)[k])*t*t+(3*p(i)[k]-p(i-1)[k]-3*p(i+1)[k]+p(i+2)[k])*t*t*t)))}
   out.push(points[points.length-1]);return out}
 const streamLevel=(x,z)=>{const L=WORLD.stream.points;let d=1e9,at=null;for(let i=1;i<L.length;i++){const [e,t]=segment(x,z,...L[i-1],...L[i]);if(e<d){d=e;at=[L[i-1][0]+(L[i][0]-L[i-1][0])*t,L[i-1][1]+(L[i][1]-L[i-1][1])*t]}}return [d,Math.max(ground(...at)+.45,nearLine(...at,WORLD.river.points)[0]<WORLD.river.width?nearLine(...at,WORLD.river.points)[1]:-99)]};
-const riverLine=()=>nearLine;
+const dedupe=p=>p.filter((q,i)=>!i||q[0]!==p[i-1][0]||q[1]!==p[i-1][1]);   // a repeated point folds the smoothed curve over itself
 function buildWater(){
   const m=new T.MeshToonMaterial({gradientMap:ramp});
   m.onBeforeCompile=s=>{sketch(s);s.uniforms.uTime=waterTime;
-    s.vertexShader='attribute float depth;varying float vDepth;varying vec2 vW;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vDepth=depth;vW=position.xz;');
-    s.fragmentShader='uniform float uTime;varying float vDepth;varying vec2 vW;\n'+s.fragmentShader.replace('#include <color_fragment>',
-`{float deep=smoothstep(.15,1.5,vDepth);
+    s.vertexShader='attribute float depth,clip;attribute vec2 flow;varying float vDepth,vClip;varying vec2 vW,vF;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vDepth=depth;vClip=clip;vF=flow;vW=position.xz;');
+    s.fragmentShader='uniform float uTime;varying float vDepth,vClip;varying vec2 vW,vF;\n'+s.fragmentShader.replace('#include <color_fragment>',
+`{if(vClip<0.)discard;                                   // the stream stops where the river takes over
+  vec2 q=vec2(.930*vF.y-.367*vF.x,-.367*vF.y-.930*vF.x);   // turns the ripple pattern's drift to point downstream
+  float deep=smoothstep(.15,1.5,vDepth);
   vec3 c=mix(vec3(.50,.71,.68),vec3(.18,.38,.50),deep);
-  float a=sin(vW.x*.55+vW.y*.21+uTime*.9+sin(vW.y*.33)*2.),b=sin(vW.x*-.23+vW.y*.71+uTime*1.3+sin(vW.x*.29)*2.);
+  float a=sin(q.x*.55+q.y*.21+uTime*.9+sin(q.y*.33)*2.),b=sin(q.x*-.23+q.y*.71+uTime*1.3+sin(q.x*.29)*2.);
   c+=vec3(.20,.24,.24)*smoothstep(.93,1.,a*.5+b*.5+.04);
   c=mix(c,vec3(.93,.96,.90),(1.-smoothstep(.06,.32,vDepth+.06*sin(vW.x*1.7+vW.y*1.3+uTime*2.))));
   diffuseColor.rgb*=c;}`)};
   m.customProgramCacheKey=()=>'water';
-  for(const w of [WORLD.river,WORLD.stream]){const river=w===WORLD.river,L=smooth(w.points),half=w.width/2+(river?3:1.6),cols=10;
+  for(const w of [WORLD.river,WORLD.stream]){const river=w===WORLD.river,L=smooth(dedupe(w.points)),half=w.width/2+(river?3:1.6),cols=10;
+    let run=0;const course=river?null:smooth(dedupe(WORLD.river.points));
     const rows=L.map((q,i)=>{const a=L[Math.max(0,i-1)],b=L[Math.min(L.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],n=Math.hypot(dx,dz)||1;
-      const level=river?nearLine(q[0],q[1],w.points)[1]:streamLevel(q[0],q[1])[1];
-      return Array.from({length:cols+1},(_,c)=>{const o=(c/cols*2-1)*half,x=q[0]-dz/n*o,z=q[1]+dx/n*o;return [x,level,z,level-ground(x,z)]})});
-    for(let i=0;i<rows.length-1;i++){const pos=[],dep=[];
-      for(let c=0;c<cols;c++)for(const v of [rows[i][c],rows[i][c+1],rows[i+1][c],rows[i][c+1],rows[i+1][c+1],rows[i+1][c]]){pos.push(v[0],v[1],v[2]);dep.push(v[3])}
+      if(i)run+=Math.hypot(q[0]-L[i-1][0],q[1]-L[i-1][1]);
+      let level=river?nearLine(q[0],q[1],w.points)[1]:streamLevel(q[0],q[1])[1];
+      if(!river){const [d,lv]=nearLine(q[0],q[1],WORLD.river.points),t=Math.max(0,Math.min(1,(d-10)/8));level=lv+(level-lv)*t}
+      return Array.from({length:cols+1},(_,c)=>{const o=(c/cols*2-1)*half,x=q[0]-dz/n*o,z=q[1]+dx/n*o;return [x,level,z,level-ground(x,z),run,o,river?1:nearLine(x,z,course)[0]-(WORLD.river.width/2+3)]})});
+    for(let i=0;i<rows.length-1;i++){const pos=[],dep=[],flw=[],clp=[];
+      for(let c=0;c<cols;c++)for(const v of [rows[i][c],rows[i][c+1],rows[i+1][c],rows[i][c+1],rows[i+1][c+1],rows[i+1][c]]){pos.push(v[0],v[1],v[2]);dep.push(v[3]);flw.push(v[4],v[5]);clp.push(v[6])}
       const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('depth',new T.Float32BufferAttribute(dep,1));
+      g.setAttribute('flow',new T.Float32BufferAttribute(flw,2));g.setAttribute('clip',new T.Float32BufferAttribute(clp,1));
       const nor=new Float32Array(pos.length);for(let k=1;k<nor.length;k+=3)nor[k]=1;g.setAttribute('normal',new T.BufferAttribute(nor,3));g.computeBoundingSphere();
       const mesh=new T.Mesh(g,m);mesh.userData.terrain=true;m.side=T.DoubleSide;chunk(L[i][0],L[i][1]).add(mesh)}
   }
@@ -180,8 +190,8 @@ const part=(geo,color,x,y,z,sx,sy,sz,ry=0,rz=0)=>{const m=flat(geo,color,x,y,z);
 const WALL=[],wallMeshes=[];
 const piece=(mesh,x,z,y,h,sx,sz,ry,cut)=>WALL.push({mesh,x,z,y,h,sx,sz,ry,cut,low:null});
 function instanced(geo,material,list){const m=new T.InstancedMesh(geo,material,list.length);m.frustumCulled=false;root.add(m);return m}
-function placeWall(w,low){const o=placeWall.o||(placeWall.o=new T.Object3D()),gone=low&&w.cut==='hide',h=low&&w.cut!=='hide'?Math.min(w.h,.9):w.h;
-  o.position.set(w.x,w.y+h/2,w.z);o.rotation.set(0,w.ry,0);o.scale.set(gone?0:w.sx,gone?0:h,gone?0:w.sz);o.updateMatrix();w.mesh.setMatrixAt(w.index,o.matrix);w.mesh.instanceMatrix.needsUpdate=true}
+function placeWall(w,gone){const o=placeWall.o||(placeWall.o=new T.Object3D());
+  o.position.set(w.x,w.y+w.h/2,w.z);o.rotation.set(0,w.ry,0);o.scale.set(gone?0:w.sx,gone?0:w.h,gone?0:w.sz);o.updateMatrix();w.mesh.setMatrixAt(w.index,o.matrix);w.mesh.instanceMatrix.needsUpdate=true}
 function buildWalls(){
   const {x:cx,z:cz,rx,rz}=CITY,stone=pm('stone',0xc4baa8),dark=pm('stone',0xa79d8e),roof=flatMat(0x5f6f86);
   const pts=[];for(let i=0;i<=96;i++){const a=Math.PI+Math.PI*i/96;pts.push([cx+Math.cos(a)*rx,cz+Math.sin(a)*rz])}
@@ -207,23 +217,58 @@ function buildWalls(){
   const spec={body:[BOX,stone,'low'],merlon:[BOX,dark,'hide'],tower:[CYL,dark,'low'],cap:[CONE,roof,'hide'],arch:[BOX,stone,'hide']};
   for(const k in lists){const mesh=instanced(spec[k][0],spec[k][1],lists[k]);lists[k].forEach(([x,z,y,h,sx,sz,ry,gateAt],i)=>{piece(mesh,x,z,y,h,sx,sz,ry,spec[k][2]);const w=WALL[WALL.length-1];w.index=i;w.gateAt=gateAt;placeWall(w,false)})}
 }
-const houses=[];                                              // buildings that step down when they would hide the player
-function cutaway(p){const z=p.z-Z0;
-  for(const w of WALL){const low=w.gateAt&&Math.hypot(w.gateAt[0]-p.x,w.gateAt[1]-z)<11||w.z>z+.6&&w.z<z+19&&Math.abs(w.x-p.x)<9;if(low!==w.low){w.low=low;placeWall(w,low)}}
-  for(const h of houses){const low=h.z>z+1.5&&h.z<z+17&&Math.abs(h.x-p.x)<7.5;if(!h.stub){const m=h.stub=new T.Mesh(BOX,pm('stone',0xb3a995));m.userData.solo=true;m.scale.set(4.2,.45,3.6);m.position.set(h.x,ground(h.x,h.z)+.2,h.z);chunk(h.x,h.z).add(m)}
-    h.g.visible=!low;h.stub.visible=low}
+const houses=[];                                              // buildings that turn see-through when they would hide the player
+const SEE=.28;
+function ghost(m){const g=m.clone();g.onBeforeCompile=m.onBeforeCompile;g.transparent=true;return g}
+function fadeHouse(h,a){const solid=a>.995;
+  h.g.traverse(o=>{if(!o.isMesh||o.material===shadowMat)return;const u=o.userData;
+    if(o.material===inkMat){o.visible=solid;u.shell=true;return}if(u.shell){o.visible=solid;return}
+    if(solid){if(u.full)o.material=u.full;return}
+    if(!u.ghost){u.full=o.material;u.ghost=Array.isArray(u.full)?u.full.map(ghost):ghost(u.full)}
+    o.material=u.ghost;for(const m of [].concat(u.ghost))m.opacity=a})}
+function fadeWall(w,a){const solid=a>.995;
+  if(!solid&&!w.see){const m=w.see=new T.Mesh(w.mesh.geometry,ghost(w.mesh.material));m.position.set(w.x,w.y+w.h/2,w.z);m.rotation.y=w.ry;m.scale.set(w.sx,w.h,w.sz);root.add(m)}
+  if(w.see){w.see.visible=!solid;w.see.material.opacity=a}
+  if(solid!==!w.gone){w.gone=!solid;placeWall(w,w.gone)}}
+function cutaway(p,dt){const z=p.z-Z0,k=1-Math.exp(-8*dt);
+  const ease=(o,hide,apply)=>{o.hide=hide;const a=o.a===undefined?1:o.a,goal=hide?SEE:1;if(a===goal)return;o.a=Math.abs(goal-a)<.01?goal:a+(goal-a)*k;apply(o,o.a)};
+  // once faded, a piece needs to be a little further clear before it returns, so edges do not flicker
+  for(const w of WALL){const e=w.hide?1.2:0;ease(w,w.gateAt&&Math.hypot(w.gateAt[0]-p.x,w.gateAt[1]-z)<11+e||w.z>z+.6-e&&w.z<z+19+e&&Math.abs(w.x-p.x)<9+e,fadeWall)}
+  for(const h of houses){const e=h.hide?1.2:0;ease(h,h.z>z+1.5-e&&h.z<z+17+e&&Math.abs(h.x-p.x)<7.5+e,fadeHouse)}
+}
+// stones and reeds along the river, and goods beside the townspeople
+function buildDetail(){
+  const R=smooth(dedupe(WORLD.river.points),8),half=WORLD.river.width/2;
+  for(let i=1;i<R.length;i++){const a=R[i-1],b=R[i],dx=b[0]-a[0],dz=b[1]-a[1],n=Math.hypot(dx,dz);if(!n)continue;
+    for(const s of [-1,1]){if(rnd()<.35)continue;
+      for(let o=half-2;o<half+4;o+=.4){const x=a[0]-dz/n*o*s,z=a[1]+dx/n*o*s,lv=nearLine(x,z,WORLD.river.points)[1];
+        if(Math.abs(x)>SX-2||Math.abs(z)>SZ-2||ground(x,z)<lv-.15)continue;
+        if(inCity(x,z,3)||onDeck(x,z)||onFord(x,z)||roadDist(x,z)<3||STAGES.some(t=>Math.hypot(x-t.x,z-t.z)<5)||nearLine(x,z,WORLD.stream.points)[0]<4)break;
+        if(rnd()<.5)for(let k=0;k<3;k++){const px=x+rnd()*1.4-.7,pz=z+rnd()*1.4-.7,r=.25+rnd()*.45;part(BALL,k?0x9c9a90:0x85857c,px,ground(px,pz)+r*.15,pz,r*1.3,r*.8,r,rnd()*6)}
+        else for(let k=0;k<6;k++){const px=x+rnd()*1.2-.6,pz=z+rnd()*1.2-.6,h=.6+rnd()*.6;part(CONE,k%2?0x6f8f4a:0x8a9a52,px,ground(px,pz)+h/2-.05,pz,.14,h,.14)}
+        break}}}
+  GATHERINGS.forEach(([x,z],i)=>{const back=i%2?-1:1,px=x+1.9,pz=z+back*.3,y=walkY(px,pz);
+    if(Object.values(WORLD.spots).some(([a,b])=>Math.hypot(a-px,b-pz)<2.5))return;
+    part(BOX,0x9a7450,px,y+.35,pz,.7,.7,.7,.4);part(CYL,0xb08a5a,px+.75,y+.25,pz+.2,.55,.5,.55);if(i%3===0)part(BOX,0x8a6a48,px+.1,y+.85,pz,.45,.3,.45,.9);solids.push([px+.3,pz,.6])});
 }
 // terraces: retaining walls along every step in level, and stairways through them
 function buildTerraces(){
   const stone=pm('stone',0xb3a995),step=pm('stone',0xd0c7b2),seen=new Set();
-  for(let z=-SZ+1;z<SZ-1;z+=2)for(let x=-SX+1;x<SX-1;x+=2){if(!inCity(x,z,-2))continue;
-    for(const [dx,dz] of [[2,0],[0,2]]){const a=level(x,z),b=level(x+dx,z+dz);if(a===b||!inCity(x+dx,z+dz,-2)||stairAt(x+dx/2,z+dz/2,1.2))continue;
-      const mx=x+dx/2,mz=z+dz/2,lo=Math.min(a,b),hi=Math.max(a,b);flat(BOX,stone,mx,(lo+hi)/2+.1,mz).scale.set(dx?.7:2.1,hi-lo+.5,dz?.7:2.1);walls.push(dx?[mx,mz-1,mx,mz+1]:[mx-1,mz,mx+1,mz])}}
+  for(let z=-SZ+1;z<SZ-1;z+=2)for(let x=-SX+1;x<SX-1;x+=2){if(!inCity(x,z,0))continue;
+    for(const [dx,dz] of [[2,0],[0,2]]){const a=level(x,z),b=level(x+dx,z+dz);if(a===b||!inCity(x+dx,z+dz,0))continue;
+      const mx=x+dx/2,mz=z+dz/2,lo=Math.min(a,b),hi=Math.max(a,b),along=dz?mx:mz,across=dz?mz:mx;
+      let spans=[[along-1.05,along+1.05,false,false]];          // [from, to, cut at from, cut at to]
+      for(const [x0,x1,z0,z1] of WORLD.stairs){const [c0,c1,s0,s1]=dz?[z0,z1,x0,x1]:[x0,x1,z0,z1];if(across<c0-.5||across>c1+.5)continue;
+        spans=spans.flatMap(([u,v,p,q])=>v<=s0||u>=s1?[[u,v,p,q]]:[[u,s0,p,true],[s1,v,true,q]].filter(r=>r[1]-r[0]>.05))}
+      for(const [u,v,p,q] of spans){const c=(u+v)/2,len=v-u;flat(BOX,stone,dz?c:mx,(lo+hi)/2+.1,dz?mz:c).scale.set(dz?len:.7,hi-lo+.5,dz?.7:len);
+        // collision stops short of a stair edge, so the stairway keeps its full width
+        const from=p?u+.8:Math.max(u,along-1),to=q?v-.8:Math.min(v,along+1);if(to>=from)walls.push(dz?[from,mz,to,mz]:[mx,from,mx,to])}}}
   for(const [x0,x1,z0,z1,axis,h0,h1] of WORLD.stairs){const n=Math.max(3,Math.round(Math.abs(h1-h0)/.28)),len=axis==='z'?z1-z0:x1-x0;
     for(let i=0;i<n;i++){const t=(i+.5)/n,h=h0+(h1-h0)*t,x=axis==='z'?(x0+x1)/2:x0+len*t,z=axis==='z'?z0+len*t:(z0+z1)/2;
-      flat(BOX,step,x,h-.14,z).scale.set(axis==='z'?x1-x0:len/n+.06,.4,axis==='z'?len/n+.06:z1-z0)}
-    for(const s of [0,1]){const x=axis==='z'?(s?x1:x0):(x0+x1)/2,z=axis==='z'?(z0+z1)/2:(s?z1:z0),hi=Math.max(h0,h1);
-      for(let i=0;i<4;i++){const t=(i+.5)/4,px=axis==='z'?x:x0+len*t,pz=axis==='z'?z0+len*t:z;flat(BOX,stone,px,h0+(h1-h0)*t+.25,pz).scale.set(axis==='z'?.4:len/4,.7,axis==='z'?len/4:.4)}}
+      const lo=Math.min(h0,h1)-.2,top=h+Math.abs(h1-h0)/n/2+.04,   // above the ground's ramp
+        w=axis==='z'?x1-x0:len/n+.06,d=axis==='z'?len/n+.06:z1-z0;
+      flat(BOX,step,x,(lo+top)/2,z).scale.set(w,top-lo,d);                         // solid to the ground: nothing shows underneath
+      for(const e of [-1,1])flat(BOX,stone,axis==='z'?x+e*(x1-x0)/2:x,(lo+h+.5)/2,axis==='z'?z:z+e*(z1-z0)/2).scale.set(axis==='z'?.45:w,h+.5-lo,axis==='z'?d:.45)}
   }
 }
 // an authored building: seated on the high side of its plot, with a stone footing down to the low side
@@ -409,7 +454,7 @@ let lifted=0;const aim2=new T.Vector3();
 let built=false,batched=false,quietW=0,blend=0,fogNow=0;
 function build(){
   if(built)return;built=true;solveHeights();scene.add(root);
-  buildTerrain();buildWater();buildTown();buildCountry();buildGrowth();buildWalkMap();
+  buildTerrain();buildWater();buildTown();buildCountry();buildGrowth();buildDetail();buildWalkMap();
 }
 const has=(x,z)=>built&&Math.abs(x)<SX&&Math.abs(z-Z0)<SZ;
 const viewWeight=(x,z)=>{let w=0;const V=WORLD.viewpoint;for(const n of WORLD.views){const d=Math.hypot(x-P[n][0],z-Z0-P[n][1]);w=Math.max(w,Math.min(1,(V.radius-d)/(V.radius*.55)))}return Math.max(0,w)};
@@ -429,7 +474,7 @@ function frame(p,dt=.016){
   // everyone and everything that is not the player keeps their feet on the ground
   for(const q of PEOPLE){const g=q.g.position;if(q!==hero&&has(g.x,g.z)){g.y=walkY(g.x,g.z-Z0);if(q.plate===undefined)q.plate=q.g.children.find(c=>c.isSprite)||null;if(q.plate)q.plate.visible=g.z<p.z+1.5}}
   const s=blend*blend*(3-2*blend);scene.fog.far=fogNow=scene.fog.far+(WORLD.viewpoint.fog-scene.fog.far)*s+25*(1-s);scene.fog.near+=30*s;
-  cutaway(p);waterTime.value=performance.now()/1000;
+  cutaway(p,dt);waterTime.value=performance.now()/1000;
   camera.position.y=Math.max(camera.position.y,ground(camera.position.x,camera.position.z-Z0)+1.6);                    // never inside a hillside
   let lift=0;for(const n in WORLD.lift){const d=Math.hypot(p.x-P[n][0],p.z-Z0-P[n][1]);lift=Math.max(lift,WORLD.lift[n]*Math.min(1,Math.max(0,(WORLD.viewpoint.radius-d)/6)))}
   lifted+=(lift-lifted)*(1-Math.exp(-1.8*dt));aim2.set(look.x,look.y+lifted*blend,look.z);camera.lookAt(aim2);
@@ -463,7 +508,7 @@ let renderScale=1;const fullRatio=renderer.getPixelRatio();
 if(DEBUG){const menu=[...bar.children].find(e=>e.tagName==='DIV')||bar,btn=(t,fn)=>Object.assign(document.createElement('button'),{textContent:t,onclick:e=>{fn();e.target.blur()}});
   const scale=btn('Debug: resolution 100%',()=>{const steps=[1,.75,.6],i=(steps.indexOf(renderScale)+1)%steps.length;renderScale=steps[i];renderer.setPixelRatio(fullRatio*renderScale);dispatchEvent(new Event('resize'));scale.textContent='Debug: resolution '+renderScale*100+'%'});
   let armed=false;
-  menu.append(btn('Debug: run benchmark',()=>benchmark()),scale,btn('Debug: start fresh save',()=>{if(!armed){armed=true;toast('Press again to erase your saved progress');setTimeout(()=>armed=false,3000);return}
+  menu.append(btn('Debug: jump to city',()=>{S.done=1;S.access=1;placeHero(...WORLD.spots.rumor)}),btn('Debug: run benchmark',()=>benchmark()),scale,btn('Debug: start fresh save',()=>{if(!armed){armed=true;toast('Press again to erase your saved progress');setTimeout(()=>armed=false,3000);return}
     removeEventListener('pagehide',save);save=()=>false;localStorage.removeItem('qm-save-v1');location.reload()}));}
 
 // ---------- benchmark of the world as played ----------
